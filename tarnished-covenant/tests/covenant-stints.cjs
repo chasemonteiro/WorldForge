@@ -1,0 +1,40 @@
+// Weapon stints and smithing-only runs. Synthetic states only.
+const assert=require('node:assert/strict');
+const {runtime}=require('./runtime.cjs');
+const app=runtime();
+app.loadBuild();
+app.run(`
+  var s=initialRunState({region:'Limgrave + Stormveil',severity:'cursed',includeDlc:true,rules:{stint:{length:3,staggered:true}}});
+  var c0=s.current;
+  var f1=completeEncounter(s,'Chase');var c1=f1.current;
+  var f2=completeEncounter(f1,'Chase');var c2=f2.current;
+  var f3=completeEncounter(f2,'Chase');var c3=f3.current;
+  var a0=changeWeapons(s,'Chase','chase',false);
+  var a2=changeWeapons(f2,'Chase','chase',false);
+  var w0=(()=>{const x=structuredClone(s);x.smithing=smithingData(x);x.smithing.appealWaivers=1;return changeWeapons(x,'Chase','chase',true);})();
+  var plain=initialRunState({region:'Limgrave + Stormveil',severity:'cursed',includeDlc:true});
+  var reg=initialRunState({region:'Liurnia of the Lakes',severity:'cursed',includeDlc:true,rules:{smithing:'regular'}});
+  var som=initialRunState({region:'Liurnia of the Lakes',severity:'cursed',includeDlc:true,rules:{smithing:'somber'}});
+  var regOk=0,somOk=0;for(let i=0;i<5;i++){const e=newEncounter(reg);const f=newEncounter(som);for(const k of ['chase','morgan']){if(tcSmithingOk(reg,e[k]))regOk++;if(tcSmithingOk(som,f[k]))somOk++;}}
+  var travelled=startNextRegion(f1,'Chase','Weeping Peninsula');
+  var withStrike=initialRunState({region:'Limgrave + Stormveil',severity:'cursed',includeDlc:true,rules:{stint:{length:3,staggered:true},strikes:true}});
+  var k1=tcBuildStrike(withStrike,withStrike.current.id,'chase',1,'C');var k2=tcBuildStrike(k1,withStrike.current.id,'chase',1,'C');var k3=tcBuildStrike(k2,withStrike.current.id,'chase',1,'C');
+`);
+assert.equal(app.run('plain.current.stint===undefined'),true,'no stints unless chosen');
+assert.equal(app.run('JSON.stringify(c0.stint)'),JSON.stringify({chase:{n:1,of:3},morgan:{n:2,of:3}}),'staggered start');
+assert.equal(app.run('c1.chase.name===c0.chase.name&&c1.stint.chase.n===2'),true,'a weapon stays into the next fight');
+assert.equal(app.run('c1.morgan.name===c0.morgan.name&&c1.stint.morgan.n===3'),true,'the staggered one too');
+assert.equal(app.run('c2.morgan.name!==c0.morgan.name&&c2.stint.morgan.n===1'),true,'a finished stint deals a new weapon');
+assert.equal(app.run('c2.chase.name===c0.chase.name&&c2.stint.chase.n===3'),true);
+assert.equal(app.run('c3.chase.name!==c0.chase.name&&c3.stint.chase.n===1'),true,'three fights, then a new weapon');
+assert.equal(app.run('c1.chase.name!==c1.morgan.name&&c2.chase.name!==c2.morgan.name&&c3.chase.name!==c3.morgan.name'),true,'never the same weapon twice');
+assert.equal(app.run('a0.current.penances.length'),3,'appealing on fight 1 of 3 costs 3 penalties');
+assert.equal(app.run('new Set(a0.current.penances.map(p=>p.name)).size'),3,'never the same penalty twice');
+assert.equal(app.run('a2.current.penances.length'),1,'on the last fight it costs 1');
+assert.equal(app.run('a0.current.stint.chase.n===1&&a0.current.stint.chase.of===3'),true,'the new weapon starts a fresh stint');
+assert.equal(app.run('w0.current.penances.length'),0,'a waiver still covers the whole Appeal');
+assert.equal(app.run('regOk'),10,'regular-only deals regular weapons');
+assert.equal(app.run('somOk'),10,'somber-only deals somber weapons');
+assert.equal(app.run('travelled.current.chase.name===c1.chase.name&&travelled.current.stint.chase.n===2'),true,'a weapon mid-stint crosses regions');
+assert.equal(app.run('k3.current.penances.length'),1,'a Strike stays at one penalty');
+console.log('PASS tests/covenant-stints.cjs');

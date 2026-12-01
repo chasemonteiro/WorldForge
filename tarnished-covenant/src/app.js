@@ -5262,13 +5262,16 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/covenant-themes.js}}
 
 
+{{src/systems/covenant-stints.js}}
+
+
 {{src/systems/covenant-draft.js}}
 
 
 {{src/systems/covenant-bingo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261127-v2.0.2';
+const TC_BUILD_ID='20261201-v2.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

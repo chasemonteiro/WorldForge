@@ -34,26 +34,39 @@ function tcWeaponKey(n){return String(n||'').replace(/\s*\(\+\d+\)$/,'').replace
 function tcWeaponClass(name){return (typeof TC_WEAPON_CLASSES!=='undefined'&&TC_WEAPON_CLASSES[tcWeaponKey(name)])||'';}
 function tcTheme(state){const t=state?.rules?.theme;return t&&(t.kind==='lore'&&TC_LORE_THEMES[t.id]||t.kind==='character')?t:null;}
 function tcCharacterFor(state,slot){const t=tcTheme(state);return t?.kind==='character'?TC_CHARACTERS[t[slot]]||null:null;}
-function tcBuildFits(state,slot,build){
-  const t=tcTheme(state);if(!t||!build?.name)return true;
-  if(t.kind==='character'){const ch=tcCharacterFor(state,slot);return !ch||ch.classes.includes(tcWeaponClass(build.name));}
-  return TC_LORE_THEMES[t.id].arms.test(build.name);
+// Smithing-only runs (rules.smithing: 'regular' | 'somber') are a hard limit,
+// like a dealt character's classes; lore arms are only a preference.
+function tcSmithingOk(state,build){
+  const rule=state?.rules?.smithing;if(!rule||!build?.name||typeof TC_SOMBER_WEAPONS==='undefined')return true;
+  const somber=TC_SOMBER_WEAPONS.has(tcWeaponKey(build.name));
+  return rule==='somber'?somber:!somber;
 }
+function tcHardFits(state,slot,build){
+  if(!build?.name)return true;
+  if(!tcSmithingOk(state,build))return false;
+  const t=tcTheme(state);
+  if(t?.kind==='character'){const ch=tcCharacterFor(state,slot);return !ch||ch.classes.includes(tcWeaponClass(build.name));}
+  return true;
+}
+function tcLoreFits(state,build){const t=tcTheme(state);return !(t?.kind==='lore')||!build?.name||TC_LORE_THEMES[t.id].arms.test(build.name);}
+function tcHardRules(state){return Boolean(state?.rules?.smithing)||tcTheme(state)?.kind==='character';}
+function tcBuildFits(state,slot,build){return tcHardFits(state,slot,build)&&tcLoreFits(state,build);}
 // Re-sample the ordinary draw until it fits the theme (or give up and keep the best).
 const tcChooseWeaponPairBeforeTheme=chooseWeaponPair;
 chooseWeaponPair=function(state,target){
   let pair=tcChooseWeaponPairBeforeTheme(state,target);
-  const t=tcTheme(state);if(!t||!pair)return pair;
-  const score=p=>(tcBuildFits(state,'chase',p?.chase)?1:0)+(tcBuildFits(state,'morgan',p?.morgan)?1:0);
-  // Lore steers about half the draws; characters always try.
-  const goal=t.kind==='lore'?(Math.random()<0.5?1:0):2;
-  for(let i=0;i<20&&score(pair)<goal;i++){const p=tcChooseWeaponPairBeforeTheme(state,target);if(p&&score(p)>score(pair))pair=p;}
-  // Characters: re-deal just the slot that still doesn't fit.
-  if(pair&&t.kind==='character'){
+  const t=tcTheme(state),hard=tcHardRules(state);if((!t&&!hard)||!pair)return pair;
+  // Hard limits (character classes, smithing kind) always; lore leans on about half the draws.
+  const wantLore=t?.kind==='lore'&&Math.random()<0.5;
+  const score=p=>['chase','morgan'].reduce((n,s)=>n+(tcHardFits(state,s,p?.[s])?2:0)+(tcLoreFits(state,p?.[s])?1:0),0);
+  const done=p=>['chase','morgan'].every(s=>tcHardFits(state,s,p?.[s]))&&(!wantLore||['chase','morgan'].some(s=>tcLoreFits(state,p?.[s])));
+  for(let i=0;i<20&&!done(pair);i++){const p=tcChooseWeaponPairBeforeTheme(state,target);if(p&&score(p)>score(pair))pair=p;}
+  // Re-deal just a slot that still breaks a hard limit.
+  if(pair&&hard){
     for(const slot of ['chase','morgan']){
-      if(tcBuildFits(state,slot,pair[slot]))continue;
+      if(tcHardFits(state,slot,pair[slot]))continue;
       const other=slot==='chase'?'morgan':'chase',avoid=[pair[other]?.name].filter(Boolean);
-      for(let i=0;i<20;i++){let b=null;try{b=makeBuild(state.region,target,avoid,state);}catch(_){break;}if(b&&tcBuildFits(state,slot,b)&&b.name!==pair[other]?.name){pair={...pair,[slot]:b};break;}}
+      for(let i=0;i<24;i++){let b=null;try{b=makeBuild(state.region,target,avoid,state);}catch(_){break;}if(b&&tcHardFits(state,slot,b)&&b.name!==pair[other]?.name){pair={...pair,[slot]:b};break;}}
     }
   }
   return pair||null;
@@ -62,12 +75,12 @@ chooseWeaponPair=function(state,target){
 const tcChangeWeaponsBeforeTheme=changeWeapons;
 changeWeapons=function(state,actor,which,useWaiver=false){
   const next=tcChangeWeaponsBeforeTheme(state,actor,which,useWaiver);
-  const t=tcTheme(next);if(!t||t.kind!=='character'||!next?.current)return next;
+  if(!tcHardRules(next)||!next?.current)return next;
   const c=next.current;
   for(const slot of (which==='both'?['chase','morgan']:[which])){
-    if(tcBuildFits(next,slot,c[slot]))continue;
+    if(tcHardFits(next,slot,c[slot]))continue;
     const other=slot==='chase'?'morgan':'chase',avoid=[c[other]?.name,state.current?.[slot]?.name,...(c.appealedWeaponNames||[])].filter(Boolean);
-    for(let i=0;i<30;i++){let b=null;try{b=makeBuild(next.region,c.target,avoid,next);}catch(_){break;}if(b&&tcBuildFits(next,slot,b)){c[slot]=b;break;}}
+    for(let i=0;i<30;i++){let b=null;try{b=makeBuild(next.region,c.target,avoid,next);}catch(_){break;}if(b&&tcHardFits(next,slot,b)){c[slot]=b;break;}}
   }
   return next;
 };
@@ -133,7 +146,7 @@ tcReadTwists=function(root=document){
 function tcThemeMarkup(state){
   const t=tcTheme(state);if(!t)return '';
   if(t.kind==='lore'){const l=TC_LORE_THEMES[t.id];return `<section class="tc-theme-card"><h5>${h(l.name)} Covenant</h5><p>${h(l.line)} Draws lean toward its arms.</p><p class="tc-theme-rules">Infuse with ${h(l.affinity)} where you can. ${h(l.spells)}</p></section>`;}
-  return ['chase','morgan'].map(slot=>{const ch=tcCharacterFor(state,slot);if(!ch)return '';const w=state.current?.[slot]?.name,fits=tcBuildFits(state,slot,state.current?.[slot]);
+  return ['chase','morgan'].map(slot=>{const ch=tcCharacterFor(state,slot);if(!ch)return '';const w=state.current?.[slot]?.name,fits=tcHardFits(state,slot,state.current?.[slot]);
     return `<section class="tc-theme-card"><h5>${h(playerLabel(slot,state))} · ${h(ch.name)}</h5><p>${h(ch.classes.join(', '))}.</p><p class="tc-theme-rules">${h(ch.spells)} Infuse with ${h(ch.affinity)}. ${h(ch.armor)}</p>${w&&!fits?`<p class="tc-theme-off">This region had nothing in your classes, so ${h(w)} stands in.</p>`:''}</section>`;}).join('');
 }
 function tcDecorateTheme(){
