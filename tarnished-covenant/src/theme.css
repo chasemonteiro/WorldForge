@@ -1758,3 +1758,8 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-bingo-cell.line{box-shadow:inset 0 0 0 2px #e8c27a;color:#fff3d6}
 :is(#app,html) .tc-bingo-cell.free{background:radial-gradient(circle at 38% 32%,#ffe2a6,#d9a650 58%,#8a5a22);color:#2a1a0c;font-family:var(--display)}
 
+
+/* --- Weapon stints --- */
+:is(#app,html) .tc-stint-line{margin:4px 0 0;font-family:var(--serif)!important;font-size:13.5px;font-style:italic;color:#e8c27a;text-transform:none;letter-spacing:0}
+:is(#app,html) .tc-stint-pick .tc-set-row{margin-top:6px;border-top:1px solid rgba(201,162,92,.14)}
+:is(#app,html) .tc-stint-pick .tc-set-row[hidden]{display:none}

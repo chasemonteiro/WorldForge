@@ -11,12 +11,15 @@ function tcDraftOn(state){return Boolean(state?.rules?.draft);}
 function tcOtherSlot(slot){return slot==='chase'?'morgan':'chase';}
 function tcDraftOptions(state,target,slot,avoid){
   const out=[],names=new Set(avoid.filter(Boolean));
+  // Prefer full fits (theme included), then anything within the hard limits.
   const fits=b=>typeof tcBuildFits==='function'?tcBuildFits(state,slot,b):true;
-  for(let pass=0;pass<2&&out.length<3;pass++){
+  const hard=b=>typeof tcHardFits==='function'?tcHardFits(state,slot,b):true;
+  for(let pass=0;pass<3&&out.length<3;pass++){
     for(let i=0;i<24&&out.length<3;i++){
       let b=null;try{b=makeBuild(state.region,target,[...names],state);}catch(_){b=null;}
       if(!b?.name||names.has(b.name))continue;
       if(pass===0&&!fits(b))continue;
+      if(pass===1&&!hard(b))continue;
       names.add(b.name);out.push(b);
     }
   }
@@ -24,10 +27,13 @@ function tcDraftOptions(state,target,slot,avoid){
 }
 function tcMakeDraft(state,encounter){
   if(!encounter?.target)return null;
-  const forChase=tcDraftOptions(state,encounter.target,'chase',[]);
-  const forMorgan=tcDraftOptions(state,encounter.target,'morgan',forChase.map(b=>b.name));
-  if(forChase.length<2||forMorgan.length<2)return null;
-  return {for:{chase:forChase,morgan:forMorgan},picks:{chase:null,morgan:null}};
+  // A weapon mid-stint (Extended use) stays: that slot isn't drafted.
+  const kept=s=>typeof tcStintKept==='function'&&tcStintKept(encounter,s);
+  if(kept('chase')&&kept('morgan'))return null;
+  const forChase=kept('chase')?[encounter.chase]:tcDraftOptions(state,encounter.target,'chase',[encounter.morgan?.name].filter(n=>kept('morgan')&&n));
+  const forMorgan=kept('morgan')?[encounter.morgan]:tcDraftOptions(state,encounter.target,'morgan',[...forChase.map(b=>b.name)]);
+  if((!kept('chase')&&forChase.length<2)||(!kept('morgan')&&forMorgan.length<2))return null;
+  return {for:{chase:forChase,morgan:forMorgan},picks:{chase:kept('chase')?0:null,morgan:kept('morgan')?0:null},kept:{chase:kept('chase'),morgan:kept('morgan')}};
 }
 function tcAttachDraft(state,encounter){
   if(!tcDraftOn(state)||!encounter||encounter.bountyPending)return encounter;
@@ -78,10 +84,11 @@ function tcDraftMarkup(state){
   const section=forSlot=>{
     const chosen=d.picks[forSlot];
     const who=playerLabel(forSlot,state);
+    if(d.kept?.[forSlot])return `<div class="tc-draft-done"><strong>${h(who)} keeps the ${h(d.for[forSlot][0]?.name||'weapon')}.</strong><p>It’s mid-stint, so there’s nothing to choose.</p></div>`;
     if(chosen!==null&&chosen!==undefined)return `<div class="tc-draft-done"><strong>You chose for ${h(who)}.</strong><p>Revealed when both picks are in.</p></div>`;
     return `<h4 class="tc-forge-h">Choose ${h(who)}’s weapon</h4><div class="tc-draft-options">${d.for[forSlot].map((b,i)=>`<button type="button" class="tc-draft-option" data-draft-for="${forSlot}" data-draft-index="${i}"><strong>${h(b.name)}</strong><small>${h(typeof tcWeaponClass==='function'?tcWeaponClass(b.name):'')}${b.affinity&&b.affinity!=='Fixed / unique'?` · ${h(b.affinity)}`:''}</small></button>`).join('')}</div>`;
   };
-  const waiting=['chase','morgan'].filter(s=>!tasks.includes(s)).map(s=>{const done=d.picks[s]!==null&&d.picks[s]!==undefined;return `<p class="tc-draft-wait">${done?`${h(playerLabel(tcOtherSlot(s),state))} has chosen your weapon.`:`${h(playerLabel(tcOtherSlot(s),state))} is choosing your weapon…`}</p>`;}).join('');
+  const waiting=['chase','morgan'].filter(s=>!tasks.includes(s)).map(s=>{const done=d.picks[s]!==null&&d.picks[s]!==undefined;if(d.kept?.[s])return `<p class="tc-draft-wait">You keep your ${h(d.for[s][0]?.name||'weapon')}; it’s mid-stint.</p>`;return `<p class="tc-draft-wait">${done?`${h(playerLabel(tcOtherSlot(s),state))} has chosen your weapon.`:`${h(playerLabel(tcOtherSlot(s),state))} is choosing your weapon…`}</p>`;}).join('');
   return `<section class="tc-board tc-draft"><p class="tc-board-kicker">Hostile draft</p><h2>${h(c.target?.name||'The next fight')}</h2><p class="tc-board-help">Pick the weapon your partner will carry into this fight. Choose wisely, or don’t.</p>${tasks.map(section).join('')}${waiting}${typeof tcQuip==='function'?tcQuip('The clerk reminds you that friendship is not covered by the Covenant.'):''}</section>`;
 }
 function tcDecorateDraft(){

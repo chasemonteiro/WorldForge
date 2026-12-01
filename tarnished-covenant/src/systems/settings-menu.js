@@ -70,8 +70,10 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.0';
+const TC_VERSION='2.1';
 const TC_WHATS_NEW=[
+  ['2.1: Weapons that stay','Choose how long weapons last when a Covenant begins: 2, 3 or 5 fights, or a whole region, staggered so one of you gets something new every couple of fights. Appealing early costs a penalty for every fight left in the stint.'],
+  ['2.1: Smithing-only runs','Regular stones only (every weapon takes an Ash of War) or Somber stones only (uniques).'],
   ['Twists for a new Covenant','Kit roll (two talismans a fight), Strikes (a third death re-draws your weapon), Hostile draft (you pick your partner’s weapon) and Region bingo (5×5 cards that pay Favor).'],
   ['Bounty board','Pick your fight from three posted bounties, old regions included. They pay Favor, grow while they wait, and expire.'],
   ['Themes','Lore runs for five factions, or dealt characters that limit each of you to their weapon classes.'],
@@ -139,7 +141,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: twists, bounties, themes and more.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: weapons that stay, smithing-only runs, and more.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
