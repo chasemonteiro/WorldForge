@@ -86,7 +86,7 @@ document.addEventListener('click',event=>{
 if(!window.__tcBingoBound){
   window.__tcBingoBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateBingo();}catch(error){console.warn('Bingo skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-progress-new'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-progress-new'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Region bingo --- */

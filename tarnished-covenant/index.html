@@ -5145,6 +5145,40 @@ if(!window.__tcForfeitBound){window.__tcForfeitBound=true;document.addEventListe
 
 
 
+/* --- One shared page watcher ---
+   Features used to start their own MutationObserver on <body> (18 of them),
+   each woken by every change on the page. tcWatchBody(fn, options) registers
+   a callback with one observer instead. Callbacks are called in registration
+   order with the records they would have seen, in the same microtask as
+   before. options: characterData (also text edits), root (an element instead
+   of <body>), subtree (default true; false = direct children of root only).
+   Returns {disconnect()}. */
+const tcBodyWatchers=[];
+let tcBodyObserver=null,tcBodyObserverText=false;
+function tcBodyDispatch(records){
+  for(const w of tcBodyWatchers.slice()){
+    if(!w.active)continue;
+    const mine=records.filter(r=>(w.characterData||r.type!=='characterData')&&(w.root===document.body&&w.subtree||(w.subtree?w.root.contains(r.target):r.target===w.root)));
+    if(!mine.length)continue;
+    try{w.fn(mine);}catch(error){console.error('Page watcher failed',error);}
+  }
+}
+function tcEnsureBodyObserver(){
+  if(!document.body){document.addEventListener('DOMContentLoaded',tcEnsureBodyObserver,{once:true});return;}
+  const text=tcBodyWatchers.some(w=>w.active&&w.characterData);
+  if(tcBodyObserver&&text===tcBodyObserverText)return;
+  if(tcBodyObserver){const pending=tcBodyObserver.takeRecords?.()||[];tcBodyObserver.disconnect?.();if(pending.length)tcBodyDispatch(pending);}
+  tcBodyObserver=new MutationObserver(tcBodyDispatch);tcBodyObserverText=text;
+  tcBodyObserver.observe(document.body,{childList:true,subtree:true,characterData:text});
+}
+function tcWatchBody(fn,options={}){
+  const w={fn,active:true,characterData:Boolean(options.characterData),root:options.root||document.body,subtree:options.subtree!==false};
+  if(!w.root)return {disconnect(){}};
+  tcBodyWatchers.push(w);tcEnsureBodyObserver();
+  return {disconnect(){w.active=false;const i=tcBodyWatchers.indexOf(w);if(i>=0)tcBodyWatchers.splice(i,1);}};
+}
+/* --- End shared page watcher --- */
+
 /* --- Contextual Elden Ring wiki links --- */
 const TC_WIKI_BASE='https://eldenring.wiki.gg/wiki/';
 const TC_AR_CALCULATOR='https://www.tarnished.dev/weapon-calculator';
@@ -5278,8 +5312,7 @@ function tcDecorateWikiLinks(){
   try{tcDecorateGraceWiki();tcDecorateEncounterWiki();tcDecorateCompendiumWiki();}catch(error){console.warn('Wiki decoration failed',error);}
 }
 function tcQueueWikiDecoration(){if(tcWikiDecorateQueued)return;tcWikiDecorateQueued=true;requestAnimationFrame(tcDecorateWikiLinks);}
-const tcWikiObserver=new MutationObserver(tcQueueWikiDecoration);
-tcWikiObserver.observe(document.body,{childList:true,subtree:true});
+const tcWikiObserver=tcWatchBody(tcQueueWikiDecoration);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-comp-card,.tc-bottom-nav,[data-screen]'))setTimeout(tcQueueWikiDecoration,0);});
 setTimeout(tcQueueWikiDecoration,0);
 /* --- End contextual Elden Ring wiki links --- */
@@ -5302,8 +5335,7 @@ function tcQueueGraceHomeScreen(){
   if(tcGraceHomeQueued)return;tcGraceHomeQueued=true;
   requestAnimationFrame(()=>{tcGraceHomeQueued=false;tcComposeGraceHomeScreen();});
 }
-const tcGraceHomeObserver=new MutationObserver(tcQueueGraceHomeScreen);
-tcGraceHomeObserver.observe(document.body,{childList:true,subtree:true});
+const tcGraceHomeObserver=tcWatchBody(tcQueueGraceHomeScreen);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-bottom-nav,[data-screen],.tc-sanctuary-tabs'))setTimeout(tcQueueGraceHomeScreen,0);});
 setTimeout(tcQueueGraceHomeScreen,0);
 /* --- End Grace home-screen behavior --- */
@@ -5426,8 +5458,7 @@ function tcEnsureIdleGrace(){
 }
 let tcIdleGraceQueued=false;
 function tcQueueIdleGrace(){if(tcIdleGraceQueued)return;tcIdleGraceQueued=true;requestAnimationFrame(()=>{tcIdleGraceQueued=false;tcEnsureIdleGrace();});}
-const tcIdleGraceObserver=new MutationObserver(tcQueueIdleGrace);
-tcIdleGraceObserver.observe(document.body,{childList:true,subtree:true});
+const tcIdleGraceObserver=tcWatchBody(tcQueueIdleGrace);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-bottom-nav,.tc-sanctuary-tabs,[data-screen]'))setTimeout(tcQueueIdleGrace,0);});
 setTimeout(tcQueueIdleGrace,0);
 /* --- End Idle Site of Grace behavior --- */
@@ -10301,7 +10332,7 @@ if(!window.__tcEncStyleBound){
   window.__tcEncStyleBound=true;
   let queued=false;
   const run_=()=>{queued=false;try{tcDecorateEncounterStyle();}catch(error){console.warn('Encounter style skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(run_);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(run_);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Encounter style --- */
@@ -10585,7 +10616,7 @@ if(!window.__tcBuildStyleBound){
   window.__tcBuildStyleBound=true;
   let queued=false;
   const run_=()=>{queued=false;try{tcDecorateBuildStyle();}catch(error){console.warn('Build style skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-build-screen'))return;queued=true;requestAnimationFrame(run_);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-build-screen'))return;queued=true;requestAnimationFrame(run_);},{characterData:true});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Build style --- */
@@ -10664,8 +10695,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.3.1';
+const TC_VERSION='2.3.2';
 const TC_WHATS_NEW=[
+  ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
   ['2.3.1: Hewg buys back','Sell any document from Hewg’s shelf you won’t use (Appeal Waivers, Refreshes, Letters of Clemency, Joint Appeals, Sanctioned Boss Kills) back to him for half price in Favor. From the Forge, or from its card in the Satchel.'],
   ['2.3: Character runs','Choose a character for each of you when a Covenant begins, or spin the reel (it’s final). Sixteen new characters join the ten, each with weapon classes, spells, armor and a stat rule. Runs start as a Wretch with the Lands Between Rune spent, and the Build tab quietly marks whether your stats keep to the rule.'],
   ['2.2: A title screen','Opening the app now shows both of your runs, with where each one stands and the next foe. Pick one to continue; switch any time from Settings.'],
@@ -11000,7 +11032,7 @@ if(!window.__tcPersonalityBound){
   window.__tcPersonalityBound=true;
   let queued=false;
   const go=()=>{queued=false;tcDecoratePersonality();};
-  const start=()=>new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued)return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End personality --- */
@@ -11245,7 +11277,7 @@ document.addEventListener('click',event=>{
 if(!window.__tcRulesBound){
   window.__tcRulesBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateEncounterRules();}catch(error){console.warn('Rules decoration skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Covenant rules --- */
@@ -11408,7 +11440,7 @@ if(typeof tcGraceNextCard==='function'){
 if(!window.__tcBoardBound){
   window.__tcBoardBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateBoard();}catch(error){console.warn('Bounty board skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End bounty board --- */
@@ -11636,7 +11668,7 @@ function tcDecorateTheme(){
 if(!window.__tcThemeBound){
   window.__tcThemeBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateTheme();}catch(error){console.warn('Theme decoration skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End themed runs --- */
@@ -11886,7 +11918,7 @@ if(!window.__tcStatRuleBound){
   window.__tcStatRuleBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateStatRule();}catch(error){console.warn('Stat rule skipped',error);}};
   const later=()=>{if(queued)return;queued=true;requestAnimationFrame(go);};
-  const start=()=>new MutationObserver(()=>{if(app.querySelector('.tc-build-screen'))later();}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(app.querySelector('.tc-build-screen'))later();});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   ['input','change','click'].forEach(type=>document.addEventListener(type,event=>{if(event.target.closest?.('.tc-build-screen'))later();}));
 }
@@ -12098,7 +12130,7 @@ function tcDecorateStints(){
 if(!window.__tcStintsBound){
   window.__tcStintsBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateStints();}catch(error){console.warn('Stints skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End stints --- */
@@ -12231,7 +12263,7 @@ if(typeof tcGraceNextCard==='function'){
 if(!window.__tcDraftBound){
   window.__tcDraftBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateDraft();}catch(error){console.warn('Draft skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Hostile draft --- */
@@ -12326,7 +12358,7 @@ document.addEventListener('click',event=>{
 if(!window.__tcBingoBound){
   window.__tcBingoBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateBingo();}catch(error){console.warn('Bingo skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-progress-new'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-progress-new'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Region bingo --- */
@@ -12927,14 +12959,13 @@ let tcSoloObserver=null;
 function tcSyncSoloObserver(){
   const on=tcIsSolo();
   if(on&&!tcSoloObserver){
-    tcSoloObserver=new MutationObserver(records=>{
+    tcSoloObserver=tcWatchBody(records=>{
       if(!tcIsSolo())return;
       for(const r of records){
         if(r.type==='characterData'){const n=r.target;if(n.parentElement&&TC_SOLO_HINT.test(n.nodeValue||'')){const v=tcSoloWords(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}continue;}
         r.addedNodes.forEach(n=>{if(n.nodeType===1)tcSoloRewordTree(n);else if(n.nodeType===3&&n.parentElement)tcSoloRewordTree(n.parentElement);});
       }
-    });
-    tcSoloObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+    },{characterData:true});
   }else if(!on&&tcSoloObserver){tcSoloObserver.disconnect();tcSoloObserver=null;}
 }
 const tcRenderRunBeforeSolo=renderRun;
@@ -12948,7 +12979,7 @@ renderRun=function(){
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.3.1';
+const TC_BUILD_ID='20261203-v2.3.2';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -13169,7 +13200,7 @@ if(!window.__tcBatteryBound){
   window.__tcBatteryBound=true;
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;try{tcBatteryScan();}catch(error){console.warn('Battery scan skipped',error);}});};
-  const start=()=>{const host=document.querySelector('#app');if(host)new MutationObserver(schedule).observe(host,{childList:true,subtree:true});schedule();};
+  const start=()=>{const host=document.querySelector('#app');if(host)tcWatchBody(schedule,{root:host});schedule();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   // A rotation or a size class change redraws the flame at the new scale.
   window.addEventListener('resize',()=>{if(!tcGraceLayersStale())return;const btn=document.querySelector('.tc-grace-idle-button');if(btn&&typeof tcGraceNativeMarkup==='function'){btn.innerHTML=tcGraceNativeMarkup();if(typeof tcQueueIdleGrace==='function')tcQueueIdleGrace();schedule();}},{passive:true});
@@ -13272,7 +13303,7 @@ function tcApplyScreenEnter(){
 }
 if(!window.__tcScreenEnterBound){
   window.__tcScreenEnterBound=true;
-  const watch=()=>{const host=document.querySelector('#app');if(host)new MutationObserver(()=>{if(tcScreenEnter)tcApplyScreenEnter();}).observe(host,{childList:true});};
+  const watch=()=>{const host=document.querySelector('#app');if(host)tcWatchBody(()=>{if(tcScreenEnter)tcApplyScreenEnter();},{root:host,subtree:false});};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 }
 /* Polish batch: sheets that slide, toasts that ease, numbers that count,
@@ -13301,7 +13332,7 @@ function tcSheetGhost(node){
 if(!window.__tcSheetsBound){
   window.__tcSheetsBound=true;
   document.addEventListener('scroll',event=>{const el=event.target;if(el?.nodeType===1&&el.closest?.(TC_SHEET_SELECTOR))el.__tcScrollTop=el.scrollTop;},{capture:true,passive:true});
-  const watch=()=>new MutationObserver(records=>{
+  const watch=()=>tcWatchBody(records=>{
     const added=[],removed=[];
     for(const r of records){
       r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches(TC_SHEET_SELECTOR)&&!n.classList.contains('tc-sheet-leaving'))added.push(n);});
@@ -13314,7 +13345,7 @@ if(!window.__tcSheetsBound){
       if(twin){twin.classList.add('tc-sheet-instant');continue;}
       if(!n.isConnected)tcSheetGhost(n);
     }
-  }).observe(document.body,{childList:true});
+  },{subtree:false});
   if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
 }
 // 2. Toasts ease in (CSS) and ease out before they are removed.
@@ -13475,7 +13506,7 @@ if(!window.__tcPolishScanBound){
   let queued=false;
   const scan=()=>{queued=false;for(const fn of [tcCountScan,tcWhyScan,tcNumericFields,tcFitButtons]){try{fn();}catch(error){console.warn('Polish scan skipped',error);}}};
   const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(scan);};
-  const start=()=>{new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});schedule();};
+  const start=()=>{tcWatchBody(schedule);schedule();};
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Covenant restyle markup adjustments --- */

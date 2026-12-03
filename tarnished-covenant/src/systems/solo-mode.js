@@ -91,14 +91,13 @@ let tcSoloObserver=null;
 function tcSyncSoloObserver(){
   const on=tcIsSolo();
   if(on&&!tcSoloObserver){
-    tcSoloObserver=new MutationObserver(records=>{
+    tcSoloObserver=tcWatchBody(records=>{
       if(!tcIsSolo())return;
       for(const r of records){
         if(r.type==='characterData'){const n=r.target;if(n.parentElement&&TC_SOLO_HINT.test(n.nodeValue||'')){const v=tcSoloWords(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}continue;}
         r.addedNodes.forEach(n=>{if(n.nodeType===1)tcSoloRewordTree(n);else if(n.nodeType===3&&n.parentElement)tcSoloRewordTree(n.parentElement);});
       }
-    });
-    tcSoloObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+    },{characterData:true});
   }else if(!on&&tcSoloObserver){tcSoloObserver.disconnect();tcSoloObserver=null;}
 }
 const tcRenderRunBeforeSolo=renderRun;

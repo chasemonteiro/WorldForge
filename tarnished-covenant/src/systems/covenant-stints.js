@@ -202,7 +202,7 @@ function tcDecorateStints(){
 if(!window.__tcStintsBound){
   window.__tcStintsBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateStints();}catch(error){console.warn('Stints skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End stints --- */

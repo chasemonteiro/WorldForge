@@ -3233,6 +3233,40 @@ if(!window.__tcForfeitBound){window.__tcForfeitBound=true;document.addEventListe
 
 
 
+/* --- One shared page watcher ---
+   Features used to start their own MutationObserver on <body> (18 of them),
+   each woken by every change on the page. tcWatchBody(fn, options) registers
+   a callback with one observer instead. Callbacks are called in registration
+   order with the records they would have seen, in the same microtask as
+   before. options: characterData (also text edits), root (an element instead
+   of <body>), subtree (default true; false = direct children of root only).
+   Returns {disconnect()}. */
+const tcBodyWatchers=[];
+let tcBodyObserver=null,tcBodyObserverText=false;
+function tcBodyDispatch(records){
+  for(const w of tcBodyWatchers.slice()){
+    if(!w.active)continue;
+    const mine=records.filter(r=>(w.characterData||r.type!=='characterData')&&(w.root===document.body&&w.subtree||(w.subtree?w.root.contains(r.target):r.target===w.root)));
+    if(!mine.length)continue;
+    try{w.fn(mine);}catch(error){console.error('Page watcher failed',error);}
+  }
+}
+function tcEnsureBodyObserver(){
+  if(!document.body){document.addEventListener('DOMContentLoaded',tcEnsureBodyObserver,{once:true});return;}
+  const text=tcBodyWatchers.some(w=>w.active&&w.characterData);
+  if(tcBodyObserver&&text===tcBodyObserverText)return;
+  if(tcBodyObserver){const pending=tcBodyObserver.takeRecords?.()||[];tcBodyObserver.disconnect?.();if(pending.length)tcBodyDispatch(pending);}
+  tcBodyObserver=new MutationObserver(tcBodyDispatch);tcBodyObserverText=text;
+  tcBodyObserver.observe(document.body,{childList:true,subtree:true,characterData:text});
+}
+function tcWatchBody(fn,options={}){
+  const w={fn,active:true,characterData:Boolean(options.characterData),root:options.root||document.body,subtree:options.subtree!==false};
+  if(!w.root)return {disconnect(){}};
+  tcBodyWatchers.push(w);tcEnsureBodyObserver();
+  return {disconnect(){w.active=false;const i=tcBodyWatchers.indexOf(w);if(i>=0)tcBodyWatchers.splice(i,1);}};
+}
+/* --- End shared page watcher --- */
+
 /* --- Contextual Elden Ring wiki links --- */
 const TC_WIKI_BASE='https://eldenring.wiki.gg/wiki/';
 const TC_AR_CALCULATOR='https://www.tarnished.dev/weapon-calculator';
@@ -3366,8 +3400,7 @@ function tcDecorateWikiLinks(){
   try{tcDecorateGraceWiki();tcDecorateEncounterWiki();tcDecorateCompendiumWiki();}catch(error){console.warn('Wiki decoration failed',error);}
 }
 function tcQueueWikiDecoration(){if(tcWikiDecorateQueued)return;tcWikiDecorateQueued=true;requestAnimationFrame(tcDecorateWikiLinks);}
-const tcWikiObserver=new MutationObserver(tcQueueWikiDecoration);
-tcWikiObserver.observe(document.body,{childList:true,subtree:true});
+const tcWikiObserver=tcWatchBody(tcQueueWikiDecoration);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-comp-card,.tc-bottom-nav,[data-screen]'))setTimeout(tcQueueWikiDecoration,0);});
 setTimeout(tcQueueWikiDecoration,0);
 /* --- End contextual Elden Ring wiki links --- */
@@ -3390,8 +3423,7 @@ function tcQueueGraceHomeScreen(){
   if(tcGraceHomeQueued)return;tcGraceHomeQueued=true;
   requestAnimationFrame(()=>{tcGraceHomeQueued=false;tcComposeGraceHomeScreen();});
 }
-const tcGraceHomeObserver=new MutationObserver(tcQueueGraceHomeScreen);
-tcGraceHomeObserver.observe(document.body,{childList:true,subtree:true});
+const tcGraceHomeObserver=tcWatchBody(tcQueueGraceHomeScreen);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-bottom-nav,[data-screen],.tc-sanctuary-tabs'))setTimeout(tcQueueGraceHomeScreen,0);});
 setTimeout(tcQueueGraceHomeScreen,0);
 /* --- End Grace home-screen behavior --- */
@@ -3514,8 +3546,7 @@ function tcEnsureIdleGrace(){
 }
 let tcIdleGraceQueued=false;
 function tcQueueIdleGrace(){if(tcIdleGraceQueued)return;tcIdleGraceQueued=true;requestAnimationFrame(()=>{tcIdleGraceQueued=false;tcEnsureIdleGrace();});}
-const tcIdleGraceObserver=new MutationObserver(tcQueueIdleGrace);
-tcIdleGraceObserver.observe(document.body,{childList:true,subtree:true});
+const tcIdleGraceObserver=tcWatchBody(tcQueueIdleGrace);
 document.addEventListener('click',e=>{if(e.target.closest('.tc-bottom-nav,.tc-sanctuary-tabs,[data-screen]'))setTimeout(tcQueueIdleGrace,0);});
 setTimeout(tcQueueIdleGrace,0);
 /* --- End Idle Site of Grace behavior --- */
@@ -5277,7 +5308,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/solo-mode.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.3.1';
+const TC_BUILD_ID='20261203-v2.3.2';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

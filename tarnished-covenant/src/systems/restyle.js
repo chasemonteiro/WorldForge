@@ -190,7 +190,7 @@ if(!window.__tcBatteryBound){
   window.__tcBatteryBound=true;
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;try{tcBatteryScan();}catch(error){console.warn('Battery scan skipped',error);}});};
-  const start=()=>{const host=document.querySelector('#app');if(host)new MutationObserver(schedule).observe(host,{childList:true,subtree:true});schedule();};
+  const start=()=>{const host=document.querySelector('#app');if(host)tcWatchBody(schedule,{root:host});schedule();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   // A rotation or a size class change redraws the flame at the new scale.
   window.addEventListener('resize',()=>{if(!tcGraceLayersStale())return;const btn=document.querySelector('.tc-grace-idle-button');if(btn&&typeof tcGraceNativeMarkup==='function'){btn.innerHTML=tcGraceNativeMarkup();if(typeof tcQueueIdleGrace==='function')tcQueueIdleGrace();schedule();}},{passive:true});
@@ -293,7 +293,7 @@ function tcApplyScreenEnter(){
 }
 if(!window.__tcScreenEnterBound){
   window.__tcScreenEnterBound=true;
-  const watch=()=>{const host=document.querySelector('#app');if(host)new MutationObserver(()=>{if(tcScreenEnter)tcApplyScreenEnter();}).observe(host,{childList:true});};
+  const watch=()=>{const host=document.querySelector('#app');if(host)tcWatchBody(()=>{if(tcScreenEnter)tcApplyScreenEnter();},{root:host,subtree:false});};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 }
 /* Polish batch: sheets that slide, toasts that ease, numbers that count,
@@ -322,7 +322,7 @@ function tcSheetGhost(node){
 if(!window.__tcSheetsBound){
   window.__tcSheetsBound=true;
   document.addEventListener('scroll',event=>{const el=event.target;if(el?.nodeType===1&&el.closest?.(TC_SHEET_SELECTOR))el.__tcScrollTop=el.scrollTop;},{capture:true,passive:true});
-  const watch=()=>new MutationObserver(records=>{
+  const watch=()=>tcWatchBody(records=>{
     const added=[],removed=[];
     for(const r of records){
       r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches(TC_SHEET_SELECTOR)&&!n.classList.contains('tc-sheet-leaving'))added.push(n);});
@@ -335,7 +335,7 @@ if(!window.__tcSheetsBound){
       if(twin){twin.classList.add('tc-sheet-instant');continue;}
       if(!n.isConnected)tcSheetGhost(n);
     }
-  }).observe(document.body,{childList:true});
+  },{subtree:false});
   if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
 }
 // 2. Toasts ease in (CSS) and ease out before they are removed.
@@ -496,7 +496,7 @@ if(!window.__tcPolishScanBound){
   let queued=false;
   const scan=()=>{queued=false;for(const fn of [tcCountScan,tcWhyScan,tcNumericFields,tcFitButtons]){try{fn();}catch(error){console.warn('Polish scan skipped',error);}}};
   const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(scan);};
-  const start=()=>{new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});schedule();};
+  const start=()=>{tcWatchBody(schedule);schedule();};
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Covenant restyle markup adjustments --- */

@@ -158,7 +158,7 @@ if(!window.__tcPersonalityBound){
   window.__tcPersonalityBound=true;
   let queued=false;
   const go=()=>{queued=false;tcDecoratePersonality();};
-  const start=()=>new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued)return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End personality --- */

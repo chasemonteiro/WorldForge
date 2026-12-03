@@ -149,7 +149,7 @@ document.addEventListener('click',event=>{
 if(!window.__tcRulesBound){
   window.__tcRulesBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateEncounterRules();}catch(error){console.warn('Rules decoration skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Covenant rules --- */

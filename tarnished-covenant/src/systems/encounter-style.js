@@ -77,7 +77,7 @@ if(!window.__tcEncStyleBound){
   window.__tcEncStyleBound=true;
   let queued=false;
   const run_=()=>{queued=false;try{tcDecorateEncounterStyle();}catch(error){console.warn('Encounter style skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(run_);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(run_);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Encounter style --- */

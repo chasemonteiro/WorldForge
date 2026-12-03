@@ -211,7 +211,7 @@ function tcDecorateTheme(){
 if(!window.__tcThemeBound){
   window.__tcThemeBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateTheme();}catch(error){console.warn('Theme decoration skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End themed runs --- */

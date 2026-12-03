@@ -243,7 +243,7 @@ if(!window.__tcStatRuleBound){
   window.__tcStatRuleBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateStatRule();}catch(error){console.warn('Stat rule skipped',error);}};
   const later=()=>{if(queued)return;queued=true;requestAnimationFrame(go);};
-  const start=()=>new MutationObserver(()=>{if(app.querySelector('.tc-build-screen'))later();}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(app.querySelector('.tc-build-screen'))later();});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   ['input','change','click'].forEach(type=>document.addEventListener(type,event=>{if(event.target.closest?.('.tc-build-screen'))later();}));
 }
