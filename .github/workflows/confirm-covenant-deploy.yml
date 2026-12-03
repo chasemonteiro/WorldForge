@@ -1,0 +1,51 @@
+name: Confirm Covenant deploy
+# After every push to the Covenant branch, wait until the live site serves the
+# build id in this commit's index.html. PR #23's merge once never got a Pages
+# deploy and nobody noticed; this makes that a red X (and an email) instead.
+# If the site hasn't caught up after ~10 minutes, ask GitHub Pages to build
+# again and wait once more before failing.
+on:
+  push:
+    branches: [tarnished-covenant-assets]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: confirm-covenant-deploy
+  cancel-in-progress: true
+jobs:
+  confirm-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the live site to serve this build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LIVE_URL: https://chasemonteiro.github.io/WorldForge/tarnished-covenant/index.html
+        run: |
+          want=$(grep -o "const TC_BUILD_ID='[^']*'" tarnished-covenant/index.html | head -1 | cut -d"'" -f2)
+          if [ -z "$want" ]; then echo "::error::No TC_BUILD_ID in tarnished-covenant/index.html"; exit 1; fi
+          echo "This commit's build: $want"
+          live=""
+          check() {
+            curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_URL?confirm=${GITHUB_SHA}-$1" \
+              | grep -o "const TC_BUILD_ID='[^']*'" | head -1 | cut -d"'" -f2
+          }
+          wait_for() {
+            for i in $(seq "$1" "$2"); do
+              live=$(check "$i" || true)
+              echo "Check $i: live site serves '${live:-nothing}'"
+              if [ "$live" = "$want" ]; then echo "Live: $want"; return 0; fi
+              sleep 30
+            done
+            return 1
+          }
+          wait_for 1 20 && exit 0
+          echo "::warning::Not live after 10 minutes; asking GitHub Pages to build again."
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "::warning::Could not request a Pages build."
+          wait_for 21 40 && exit 0
+          echo "::error::The live site still serves '${live:-nothing}', not '$want'. Check the 'pages build and deployment' run for this commit."
+          exit 1
