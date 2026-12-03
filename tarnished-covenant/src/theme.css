@@ -1737,6 +1737,25 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-theme-card .tc-theme-rules{font-style:italic;color:#a89880}
 :is(#app,html) .tc-theme-card .tc-theme-off{color:#e08a7a;font-style:italic}
 
+/* --- Hewg buys back --- */
+:is(#app,html) .tc-forge-sell-help,:is(#app,html) .tc-forge-sell-empty{margin:-4px 0 10px;font-family:var(--serif)!important;font-size:14px;font-style:italic;line-height:1.4;color:#a89880;text-transform:none!important;letter-spacing:0!important}
+:is(#app,html) .tc-forge-ware.sell .tc-forge-seal{position:relative;background:radial-gradient(circle at 38% 32%,#5a4a39,#2e241b 62%,#17110c)}
+:is(#app,html) .tc-forge-ware.sell .tc-forge-sigil{color:#e9dcc2}
+:is(#app,html) .tc-sell-count{position:absolute;right:-10px;bottom:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:#f0d79e;color:#2a1a0c;font-family:var(--display);font-size:13px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+:is(#app,html) .tc-forge-ware.sell .tc-forge-price{background:linear-gradient(180deg,rgba(150,200,120,.14),rgba(100,160,80,.05));border-color:rgba(160,200,120,.45)}
+:is(#app,html) .tc-satchel-sell{justify-self:center;margin-top:6px;min-height:34px;padding:4px 10px;border:0;background:none;color:#c9a25c;font-family:var(--serif);font-size:14px;font-style:italic;text-decoration:underline;text-decoration-color:rgba(201,162,92,.4);text-underline-offset:3px}
+:is(#app,html) .tc-satchel-sell:disabled{opacity:.45}
+.tc-sell{display:grid;justify-items:center;gap:10px;margin:6px 0 4px;text-align:center}
+.tc-sell .tc-forge-seal{width:54px;height:54px}
+.tc-sell .tc-forge-sigil{width:28px;height:28px;color:#f3d6c2}
+.tc-sell-what{margin:0;font-family:var(--display)!important;font-size:18px;color:#f0ddb2;text-transform:none!important}
+.tc-sell-what small{display:block;margin-top:4px;font-family:var(--serif);font-size:14px;font-style:italic;color:#a89880;letter-spacing:0}
+.tc-sell-qty{display:grid;grid-template-columns:48px 64px 48px;align-items:center;justify-items:center}
+.tc-sell-qty button{width:44px;height:44px;border:1px solid rgba(201,162,92,.45);border-radius:50%;background:none;color:#e8c27a;font-size:22px;line-height:1}
+.tc-sell-qty button:disabled{opacity:.35}
+.tc-sell-qty b{font-family:var(--display);font-size:28px;font-weight:500;color:#ffe2a6}
+.tc-sell-sum{margin:0;font-family:var(--serif)!important;font-size:15px;color:#cdbfa6;text-transform:none!important;letter-spacing:0!important}
+
 /* --- Character runs: picker, reel, card, Build-tab stat rule --- */
 :is(#app,html) .tc-char-picker{display:grid;gap:10px;padding:12px 14px 0}
 :is(#app,html) .tc-char-picker[hidden]{display:none}

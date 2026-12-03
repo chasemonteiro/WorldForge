@@ -5230,6 +5230,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/forge-tab.js}}
 {{src/systems/sanctuary-refresh.js}}
 {{src/systems/ledger-satchel.js}}
+{{src/systems/hewg-buyback.js}}
 {{src/systems/ledger-dossiers.js}}
 {{src/systems/ledger-remembrances.js}}
 {{src/systems/encounter-style.js}}
@@ -5276,7 +5277,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/solo-mode.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.3';
+const TC_BUILD_ID='20261203-v2.3.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
