@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.2';
+const TC_VERSION='2.3';
 const TC_WHATS_NEW=[
+  ['2.3: Character runs','Choose a character for each of you when a Covenant begins, or spin the reel (it’s final). Sixteen new characters join the ten, each with weapon classes, spells, armor and a stat rule. Runs start as a Wretch with the Lands Between Rune spent, and the Build tab quietly marks whether your stats keep to the rule.'],
   ['2.2: A title screen','Opening the app now shows both of your runs, with where each one stands and the next foe. Pick one to continue; switch any time from Settings.'],
   ['2.2: Solo Covenants','A second save slot for playing alone, kept in the cloud like the co-op run. One weapon a fight, one victory to record, and Chaos and Rites worded for one. Your co-op run is never touched by it.'],
   ['2.1: Weapons that stay','Choose how long weapons last when a Covenant begins: 2, 3 or 5 fights, or a whole region, staggered so one of you gets something new every couple of fights. Appealing early costs a penalty for every fight left in the stint.'],
@@ -95,7 +96,8 @@ function tcRulesMarkup(){
     ['Masterworks','Spend a credit to save a weapon. You can Recall it once later, with no Appeal penalty.'],
     ['Rewards and taxes','Reward draws come from the Covenant treasury. A tax is a chore to pay in the game before the next fight.'],
     ['Skipping bosses','A Covenant Veto sends back a boss that isn’t required (2 Favor and a Refresh). A Sanctioned Boss Kill marks an optional boss as done. Skipping never re-rolls your weapons.'],
-    ['Regions','Claim a region’s remembrances to move on. The final seal opens when every remembrance is claimed.']
+    ['Regions','Claim a region’s remembrances to move on. The final seal opens when every remembrance is claimed.'],
+    ...(typeof tcCharacterFor==='function'&&tcCharacterFor(run?.state,'chase')?[['Characters','Each of you plays a character: its weapon classes, spells and armor, and a stat rule the Build tab checks quietly, with no penalty. A stat outside the rule may rise only as far as a weapon you’ve been dealt needs. Every character starts as a Wretch with the Lands Between Rune’s four levels in its chosen stat.']]:[])
   ];
   return `<div class="tc-rules">${rows.map(([t,d])=>`<div><strong>${h(t)}</strong><p>${h(d)}</p></div>`).join('')}</div>`;
 }
@@ -145,7 +147,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: a title screen and solo Covenants.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: character runs, picked or spun.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
