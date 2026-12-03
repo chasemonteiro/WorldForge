@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.3.1';
+const TC_VERSION='2.3.2';
 const TC_WHATS_NEW=[
+  ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
   ['2.3.1: Hewg buys back','Sell any document from Hewg’s shelf you won’t use (Appeal Waivers, Refreshes, Letters of Clemency, Joint Appeals, Sanctioned Boss Kills) back to him for half price in Favor. From the Forge, or from its card in the Satchel.'],
   ['2.3: Character runs','Choose a character for each of you when a Covenant begins, or spin the reel (it’s final). Sixteen new characters join the ten, each with weapon classes, spells, armor and a stat rule. Runs start as a Wretch with the Lands Between Rune spent, and the Build tab quietly marks whether your stats keep to the rule.'],
   ['2.2: A title screen','Opening the app now shows both of your runs, with where each one stands and the next foe. Pick one to continue; switch any time from Settings.'],

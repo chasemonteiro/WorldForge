@@ -154,7 +154,7 @@ if(typeof tcGraceNextCard==='function'){
 if(!window.__tcBoardBound){
   window.__tcBoardBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateBoard();}catch(error){console.warn('Bounty board skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);}).observe(document.body,{childList:true,subtree:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-encounter-shell'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End bounty board --- */

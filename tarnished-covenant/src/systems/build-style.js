@@ -163,7 +163,7 @@ if(!window.__tcBuildStyleBound){
   window.__tcBuildStyleBound=true;
   let queued=false;
   const run_=()=>{queued=false;try{tcDecorateBuildStyle();}catch(error){console.warn('Build style skipped',error);}};
-  const start=()=>new MutationObserver(()=>{if(queued||!app.querySelector('.tc-build-screen'))return;queued=true;requestAnimationFrame(run_);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-build-screen'))return;queued=true;requestAnimationFrame(run_);},{characterData:true});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }
 /* --- End Build style --- */
