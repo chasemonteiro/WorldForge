@@ -70,8 +70,10 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.1';
+const TC_VERSION='2.2';
 const TC_WHATS_NEW=[
+  ['2.2: A title screen','Opening the app now shows both of your runs, with where each one stands and the next foe. Pick one to continue; switch any time from Settings.'],
+  ['2.2: Solo Covenants','A second save slot for playing alone, kept in the cloud like the co-op run. One weapon a fight, one victory to record, and Chaos and Rites worded for one. Your co-op run is never touched by it.'],
   ['2.1: Weapons that stay','Choose how long weapons last when a Covenant begins: 2, 3 or 5 fights, or a whole region, staggered so one of you gets something new every couple of fights. Appealing early costs a penalty for every fight left in the stint.'],
   ['2.1: Smithing-only runs','Regular stones only (every weapon takes an Ash of War) or Somber stones only (uniques).'],
   ['Twists for a new Covenant','Kit roll (two talismans a fight), Strikes (a third death re-draws your weapon), Hostile draft (you pick your partner’s weapon) and Region bingo (5×5 cards that pay Favor).'],
@@ -111,6 +113,7 @@ renderSettings=function(){
   const myName=me?playerLabel(me,state):String(playerName());
   const diff=TC_DIFFICULTY[state.severity]||TC_DIFFICULTY.cursed;
   const [syncTitle,syncLine]=tcSettingsSyncLine();
+  const solo=typeof tcIsSolo==='function'&&tcIsSolo(state),together=backend?.mode==='shared'&&!solo;
   app.innerHTML=`<section class="tc-screen tc-settings-new">${screenTop('Settings')}
     <h4 class="tc-forge-h">This phone</h4>
     <div class="tc-set-group">
@@ -123,9 +126,10 @@ renderSettings=function(){
     </div>
     <h4 class="tc-forge-h">The Covenant</h4>
     <div class="tc-set-group">
-      <div class="tc-set-code"><span>Room code</span><strong>${h(run.joinCode||'LOCAL')}</strong><div><button type="button" class="tc-satchel-act" data-set="copy">Copy</button><button type="button" id="share" class="tc-satchel-act">Share</button></div></div>
-      <button type="button" class="tc-set-row" data-set="names"><span><strong>Player names</strong><small>${h(names[0])} and ${h(names[1])}</small></span><em>Rename</em></button>
+      <div class="tc-set-code"><span>${solo?'Solo room code':'Room code'}</span><strong>${h(run.joinCode||'LOCAL')}</strong><div><button type="button" class="tc-satchel-act" data-set="copy">Copy</button><button type="button" id="share" class="tc-satchel-act">Share</button></div></div>
+      <button type="button" class="tc-set-row" data-set="names"><span><strong>${solo?'Your name':'Player names'}</strong><small>${solo?h(names[0]):`${h(names[0])} and ${h(names[1])}`}</small></span><em>Rename</em></button>
       <button type="button" class="tc-set-row" data-set="sync"><span><strong>${h(syncTitle)}</strong><small>${h(syncLine)}</small></span><em>${backend?.mode==='shared'?'Sync now':''}</em></button>
+      <button type="button" class="tc-set-row" data-set="leave"><span><strong>Back to the title screen</strong><small>Switch between your co-op and solo runs. Both stay saved.</small></span></button>
     </div>
     <h4 class="tc-forge-h">The run</h4>
     <div class="tc-set-group">
@@ -141,12 +145,11 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: weapons that stay, smithing-only runs, and more.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: a title screen and solo Covenants.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
-      <button type="button" class="tc-set-row" data-set="leave"><span><strong>Leave this run</strong><small>Back to the opening screen. The run itself is kept.</small></span></button>
-      <button type="button" class="tc-set-row" data-set="restart"><span><strong>Begin a new Covenant</strong><small>This run is saved to Past Covenants, then a fresh run starts${backend?.mode==='shared'?' for both of you':''}.</small></span></button>
+      <button type="button" class="tc-set-row" data-set="restart"><span><strong>Begin a new Covenant</strong><small>This run is saved to Past Covenants, then a fresh run starts${together?' for both of you':''}.</small></span></button>
       <div id="restartConfirm"></div>
     </div>
     ${tcSettingsFooter(state)}
@@ -191,6 +194,14 @@ function tcSettingsAction(kind){
   }else if(kind==='copy'){
     const code=run.joinCode||'';
     (navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>setToast('Room code copied.'),()=>setToast(`Room code: ${code}`));
+  }else if(kind==='names'&&typeof tcIsSolo==='function'&&tcIsSolo(state)){
+    const s=tcSettingsSheet('Your name',`<label class="tc-set-label" for="tcName1">Your Tarnished</label><input id="tcName1" class="tc-pick-search" maxlength="32" value="${h(names[0])}"><button type="button" class="btn gold" data-save-names>Save name</button>`);
+    s.el.querySelector('[data-save-names]').addEventListener('click',async e=>{
+      const one=s.el.querySelector('#tcName1').value.trim();
+      if(!one)return setToast('Name your Tarnished first.');
+      if(one===names[0]&&one===names[1])return s.close();
+      e.currentTarget.disabled=true;s.close();await tcRenamePlayers(one,one);
+    });
   }else if(kind==='names'){
     const s=tcSettingsSheet('Player names',`<p class="tc-set-p">Names are labels only; nothing else changes. Both phones see the new names.</p><label class="tc-set-label" for="tcName1">First Tarnished</label><input id="tcName1" class="tc-pick-search" maxlength="32" value="${h(names[0])}"><label class="tc-set-label" for="tcName2">Second Tarnished</label><input id="tcName2" class="tc-pick-search" maxlength="32" value="${h(names[1])}"><button type="button" class="btn gold" data-save-names>Save names</button>`);
     s.el.querySelector('[data-save-names]').addEventListener('click',async e=>{
@@ -217,8 +228,10 @@ function tcSettingsAction(kind){
   }else if(kind==='news'){
     tcSettingsSheet('What’s new',`<div class="tc-rules">${TC_WHATS_NEW.map(([t,d])=>`<div><strong>${h(t)}</strong><p>${h(d)}</p></div>`).join('')}</div>`);
   }else if(kind==='leave'){
-    const s=tcSettingsSheet('Leave this run?',`<p class="tc-set-p">You’ll go back to the opening screen. The run is kept${backend?.mode==='shared'?', and you can rejoin with the room code':''}.</p><button type="button" class="btn ghost" data-confirm-leave>Leave the run</button>`);
-    s.el.querySelector('[data-confirm-leave]').addEventListener('click',()=>{s.close();unsubscribe?.();run=null;clearSession();session=null;renderHome();});
+    // Nothing is forgotten: both runs stay remembered on this phone.
+    if(pending)return setToast('One action is still saving.');
+    if(typeof tcGoToTitle==='function')return tcGoToTitle();
+    unsubscribe?.();run=null;renderHome();
   }else if(kind==='restart'){
     const s=tcSettingsSheet('Begin a new Covenant?',`<p class="tc-set-p">This run is saved to Past Covenants, where you can open it any time. Then bosses, regions, Favor and the Satchel start fresh${backend?.mode==='shared'?' for both of you':''}. The saved run can be read but not resumed.</p><label class="tc-set-label" for="tcRestartWord">Type RESTART to continue</label><input id="tcRestartWord" class="tc-pick-search" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn curse" data-confirm-restart disabled>Continue</button>`);
     const input=s.el.querySelector('#tcRestartWord'),go=s.el.querySelector('[data-confirm-restart]');
