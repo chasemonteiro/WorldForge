@@ -237,7 +237,7 @@ function tcRenderTitle(){
     const soloCard=solo?.runId?tcTitleCard('solo',c.solo&&c.solo.runId===solo.runId?c.solo:null,{offline}):tcTitleEmptyCard('solo');
     app.innerHTML=`<section class="tc-title-screen">
       <div class="tc-title-embers" aria-hidden="true">${[[62,250,3,0],[118,300,2,3.2],[290,270,3,1.4],[330,330,2,5.6],[210,320,2,7.1],[30,690,2,2.3],[352,720,3,4.4]].map(([x,y,s,d])=>`<span style="left:${x/3.9}%;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s"></span>`).join('')}</div>
-      <header class="tc-title-head">${TC_TITLE_FLAME}<h1><span>Tarnished</span><span>Covenant</span></h1>${TC_TITLE_RULE}<p>Which oath will you keep?</p></header>
+      <header class="tc-title-head">${TC_TITLE_FLAME}<h1 aria-label="The Tarnished Covenant"><span class="tc-title-the" aria-hidden="true">The</span><span class="tc-title-word" aria-hidden="true">Tarnished</span><span class="tc-title-word" aria-hidden="true">Covenant</span></h1><p class="tc-title-office">Office of Oaths &amp; Assignments</p><p class="tc-title-ask">Which oath will you keep?</p></header>
       ${backend?.warning?`<p class="tc-title-warn">${h(backend.warning)}</p>`:''}
       <div class="tc-title-cards">${coopCard}${soloCard}</div>
       <footer class="tc-title-foot">${(coop?.runId||solo?.runId)?'<button type="button" class="tc-title-link" data-title-archive>Past Covenants</button>':''}<p>Version ${h(typeof TC_VERSION!=='undefined'?TC_VERSION:'')}. No maidens were consulted.</p></footer>
