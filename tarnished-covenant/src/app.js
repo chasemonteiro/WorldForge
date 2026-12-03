@@ -5275,7 +5275,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/solo-mode.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.2';
+const TC_BUILD_ID='20261203-v2.2.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

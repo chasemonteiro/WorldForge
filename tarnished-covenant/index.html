@@ -12244,7 +12244,7 @@ function tcRenderTitle(){
     const soloCard=solo?.runId?tcTitleCard('solo',c.solo&&c.solo.runId===solo.runId?c.solo:null,{offline}):tcTitleEmptyCard('solo');
     app.innerHTML=`<section class="tc-title-screen">
       <div class="tc-title-embers" aria-hidden="true">${[[62,250,3,0],[118,300,2,3.2],[290,270,3,1.4],[330,330,2,5.6],[210,320,2,7.1],[30,690,2,2.3],[352,720,3,4.4]].map(([x,y,s,d])=>`<span style="left:${x/3.9}%;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s"></span>`).join('')}</div>
-      <header class="tc-title-head">${TC_TITLE_FLAME}<h1><span>Tarnished</span><span>Covenant</span></h1>${TC_TITLE_RULE}<p>Which oath will you keep?</p></header>
+      <header class="tc-title-head">${TC_TITLE_FLAME}<h1 aria-label="The Tarnished Covenant"><span class="tc-title-the" aria-hidden="true">The</span><span class="tc-title-word" aria-hidden="true">Tarnished</span><span class="tc-title-word" aria-hidden="true">Covenant</span></h1><p class="tc-title-office">Office of Oaths &amp; Assignments</p><p class="tc-title-ask">Which oath will you keep?</p></header>
       ${backend?.warning?`<p class="tc-title-warn">${h(backend.warning)}</p>`:''}
       <div class="tc-title-cards">${coopCard}${soloCard}</div>
       <footer class="tc-title-foot">${(coop?.runId||solo?.runId)?'<button type="button" class="tc-title-link" data-title-archive>Past Covenants</button>':''}<p>Version ${h(typeof TC_VERSION!=='undefined'?TC_VERSION:'')}. No maidens were consulted.</p></footer>
@@ -12516,7 +12516,7 @@ renderRun=function(){
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.2';
+const TC_BUILD_ID='20261203-v2.2.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -14825,12 +14825,13 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 @keyframes tcTitleBreathe{0%,100%{opacity:.75}50%{opacity:1}}
 :is(#app,html) .tc-title-head{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 :is(#app,html) .tc-title-flame{color:#f0cd84;filter:drop-shadow(0 0 8px rgba(240,190,100,.6));animation:tcTitleBreathe 4s ease-in-out infinite}
-:is(#app,html) .tc-title-head h1{margin:4px 0 0;font-family:var(--display,'Cinzel',serif);font-weight:500;line-height:1;color:#e8c983;text-shadow:0 0 18px rgba(224,177,92,.35),0 1px 0 #3a2a10;text-transform:none;letter-spacing:0}
+:is(#app,html) .tc-title-head h1{position:relative;margin:6px 0 0;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;border-top:3px double #8a7140;border-bottom:3px double #8a7140;font-family:var(--display,'Cinzel',serif);font-weight:600;line-height:1;color:#d9b468;text-transform:uppercase;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,236,190,.12);letter-spacing:0}
 :is(#app,html) .tc-title-head h1 span{display:block}
-:is(#app,html) .tc-title-head h1 span:first-child{font-size:40px;letter-spacing:.07em}
-:is(#app,html) .tc-title-head h1 span:last-child{margin-top:4px;font-size:25px;letter-spacing:.32em;padding-left:.32em;color:#d4b06a}
-:is(#app,html) .tc-title-rule{margin-top:10px;color:#a8884c;max-width:70%}
-:is(#app,html) .tc-title-head p{margin:8px 0 0;font-style:italic;font-size:16px;color:#b3a88f}
+:is(#app,html) .tc-title-the{font-size:12px;font-weight:500;letter-spacing:.5em;padding-left:.5em;color:#a8884c;margin-bottom:7px}
+:is(#app,html) .tc-title-word{font-size:33px;letter-spacing:.14em;padding-left:.14em}
+:is(#app,html) .tc-title-word+.tc-title-word{margin-top:5px;letter-spacing:.215em;padding-left:.215em}
+:is(#app,html) .tc-title-office{margin:9px 0 0;font-family:var(--display,'Cinzel',serif)!important;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#9c8350}
+:is(#app,html) .tc-title-head .tc-title-ask{margin:10px 0 0;font-style:italic;font-size:16px;color:#b3a88f}
 :is(#app,html) .tc-title-warn{margin:12px 0 0;text-align:center;font-style:italic;font-size:14px;color:#d79a7f}
 :is(#app,html) .tc-title-cards{position:relative;display:flex;flex-direction:column;gap:14px;margin-top:18px}
 :is(#app,html) .tc-title-card{position:relative;border:1px solid #5c4c2f;border-radius:2px;background:linear-gradient(180deg,#17140f,#100e0a);box-shadow:inset 0 0 0 3px #100e0a,inset 0 0 0 4px rgba(198,161,90,.18),0 8px 24px rgba(0,0,0,.5)}
