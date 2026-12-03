@@ -5270,8 +5270,12 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 
 {{src/systems/covenant-bingo.js}}
 
+{{src/systems/solo-words.js}}
+{{src/systems/run-slots.js}}
+{{src/systems/solo-mode.js}}
+
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261201-v2.1';
+const TC_BUILD_ID='20261203-v2.2';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
