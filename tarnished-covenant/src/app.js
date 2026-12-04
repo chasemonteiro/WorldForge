@@ -1350,6 +1350,8 @@ async function createBackend(config = {}) {
 
 function createLocalBackend(warning = '') {
   let listener = null;
+  // The version the latest save replaced, for Undo (kept in memory only).
+  let replaced = null;
   return {
     mode: 'local',
     warning,
@@ -1376,6 +1378,7 @@ function createLocalBackend(warning = '') {
       const current = loadLocalRun();
       const revision = (current?.revision ?? expectedRevision) + 1;
       const run = { ...(current || {}), id: runId, state, revision };
+      replaced = current?.state ? { runId, revision: Number(current.revision ?? 0), state: current.state, at: Date.now() } : null;
       saveLocalRun(run);
       if (listener) queueMicrotask(() => listener(run));
       return { success: true, ...run };
@@ -1391,6 +1394,17 @@ function createLocalBackend(warning = '') {
     },
     async deleteArchive(id) { if (typeof tcLocalArchiveDrop === 'function') tcLocalArchiveDrop(id); return true; },
     async runDeleted() { return { deleted:false }; },
+    async undoLastSave(runId, expectedRevision) {
+      const current = loadLocalRun();
+      if (!current || Number(current.revision ?? 0) !== Number(expectedRevision ?? 0)) return { success:false, ...(current || {}) };
+      if (!replaced || replaced.runId !== runId || replaced.revision !== Number(current.revision) - 1) throw new Error('Nothing to undo');
+      if (Date.now() - replaced.at > 5 * 60 * 1000) throw new Error('Too late to undo that');
+      const back = { ...current, state: replaced.state, revision: Number(current.revision) + 1 };
+      replaced = { runId, revision: Number(current.revision), state: current.state, at: Date.now() };
+      saveLocalRun(back);
+      if (listener) queueMicrotask(() => listener(back));
+      return { success:true, ...back };
+    },
     subscribe(_runId, fn) { listener = fn; return () => { listener = null; }; }
   };
 }
@@ -1490,6 +1504,17 @@ function createSupabaseBackend(supabase) {
       const { error } = await supabase.rpc('delete_covenant_archive', { p_archive_id: id });
       if (error) throw error;
       return true;
+    },
+    // Puts back the version the latest save replaced, if nobody has saved
+    // since and it was within five minutes. See supabase/run-safety.sql.
+    async undoLastSave(runId, expectedRevision) {
+      const { data, error } = await supabase.rpc('undo_covenant_save', {
+        p_run_id: runId,
+        p_expected_revision: expectedRevision
+      });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { success: Boolean(row?.success), state: row?.state, revision: Number(row?.revision) };
     },
     // True only when the room was deleted on purpose (not for a network error).
     async runDeleted(runId) {
@@ -5339,9 +5364,10 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/run-slots.js}}
 {{src/systems/solo-mode.js}}
 {{src/systems/run-delete.js}}
+{{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261204-v2.4';
+const TC_BUILD_ID='20261204-v2.5';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
