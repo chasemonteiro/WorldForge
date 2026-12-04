@@ -102,5 +102,6 @@ const TC_WEAPON_ACQUISITION_GATES={
   "Dane's Footwork":{{gate:dane-s-footwork}},
   "Freyja's Greatsword":{{gate:freyja-s-greatsword}},
   "Obsidian Lamina":{{gate:obsidian-lamina}},
-  "Thiollier's Hidden Needle":{{gate:thiollier-s-hidden-needle}}
+  "Thiollier's Hidden Needle":{{gate:thiollier-s-hidden-needle}},
+  "Eclipse Shotel":{{gate:eclipse-shotel}}
 };
