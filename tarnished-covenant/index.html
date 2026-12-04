@@ -10752,8 +10752,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.5';
+const TC_VERSION='2.5.1';
 const TC_WHATS_NEW=[
+  ['2.5.1: Undo lives in Settings','No more Undo button popping up while you play. Settings → The run → Undo your last action, with a confirm, for five minutes after you do something (as long as nobody saves after it). The same row can put it back.'],
   ['2.5: Undo','After an action (filing a fight, spending Favor, an Appeal and so on), an Undo button waits by the navigation for a minute. One tap puts the run back as it was just before, on both phones, as long as nobody has saved since. Tap Undo again to put the action back.'],
   ['2.4: Delete a Covenant','Settings → Danger zone can now delete a Covenant for good, along with its Past Covenants, after you type DELETE. In co-op it’s gone for both of you, and the other phone is told who deleted it. Single Past Covenants can be deleted from inside each one.'],
   ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
@@ -10821,6 +10822,7 @@ renderSettings=function(){
     </div>
     <h4 class="tc-forge-h">The run</h4>
     <div class="tc-set-group">
+      ${typeof tcUndoRowMarkup==='function'?tcUndoRowMarkup():''}
       <button type="button" class="tc-set-row" data-set="ruleset"><span><strong>${state.includeDlc?'Base game + Shadow of the Erdtree':'Base game'}</strong><small>Every remembrance required. Set when the Covenant began.</small></span><em>About</em></button>
       <button type="button" class="tc-set-row" data-set="difficulty"><span><strong>${h(diff[0])}</strong><small>Difficulty. Set when the Covenant began.</small></span><em>About</em></button>
       <button type="button" class="tc-set-row" data-set="archive"><span><strong>Past Covenants</strong><small>Finished runs, with their remembrances and case files.</small></span><em>Open</em></button>
@@ -10833,7 +10835,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Undo, and deleting a Covenant.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Undo, tucked into Settings.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -10921,6 +10923,8 @@ function tcSettingsAction(kind){
     if(pending)return setToast('One action is still saving.');
     if(typeof tcGoToTitle==='function')return tcGoToTitle();
     unsubscribe?.();run=null;renderHome();
+  }else if(kind==='undo'){
+    if(typeof tcConfirmUndo==='function')tcConfirmUndo();
   }else if(kind==='delete'){
     if(typeof tcConfirmDeleteRun==='function')tcConfirmDeleteRun();
   }else if(kind==='restart'){
@@ -13211,37 +13215,50 @@ tcOpenArchiveView=function(rec){
 };
 /* --- End deleting a Covenant --- */
 
-/* --- Undo the last action (v2.5) ---
-   After a successful action (any commit that is not quiet and saved a new
-   revision, except Build Lab saves), an "Undo" pill waits above the
-   navigation for a minute. backend.undoLastSave(runId, revision) puts back
-   the version that save replaced, as a new revision, only if nobody has saved
-   since (server: undo_covenant_save in supabase/run-safety.sql, from
-   public.run_revisions; local: the replaced copy kept in memory). Afterwards
-   the pill offers "Put it back" for a minute, which is the same call again.
-   The slot guard only lets it touch the run open in this slot. */
-const TC_UNDO_MS=60000;
-let tcUndoOffer=null,tcUndoTimer=null,tcUndoBusy=false;
-function tcUndoShort(text){const t=String(text||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,68).trimEnd()+'…':t;}
-function tcHideUndo(){
-  clearTimeout(tcUndoTimer);tcUndoTimer=null;tcUndoOffer=null;
-  const el=document.querySelector('#tcUndo');
-  if(!el)return;
-  el.classList.add('out');setTimeout(()=>{if(!tcUndoOffer)el.remove();},220);
+/* --- Undo the last action (v2.5; moved into Settings in v2.5.1) ---
+   After a successful action on this phone (any commit that is not quiet and
+   saved a new revision, except Build Lab saves), Settings → The run →
+   "Undo your last action" can put the run back as it was just before, behind
+   a confirm, for five minutes (the server's limit) and only if nobody has
+   saved since. There is deliberately no button on the play screens, so it
+   can't be hit by accident (the user's choice). After an undo the same row
+   offers "Put it back".
+   backend.undoLastSave(runId, revision): server undo_covenant_save in
+   supabase/run-safety.sql (from public.run_revisions); local backend keeps
+   the replaced copy in memory. The slot guard only lets it touch the run
+   open in this slot. */
+const TC_UNDO_MS=5*60*1000-10000;
+let tcUndoOffer=null,tcUndoBusy=false;
+function tcUndoShort(text){const t=String(text||'').replace(/\s+/g,' ').trim();return t.length>90?t.slice(0,88).trimEnd()+'…':t;}
+function tcUndoLive(){
+  const o=tcUndoOffer;
+  if(!o)return null;
+  if(Date.now()-o.at>TC_UNDO_MS||!run?.id||run.id!==o.runId||Number(run.revision)!==o.revision){tcUndoOffer=null;return null;}
+  return o;
 }
 function tcOfferUndo(kind,label){
   if(!run?.id||typeof backend?.undoLastSave!=='function')return;
-  clearTimeout(tcUndoTimer);
-  tcUndoOffer={runId:run.id,revision:Number(run.revision),kind,at:Date.now()};
-  let el=document.querySelector('#tcUndo');
-  if(!el){el=document.createElement('div');el.id='tcUndo';el.setAttribute('role','status');document.body.appendChild(el);}
-  el.className=kind==='redo'?'redo':'';
-  el.innerHTML=`<button type="button" data-undo>${kind==='redo'?'Put it back':'Undo'}</button><span>${h(kind==='redo'?`Undone: ${tcUndoShort(label)}`:tcUndoShort(label))}</span><i aria-hidden="true"></i>`;
-  const bar=el.querySelector('i');
-  if(bar?.animate&&!tcReducedMotion())bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:TC_UNDO_MS,easing:'linear',fill:'forwards'});
-  tcUndoTimer=setTimeout(tcHideUndo,TC_UNDO_MS);
+  tcUndoOffer={runId:run.id,revision:Number(run.revision),kind,label:String(label||''),at:Date.now()};
 }
-// Offer Undo after a real action.
+function tcUndoAgo(at){const m=Math.floor((Date.now()-at)/60000);return m<1?'just now':m===1?'1 minute ago':`${m} minutes ago`;}
+// The Settings row (settings-menu.js puts it at the top of "The run").
+function tcUndoRowMarkup(){
+  const o=tcUndoLive();
+  if(!o)return `<button type="button" class="tc-set-row tc-undo-row off" data-set="undo"><span><strong>Undo your last action</strong><small>Nothing to undo. After you do something, it can be undone here for five minutes, as long as nobody saves after it.</small></span></button>`;
+  const redo=o.kind==='redo';
+  return `<button type="button" class="tc-set-row tc-undo-row" data-set="undo"><span><strong>${redo?'Put back what you undid':'Undo your last action'}</strong><small>${h(tcUndoShort(o.label))} · ${tcUndoAgo(o.at)}</small></span><em>${redo?'Put back':'Undo'}</em></button>`;
+}
+function tcConfirmUndo(){
+  const o=tcUndoLive();
+  if(!o)return setToast('Nothing to undo right now.');
+  const redo=o.kind==='redo',together=backend?.mode==='shared'&&!(typeof tcIsSolo==='function'&&tcIsSolo(run?.state));
+  const s=tcSettingsSheet(redo?'Put it back?':'Undo your last action?',`<p class="tc-set-p">${redo?'Puts back':'Undoes'}: <strong>${h(tcUndoShort(o.label))}</strong></p>
+    <p class="tc-set-p">${redo?'The run goes back to how it was before you undid it':'The run goes back to how it was just before'}${together?', on both phones':''}. It only works if nobody has saved since.</p>
+    <button type="button" class="btn gold" data-confirm-undo>${redo?'Put it back':'Undo it'}</button>`);
+  const go=s.el.querySelector('[data-confirm-undo]');
+  go.addEventListener('click',async()=>{go.disabled=true;go.textContent=redo?'Putting back…':'Undoing…';s.close();await tcUndoNow();});
+}
+// Remember this phone's last real action.
 const tcCommitBeforeUndo=commit;
 commit=async function(nextState,options={}){
   const runId=run?.id,revision=Number(run?.revision);
@@ -13253,12 +13270,11 @@ commit=async function(nextState,options={}){
   return ok;
 };
 async function tcUndoNow(){
-  const offer=tcUndoOffer;if(!offer||tcUndoBusy)return;
+  const offer=tcUndoLive();
+  if(!offer)return setToast('Someone saved since, or it’s been over five minutes, so there’s nothing to undo.');
+  if(tcUndoBusy)return;
   if(pending)return setToast('One action is still saving.');
-  if(!run?.id||run.id!==offer.runId||Number(run.revision)!==offer.revision){tcHideUndo();return setToast('Someone saved since, so there’s nothing to undo.');}
-  const label=offer.kind==='redo'?'':run.state?.lastAction;
   tcUndoBusy=true;pending=true;
-  const btn=document.querySelector('#tcUndo [data-undo]');if(btn){btn.disabled=true;btn.textContent=offer.kind==='redo'?'Putting back…':'Undoing…';}
   try{
     const res=await backend.undoLastSave(offer.runId,offer.revision);
     const revision=Number(res?.revision||0);
@@ -13267,29 +13283,23 @@ async function tcUndoNow(){
       run={...run,state:tcNormalizeRunState(res.state),revision};
       if(typeof tcClearStaleSharedTransients==='function')tcClearStaleSharedTransients(previousState,run.state);
       pendingRewardReveal=null;pendingRevealId=null;
-      renderRun();
     }
-    if(!res?.success){tcHideUndo();setToast('Someone saved since, so nothing was undone.');return;}
-    if(offer.kind==='redo'){tcHideUndo();setToast('Put back.');}
-    else{setToast('Undone.');tcOfferUndo('redo',label);}
+    if(!res?.success){tcUndoOffer=null;renderRun();setToast('Someone saved since, so nothing was undone.');return;}
+    if(offer.kind==='redo'){tcUndoOffer=null;renderRun();setToast('Put back.');}
+    else{tcOfferUndo('redo',offer.label);renderRun();setToast('Undone. You can put it back from here.');}
   }catch(error){
     console.warn('Undo failed',error);
     const msg=String(error?.message||'');
-    tcHideUndo();
+    tcUndoOffer=null;
+    try{renderRun();}catch{}
     setToast(/Too late/.test(msg)?'Too late to undo that.':/Nothing to undo/.test(msg)?'There’s nothing to undo.':/protect/.test(msg)?msg:'Couldn’t undo. Nothing was changed.');
   }finally{tcUndoBusy=false;pending=false;}
 }
-document.addEventListener('click',event=>{if(event.target.closest('#tcUndo [data-undo]')){event.preventDefault();tcUndoNow();}});
-// The offer ends when a newer save arrives, the run closes or another opens.
-tcWatchBody(()=>{
-  if(!tcUndoOffer||tcUndoBusy)return;
-  if(!run?.id||run.id!==tcUndoOffer.runId||Number(run.revision)!==tcUndoOffer.revision)tcHideUndo();
-});
 /* --- End undo --- */
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261204-v2.5';
+const TC_BUILD_ID='20261204-v2.5.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -15562,17 +15572,9 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-theme-card .tc-theme-rules{font-style:italic;color:#a89880}
 :is(#app,html) .tc-theme-card .tc-theme-off{color:#e08a7a;font-style:italic}
 
-/* --- Undo --- */
-#tcUndo{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:89;max-width:520px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid rgba(232,194,122,.45);border-radius:3px;background:linear-gradient(180deg,#221a12,#130f0b);box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden;animation:tcToastIn .28s cubic-bezier(.2,.9,.25,1) both}
-html:has(#toast) #tcUndo{bottom:calc(128px + env(safe-area-inset-bottom))}
-html:not(:has(.tc-bottom-nav)) #tcUndo{bottom:calc(16px + env(safe-area-inset-bottom))}
-html:not(:has(.tc-bottom-nav)):has(#toast) #tcUndo{bottom:calc(72px + env(safe-area-inset-bottom))}
-#tcUndo.out{animation:tcToastOut .22s ease-in both}
-#tcUndo button{min-height:40px;min-width:76px;padding:0 14px;border:1px solid #e8c27a;border-radius:3px;background:linear-gradient(180deg,rgba(232,194,122,.22),rgba(232,194,122,.06));color:#ffe2a6;font-family:var(--display);font-size:14px;letter-spacing:.06em}
-#tcUndo button:disabled{opacity:.6}
-#tcUndo span{min-width:0;font-family:var(--serif);font-size:14px;font-style:italic;line-height:1.3;color:#cdbfa6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#tcUndo i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#c9a25c;transform-origin:left center;opacity:.7}
-@media(prefers-reduced-motion:reduce){#tcUndo,#tcUndo.out{animation:none}}
+/* --- Undo (a Settings row since v2.5.1) --- */
+:is(#app,html) .tc-undo-row.off strong{color:#a89880}
+:is(#app,html) .tc-undo-row:not(.off) em{color:#ffe2a6}
 
 /* --- Deleting a Covenant --- */
 .tc-past-delete{display:block;margin:28px auto 8px;min-height:44px;padding:6px 14px;border:0;background:none;color:#e08a7a;font-family:var(--serif);font-size:15px;font-style:italic;text-decoration:underline;text-decoration-color:rgba(224,138,122,.4);text-underline-offset:3px}

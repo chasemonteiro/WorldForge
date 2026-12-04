@@ -5367,7 +5367,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261204-v2.5';
+const TC_BUILD_ID='20261204-v2.5.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
