@@ -1821,6 +1821,21 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-statrule.out{border-color:rgba(208,103,90,.45)}
 :is(#app,html) .tc-statrule.out .tc-statrule-mark{border-color:rgba(208,103,90,.7);color:#f0a090}
 :is(#app,html) .tc-statrule.out strong{color:#f0a090}
+:is(#app,html) .tc-pickup{margin:8px 0 0;padding:8px 10px;border-left:2px solid rgba(201,162,92,.35);background:rgba(0,0,0,.18)}
+:is(#app,html) .tc-pickup p{margin:0;font-family:var(--serif)!important;font-size:14px;line-height:1.4;color:#cdbfa6;text-transform:none!important;letter-spacing:0!important;font-variant-caps:normal!important}
+:is(#app,html) .tc-pickup b{font-weight:600;color:#f0ddb2}
+:is(#app,html) .tc-pickup.trip{border-left-color:#e8c27a}
+:is(#app,html) .tc-pickup.done p{font-style:italic;color:#a89880}
+:is(#app,html) .tc-pickup .tc-pickup-rule{margin-top:3px;font-size:13px;font-style:italic;color:#a89880}
+:is(#app,html) .tc-pickup .tc-trip-tally{margin-top:4px;font-size:13px;color:#e08a7a}
+:is(#app,html) .tc-pickup-box{min-width:0;max-width:100%}
+:is(#app,html) .tc-trip-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}
+:is(#app,html) .tc-trip-row .btn,:is(#app,html) .tc-trip-appeal{min-width:0!important;min-height:40px;margin:0!important;padding:7px 4px!important;font-size:15px!important;white-space:normal!important}
+:is(#app,html) .tc-trip-appeal{width:100%;margin-top:6px!important}
+:is(#app,html) .tc-stones-note{margin:6px 0 10px;font-family:var(--serif)!important;font-size:13.5px;font-style:italic;line-height:1.4;color:#a89880;text-transform:none!important;letter-spacing:0!important}
+:is(#app,html) .tc-dossier-trips{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:-4px 0 12px;font-size:13px;font-style:italic;color:#a89880}
+:is(#app,html) .tc-dossier-trips small{font-family:var(--display);font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c9a25c}
+:is(#app,html) .tc-dossier-trips b{font-style:normal;font-weight:600;color:#f0ddb2;margin-right:4px}
 
 /* --- Hostile draft --- */
 :is(#app,html) .tc-draft .tc-forge-h{margin:14px 0 8px}

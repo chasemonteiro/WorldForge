@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.5.1';
+const TC_VERSION='2.6';
 const TC_WHATS_NEW=[
+  ['2.6: Character runs go on the road','In a character run, weapons now come from any region you could reach by now, not just this one, and each of you gets every weapon your character allows once before any repeats. When yours lies elsewhere, the Weapons tab says where and you fetch it alone: Trip failed or Fetched it. First-try fetches pay +1 Favor; three failed trips and the weapon can be Appealed free. The Dossier keeps count. Other runs are dealt as before.'],
   ['2.5.1: Undo lives in Settings','No more Undo button popping up while you play. Settings → The run → Undo your last action, with a confirm, for five minutes after you do something (as long as nobody saves after it). The same row can put it back.'],
   ['2.5: Undo','After an action (filing a fight, spending Favor, an Appeal and so on), an Undo button waits by the navigation for a minute. One tap puts the run back as it was just before, on both phones, as long as nobody has saved since. Tap Undo again to put the action back.'],
   ['2.4: Delete a Covenant','Settings → Danger zone can now delete a Covenant for good, along with its Past Covenants, after you type DELETE. In co-op it’s gone for both of you, and the other phone is told who deleted it. Single Past Covenants can be deleted from inside each one.'],
@@ -102,7 +103,7 @@ function tcRulesMarkup(){
     ['Rewards and taxes','Reward draws come from the Covenant treasury. A tax is a chore to pay in the game before the next fight.'],
     ['Skipping bosses','A Covenant Veto sends back a boss that isn’t required (2 Favor and a Refresh). A Sanctioned Boss Kill marks an optional boss as done. Skipping never re-rolls your weapons.'],
     ['Regions','Claim a region’s remembrances to move on. The final seal opens when every remembrance is claimed.'],
-    ...(typeof tcCharacterFor==='function'&&tcCharacterFor(run?.state,'chase')?[['Characters','Each of you plays a character: its weapon classes, spells and armor, and a stat rule the Build tab checks quietly, with no penalty. A stat outside the rule may rise only as far as a weapon you’ve been dealt needs. Every character starts as a Wretch with the Lands Between Rune’s four levels in its chosen stat.']]:[])
+    ...(typeof tcCharacterFor==='function'&&tcCharacterFor(run?.state,'chase')?[['Characters','Each of you plays a character: its weapon classes, spells and armor, and a stat rule the Build tab checks quietly, with no penalty. A stat outside the rule may rise only as far as a weapon you’ve been dealt needs. Every character starts as a Wretch with the Lands Between Rune’s four levels in its chosen stat.'],['Weapons from other regions',typeof TC_REACH_RULES!=='undefined'?`${TC_REACH_RULES} Each of you gets every weapon your character allows once before any repeats. ${TC_STONES_RULE}`:''],['Fetching trips',typeof TC_TRIP_RULES!=='undefined'?TC_TRIP_RULES:'']].filter(([,d])=>d):[])
   ];
   return `<div class="tc-rules">${rows.map(([t,d])=>`<div><strong>${h(t)}</strong><p>${h(d)}</p></div>`).join('')}</div>`;
 }
@@ -153,7 +154,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Undo, tucked into Settings.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: character runs go on the road.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
