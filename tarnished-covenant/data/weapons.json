@@ -3514,6 +3514,12 @@
           "label": "Eclipse Shotel"
         }
       ],
+      "acquisition": [
+        {
+          "name": "Commander Niall",
+          "region": "Mountaintops of the Giants"
+        }
+      ],
       "calculatorName": "Eclipse Shotel"
     },
     {

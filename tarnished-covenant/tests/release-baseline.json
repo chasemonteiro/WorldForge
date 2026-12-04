@@ -4447,6 +4447,12 @@
         "name": "Promised Consort Radahn",
         "region": "Enir-Ilim · DLC"
       }
+    ],
+    "Eclipse Shotel": [
+      {
+        "name": "Commander Niall",
+        "region": "Mountaintops of the Giants"
+      }
     ]
   },
   "scenarios": {
@@ -4819,16 +4825,6 @@
           "exit": false
         },
         "chase": {
-          "name": "Eclipse Shotel",
-          "type": "Curved Sword",
-          "upgrade": "Somber Smithing Stones",
-          "native": "Death Flare",
-          "infusable": false,
-          "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "dodge timing consultant"
-        },
-        "morgan": {
           "name": "Giant's Seal",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
@@ -4836,16 +4832,26 @@
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "stamina budget analyst"
+          "role": "dodge timing consultant"
         },
-        "chaosTrigger": "WHEN THE FIGHT REACHES THREE MINUTES",
+        "morgan": {
+          "name": "Watchdog's Greatsword",
+          "type": "Colossal Sword",
+          "upgrade": "Smithing Stones",
+          "native": "Stamp (Upward Cut)",
+          "infusable": true,
+          "requires": "",
+          "affinity": "Magic",
+          "role": "designated aggro holder"
+        },
+        "chaosTrigger": "30 SECONDS AFTER THE FIRST PLAYER DAMAGES THE BOSS",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Mana From The Heavens",
-          "text": "After your Cerulean Flasks are exhausted, FP recovery may only come from Starlight Shards for the rest of the encounter.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Doorway Committee",
+          "text": "Both players must stand in the boss doorway or fog-gate area for five seconds before entering.",
+          "tier": "True",
+          "favor": 1
         },
         "flavor": "not sure what his deal is.",
         "penances": [],
@@ -4877,16 +4883,6 @@
           "exit": false
         },
         "chase": {
-          "name": "Partisan",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": true,
-          "requires": "",
-          "affinity": "Heavy",
-          "role": "accidental tank"
-        },
-        "morgan": {
           "name": "Cleanrot Spear",
           "type": "Spear",
           "upgrade": "Somber Smithing Stones",
@@ -4894,14 +4890,24 @@
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "fog gate enthusiast"
+          "role": "poise research volunteer"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER LANDS A JUMP ATTACK",
+        "morgan": {
+          "name": "Greatbow",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
+          "infusable": false,
+          "requires": "",
+          "affinity": "Fixed / unique",
+          "role": "stance-break goblin"
+        },
+        "chaosTrigger": "WHEN THE TEAM CAUSES THE FIRST BOSS STANCE BREAK",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Warming Stone Hostage Negotiation",
-          "text": "Place a Warming Stone during combat. Both players must touch its effect before either may heal again.",
+          "name": "Boss and Toss",
+          "text": "After victory, both current assigned weapons are retired from the very next encounter only.",
           "tier": "Grand",
           "favor": 2
         },
@@ -4935,35 +4941,35 @@
           "exit": false
         },
         "chase": {
-          "name": "Beastman's Curved Sword",
-          "type": "Curved Sword",
+          "name": "Banished Knight's Halberd",
+          "type": "Halberd",
+          "upgrade": "Smithing Stones",
+          "native": "Charge Forth",
+          "infusable": true,
+          "requires": "",
+          "affinity": "Quality",
+          "role": "certified ankle menace"
+        },
+        "morgan": {
+          "name": "Beastman's Cleaver",
+          "type": "Curved Greatsword",
           "upgrade": "Smithing Stones",
           "native": "Spinning Slash",
           "infusable": true,
           "requires": "",
-          "affinity": "Heavy",
-          "role": "rune recovery intern"
+          "affinity": "Quality",
+          "role": "designated aggro holder"
         },
-        "morgan": {
-          "name": "Devourer's Scepter",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
-          "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "support / utility"
-        },
-        "chaosTrigger": "WHEN EITHER PLAYER TAKES FALL DAMAGE DURING THE ENCOUNTER",
+        "chaosTrigger": "WHEN THE BOSS GRABS EITHER PLAYER",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "The Liturgical Combo",
-          "text": "In order: gesture, thrown-item hit, charged heavy, weapon skill. Any player may perform each step, but do not break the order.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Three Point Inspection",
+          "text": "Before victory, land one thrown knife, one pot, and one weapon skill as a team.",
+          "tier": "True",
+          "favor": 1
         },
-        "flavor": "this seems manageable. suspicious.",
+        "flavor": "we have to kill this thing apparently.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -4989,39 +4995,39 @@
       "current": {
         "id": "00000000-0000-4000-8000-000000000010",
         "target": {
-          "name": "Divine Beast Dancing Lion",
+          "name": "Ghostflame Dragon",
           "exit": false
         },
         "chase": {
-          "name": "Poisoned Hand",
+          "name": "Horned Warrior's Sword",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "panic-roll coordinator"
+          "role": "dodge timing consultant"
         },
         "morgan": {
-          "name": "Deadly Poison Perfume Bottle",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
+          "name": "Smithscript Dagger",
+          "type": "Throwing Blade",
+          "upgrade": "Smithing Stones",
+          "native": "Piercing Throw",
+          "infusable": true,
           "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "counter-hit guy"
+          "affinity": "Lightning",
+          "role": "overqualified distraction"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER DRINKS ANY FLASK",
+        "chaosTrigger": "WHEN EITHER PLAYER REACHES ZERO FP",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Silver Tear Internship",
-          "text": "One randomly chosen player must wear Silver Tear Mask for the entire fight.",
-          "tier": "True",
-          "favor": 1
+          "name": "Boss and Toss",
+          "text": "After victory, both current assigned weapons are retired from the very next encounter only.",
+          "tier": "Grand",
+          "favor": 2
         },
-        "flavor": "we have to kill this thing apparently.",
+        "flavor": "not sure what his deal is.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5047,7 +5053,7 @@
       "current": {
         "id": "00000000-0000-4000-8000-000000000011",
         "target": {
-          "name": "Black Knight Garrew",
+          "name": "Ralva the Great Red Bear",
           "exit": false
         },
         "chase": {
@@ -5057,29 +5063,29 @@
           "native": "Blind Spot",
           "infusable": true,
           "requires": "",
-          "affinity": "Occult",
-          "role": "one-more-hit optimist"
+          "affinity": "Poison",
+          "role": "certified ankle menace"
         },
         "morgan": {
-          "name": "Sword of Darkness",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
+          "name": "Carian Thrusting Shield",
+          "type": "Thrusting Shield",
+          "upgrade": "Smithing Stones",
+          "native": "Shield Strike",
+          "infusable": true,
           "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "dodge specialist"
+          "affinity": "Blood",
+          "role": "unpaid boss inspector"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER FALLS BELOW 20% HEALTH",
+        "chaosTrigger": "WHEN BOTH PLAYERS ARE BELOW 50% HEALTH AT THE SAME TIME",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Stonehenge, Unfortunately",
-          "text": "Place five Rainbow Stones in the arena or immediately outside it before victory.",
+          "name": "Mana From The Heavens",
+          "text": "After your Cerulean Flasks are exhausted, FP recovery may only come from Starlight Shards for the rest of the encounter.",
           "tier": "Grand",
           "favor": 2
         },
-        "flavor": "we have to kill this thing apparently.",
+        "flavor": "famous last words.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5105,39 +5111,39 @@
       "current": {
         "id": "00000000-0000-4000-8000-000000000012",
         "target": {
-          "name": "Tibia Mariner",
+          "name": "Demi-Human Queen Marigga",
           "exit": false
         },
         "chase": {
-          "name": "Lamenting Visage",
+          "name": "Spirit Glaive",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "part-time floor ornament"
+          "role": "L2 button owner"
         },
         "morgan": {
-          "name": "Spirit Sword",
-          "type": "Curved Sword",
-          "upgrade": "Somber Smithing Stones",
-          "native": "Rancor Slash",
+          "name": "Velvet Sword of St. Trina",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "dodge timing consultant"
+          "role": "close-range pressure"
         },
-        "chaosTrigger": "WHEN THE BOSS REACHES 50% HEALTH",
+        "chaosTrigger": "WHEN BOTH PLAYERS ARE HIT BY THE SAME BOSS ATTACK OR AOE",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Against Better Judgment",
-          "text": "No Crimson Flask until both players land a charged heavy. Then use a Warming Stone before anyone takes their second flask.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Performance Enhancement",
+          "text": "One player must use Uplifting Aromatic during the fight.",
+          "tier": "True",
+          "favor": 1
         },
-        "flavor": "regional target.",
+        "flavor": "this seems manageable. suspicious.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5170,6 +5176,16 @@
           "exit": true
         },
         "chase": {
+          "name": "Madding Hand",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
+          "infusable": false,
+          "requires": "",
+          "affinity": "Fixed / unique",
+          "role": "accidental tank"
+        },
+        "morgan": {
           "name": "Nanaya's Torch",
           "type": "Torch",
           "upgrade": "Somber Smithing Stones",
@@ -5177,28 +5193,18 @@
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "close-range pressure"
+          "role": "stance-break goblin"
         },
-        "morgan": {
-          "name": "Frenzyflame Perfume Bottle",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
-          "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "poise research volunteer"
-        },
-        "chaosTrigger": "WHEN BOTH PLAYERS ARE BELOW 50% HEALTH AT THE SAME TIME",
+        "chaosTrigger": "WHEN EITHER PLAYER ATTEMPTS A PARRY AND GETS HIT DURING IT",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Rejuvenating Rocks",
-          "text": "After the first player drops below half health, Crimson Flasks are forbidden until someone stands in a Warming Stone effect.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Tiny Knife Check",
+          "text": "Hit the boss with a Throwing Dagger before victory.",
+          "tier": "True",
+          "favor": 1
         },
-        "flavor": "confidence currently unsupported.",
+        "flavor": "boss-shaped inconvenience.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5228,35 +5234,35 @@
           "exit": false
         },
         "chase": {
-          "name": "Falx",
+          "name": "Golem Fist",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "designated aggro holder"
+          "role": "panic-roll coordinator"
         },
         "morgan": {
-          "name": "Horned Warrior's Greatsword",
-          "type": "Curved Greatsword",
-          "upgrade": "Somber Smithing Stones",
-          "native": "Horn Calling: Storm",
+          "name": "Bloodfiend's Fork",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "stamina budget analyst"
+          "role": "rolling safety officer"
         },
-        "chaosTrigger": "WHEN THE BOSS GRABS EITHER PLAYER",
+        "chaosTrigger": "WHEN A PLAYER REACHES ZERO CRIMSON FLASKS",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "QuikClot",
-          "text": "Do not intentionally add extra Hemorrhage sources. If your assigned weapon has innate bleed, that is allowed.",
+          "name": "Weapon Skill Witness",
+          "text": "Both players land their assigned weapon skill at least once before victory.",
           "tier": "True",
           "favor": 1
         },
-        "flavor": "regional target.",
+        "flavor": "we have to kill this thing apparently.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5286,35 +5292,35 @@
           "exit": false
         },
         "chase": {
-          "name": "Bloodfiend's Sacred Spear",
+          "name": "Bloodfiend's Fork",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "unpaid boss inspector"
+          "role": "emergency aggro recipient"
         },
         "morgan": {
-          "name": "Horned Warrior's Greatsword",
-          "type": "Curved Greatsword",
-          "upgrade": "Somber Smithing Stones",
-          "native": "Horn Calling: Storm",
+          "name": "Golem Fist",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "rune recovery intern"
+          "role": "counter-hit guy"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER REACHES ZERO FP",
+        "chaosTrigger": "WHEN THE TEAM CAUSES THE FIRST BOSS STANCE BREAK",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Polite Opening",
-          "text": "Both players must perform Polite Bow before either damages the boss.",
+          "name": "Glowstone OSHA",
+          "text": "Drop a Glowstone in the arena before the boss dies.",
           "tier": "True",
           "favor": 1
         },
-        "flavor": "confidence currently unsupported.",
+        "flavor": "unfortunately he has health.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5340,39 +5346,39 @@
       "current": {
         "id": "00000000-0000-4000-8000-000000000016",
         "target": {
-          "name": "Mimic Tear",
+          "name": "Dragonkin Soldier",
           "exit": false
         },
         "chase": {
-          "name": "Ghostflame Torch",
+          "name": "Shotel",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "dodge timing consultant"
+          "role": "close-range pressure"
         },
         "morgan": {
-          "name": "Clayman's Harpoon",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
+          "name": "Horn Bow",
+          "type": "Bow",
+          "upgrade": "Smithing Stones",
+          "native": "Mighty Shot",
+          "infusable": true,
           "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "dodge specialist"
+          "affinity": "Keen",
+          "role": "dodge timing consultant"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER FALLS BELOW 20% HEALTH",
+        "chaosTrigger": "WHEN THE TEAM KILLS AN ADD OR MINION DURING THE BOSS FIGHT",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Original Flavor",
-          "text": "Use the assigned weapon exactly as issued: no changing affinity, no alternate Ash of War, no backup weapon.",
-          "tier": "True",
-          "favor": 1
+          "name": "False Pilgrimage",
+          "text": "Use a Grace Mimic somewhere inconvenient, mark it with two Rainbow Stones, and perform a gesture before continuing.",
+          "tier": "Grand",
+          "favor": 2
         },
-        "flavor": "source: the app said so.",
+        "flavor": "this seems manageable. suspicious.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5398,39 +5404,39 @@
       "current": {
         "id": "00000000-0000-4000-8000-000000000017",
         "target": {
-          "name": "Dragonkin Soldier",
+          "name": "Alabaster Lord",
           "exit": false
         },
         "chase": {
-          "name": "Clayman's Harpoon",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
+          "name": "Scorpion's Stinger",
+          "type": "Dagger",
+          "upgrade": "Somber Smithing Stones",
+          "native": "Repeating Thrust",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "flask break supervisor"
+          "role": "dodge specialist"
         },
         "morgan": {
-          "name": "Shotel",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
+          "name": "Horn Bow",
+          "type": "Bow",
+          "upgrade": "Smithing Stones",
+          "native": "Mighty Shot",
+          "infusable": true,
           "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "rolling safety officer"
+          "affinity": "Keen",
+          "role": "still learning poise"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER FALLS BELOW 20% HEALTH",
+        "chaosTrigger": "WHEN A PLAYER REACHES ZERO CRIMSON FLASKS",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Funeral Custom",
-          "text": "Use a Grace Mimic, place a Rainbow Stone beside it, perform Dejection, then walk away without resting.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Octopus Formalwear",
+          "text": "One randomly chosen player must wear Octopus Head for the entire fight.",
+          "tier": "True",
+          "favor": 1
         },
-        "flavor": "go beat his ass, probably.",
+        "flavor": "confidence currently unsupported.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5460,35 +5466,35 @@
           "exit": false
         },
         "chase": {
-          "name": "Ghostflame Torch",
-          "type": "Regional weapon",
-          "upgrade": "Smithing path varies",
-          "native": "Native skill",
-          "infusable": false,
+          "name": "Horn Bow",
+          "type": "Bow",
+          "upgrade": "Smithing Stones",
+          "native": "Mighty Shot",
+          "infusable": true,
           "requires": "",
-          "affinity": "Fixed / unique",
-          "role": "heavy attack specialist"
+          "affinity": "Keen",
+          "role": "part-time floor ornament"
         },
         "morgan": {
-          "name": "Shotel",
+          "name": "Iron Spear",
           "type": "Regional weapon",
           "upgrade": "Smithing path varies",
           "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "unpaid boss inspector"
+          "role": "close-range pressure"
         },
-        "chaosTrigger": "WHEN EITHER PLAYER APPLIES A SELF-BUFF",
+        "chaosTrigger": "WHEN THE FIGHT REACHES THREE MINUTES",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Dark Souls Department",
-          "text": "No jumping, no jump attacks, no Flask of Wondrous Physick, and no weapon skills until victory.",
-          "tier": "Grand",
-          "favor": 2
+          "name": "Living Off The Land",
+          "text": "Before victory, each player must land damage with one crafted offensive item.",
+          "tier": "True",
+          "favor": 1
         },
-        "flavor": "not sure what his deal is.",
+        "flavor": "boss-shaped inconvenience.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5518,14 +5524,14 @@
           "exit": true
         },
         "chase": {
-          "name": "Varre's Bouquet",
-          "type": "Hammer",
-          "upgrade": "Somber Smithing Stones",
-          "native": "Blood Tax",
+          "name": "Ripple Crescent Halberd",
+          "type": "Regional weapon",
+          "upgrade": "Smithing path varies",
+          "native": "Native skill",
           "infusable": false,
           "requires": "",
           "affinity": "Fixed / unique",
-          "role": "overqualified distraction"
+          "role": "emergency aggro recipient"
         },
         "morgan": {
           "name": "Curved Great Club",
@@ -5534,19 +5540,19 @@
           "native": "Native skill",
           "infusable": true,
           "requires": "",
-          "affinity": "Flame Art",
-          "role": "panic-roll coordinator"
+          "affinity": "Heavy",
+          "role": "rolling safety officer"
         },
-        "chaosTrigger": "WHEN THE BOSS GRABS EITHER PLAYER",
+        "chaosTrigger": "WHEN EITHER PLAYER REACHES ZERO FP",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "No Free Crits",
-          "text": "On the first stance break, deliberately skip the critical attack and bow or crouch instead.",
+          "name": "Lantern Protocol",
+          "text": "Both players must turn on a Lantern before the first attack and leave it on for the fight.",
           "tier": "True",
           "favor": 1
         },
-        "flavor": "regional target.",
+        "flavor": "confidence currently unsupported.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
@@ -5576,31 +5582,31 @@
           "exit": false
         },
         "chase": {
+          "name": "Great Stars",
+          "type": "Great Hammer",
+          "upgrade": "Smithing Stones",
+          "native": "Endure",
+          "infusable": true,
+          "requires": "",
+          "affinity": "Keen",
+          "role": "fog gate enthusiast"
+        },
+        "morgan": {
           "name": "Guardian’s Swordspear",
           "type": "Halberd",
           "upgrade": "Smithing Stones",
           "native": "Spinning Slash",
           "infusable": true,
           "requires": "",
-          "affinity": "Occult",
-          "role": "close-range pressure"
+          "affinity": "Quality",
+          "role": "heavy attack specialist"
         },
-        "morgan": {
-          "name": "Celebrant’s Sickle",
-          "type": "Dagger",
-          "upgrade": "Smithing Stones",
-          "native": "Quickstep",
-          "infusable": true,
-          "requires": "",
-          "affinity": "Blood",
-          "role": "accidental tank"
-        },
-        "chaosTrigger": "WHEN THE BOSS LANDS A CRITICAL / RIPOSTE-LIKE HIT ON A PLAYER",
+        "chaosTrigger": "WHEN THE TEAM LANDS A CRITICAL ATTACK",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Off The Sauce",
-          "text": "Do not use the Flask of Wondrous Physick for this encounter.",
+          "name": "No Aerial Budget",
+          "text": "Jump attacks are forbidden for the entire encounter. Normal jumping for traversal is allowed.",
           "tier": "True",
           "favor": 1
         },
@@ -5634,35 +5640,35 @@
           "exit": true
         },
         "chase": {
+          "name": "Celebrant’s Sickle",
+          "type": "Dagger",
+          "upgrade": "Smithing Stones",
+          "native": "Quickstep",
+          "infusable": true,
+          "requires": "",
+          "affinity": "Quality",
+          "role": "flask break supervisor"
+        },
+        "morgan": {
           "name": "Great Stars",
           "type": "Great Hammer",
           "upgrade": "Smithing Stones",
           "native": "Endure",
           "infusable": true,
           "requires": "",
-          "affinity": "Blood",
-          "role": "accidental tank"
+          "affinity": "Cold",
+          "role": "dodge specialist"
         },
-        "morgan": {
-          "name": "Guardian’s Swordspear",
-          "type": "Halberd",
-          "upgrade": "Smithing Stones",
-          "native": "Spinning Slash",
-          "infusable": true,
-          "requires": "",
-          "affinity": "Lightning",
-          "role": "stance-break goblin"
-        },
-        "chaosTrigger": "WHEN A PLAYER REACHES ZERO CRIMSON FLASKS",
+        "chaosTrigger": "WHEN EITHER PLAYER APPLIES A SELF-BUFF",
         "chaosTriggered": false,
         "chaosConsequence": "",
         "weirdness": {
-          "name": "Stealth Technology",
-          "text": "Use Mimic’s Veil before approaching the boss arena. Remain disguised for at least five seconds.",
+          "name": "Thank You For Your Service",
+          "text": "Use Prattling Pate “Thank You” after the boss reaches roughly half health.",
           "tier": "True",
           "favor": 1
         },
-        "flavor": "confidence currently unsupported.",
+        "flavor": "not sure what his deal is.",
         "penances": [],
         "createdAt": "2026-09-30T00:00:00.000Z"
       },
