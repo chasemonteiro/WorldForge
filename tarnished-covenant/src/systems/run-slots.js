@@ -98,6 +98,20 @@ function tcGuardBackend(b){
       return deleteRun(runId,expectedRevision);
     };
   }
+  // Undo, like delete, only touches the run open in this slot.
+  if(typeof b.undoLastSave==='function'){
+    const undoLastSave=b.undoLastSave.bind(b);
+    b.undoLastSave=async(runId,expectedRevision)=>{
+      const other=tcOtherSlotRunId();
+      if(!run?.id||runId!==run.id||tcRunMode(run.state)!==tcActiveSlot||(other&&other===runId)){
+        console.error(`Blocked undo in the ${tcActiveSlot} slot.`,{runId,openRun:run?.id});
+        throw new Error('That undo was stopped to protect your other run. Nothing was changed.');
+      }
+      const result=await undoLastSave(runId,expectedRevision);
+      if(result?.success&&result.state)tcAssertSlotRun({id:runId,state:result.state},'undo');
+      return result;
+    };
+  }
   // A save or load that fails may mean the partner deleted the room.
   const getRun=b.getRun.bind(b),updateRunGuarded=b.updateRun;
   b.getRun=async(runId)=>{try{return await getRun(runId);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};

@@ -3262,6 +3262,8 @@ async function createBackend(config = {}) {
 
 function createLocalBackend(warning = '') {
   let listener = null;
+  // The version the latest save replaced, for Undo (kept in memory only).
+  let replaced = null;
   return {
     mode: 'local',
     warning,
@@ -3288,6 +3290,7 @@ function createLocalBackend(warning = '') {
       const current = loadLocalRun();
       const revision = (current?.revision ?? expectedRevision) + 1;
       const run = { ...(current || {}), id: runId, state, revision };
+      replaced = current?.state ? { runId, revision: Number(current.revision ?? 0), state: current.state, at: Date.now() } : null;
       saveLocalRun(run);
       if (listener) queueMicrotask(() => listener(run));
       return { success: true, ...run };
@@ -3303,6 +3306,17 @@ function createLocalBackend(warning = '') {
     },
     async deleteArchive(id) { if (typeof tcLocalArchiveDrop === 'function') tcLocalArchiveDrop(id); return true; },
     async runDeleted() { return { deleted:false }; },
+    async undoLastSave(runId, expectedRevision) {
+      const current = loadLocalRun();
+      if (!current || Number(current.revision ?? 0) !== Number(expectedRevision ?? 0)) return { success:false, ...(current || {}) };
+      if (!replaced || replaced.runId !== runId || replaced.revision !== Number(current.revision) - 1) throw new Error('Nothing to undo');
+      if (Date.now() - replaced.at > 5 * 60 * 1000) throw new Error('Too late to undo that');
+      const back = { ...current, state: replaced.state, revision: Number(current.revision) + 1 };
+      replaced = { runId, revision: Number(current.revision), state: current.state, at: Date.now() };
+      saveLocalRun(back);
+      if (listener) queueMicrotask(() => listener(back));
+      return { success:true, ...back };
+    },
     subscribe(_runId, fn) { listener = fn; return () => { listener = null; }; }
   };
 }
@@ -3402,6 +3416,17 @@ function createSupabaseBackend(supabase) {
       const { error } = await supabase.rpc('delete_covenant_archive', { p_archive_id: id });
       if (error) throw error;
       return true;
+    },
+    // Puts back the version the latest save replaced, if nobody has saved
+    // since and it was within five minutes. See supabase/run-safety.sql.
+    async undoLastSave(runId, expectedRevision) {
+      const { data, error } = await supabase.rpc('undo_covenant_save', {
+        p_run_id: runId,
+        p_expected_revision: expectedRevision
+      });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { success: Boolean(row?.success), state: row?.state, revision: Number(row?.revision) };
     },
     // True only when the room was deleted on purpose (not for a network error).
     async runDeleted(runId) {
@@ -10727,8 +10752,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.4';
+const TC_VERSION='2.5';
 const TC_WHATS_NEW=[
+  ['2.5: Undo','After an action (filing a fight, spending Favor, an Appeal and so on), an Undo button waits by the navigation for a minute. One tap puts the run back as it was just before, on both phones, as long as nobody has saved since. Tap Undo again to put the action back.'],
   ['2.4: Delete a Covenant','Settings → Danger zone can now delete a Covenant for good, along with its Past Covenants, after you type DELETE. In co-op it’s gone for both of you, and the other phone is told who deleted it. Single Past Covenants can be deleted from inside each one.'],
   ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
   ['2.3.1: Hewg buys back','Sell any document from Hewg’s shelf you won’t use (Appeal Waivers, Refreshes, Letters of Clemency, Joint Appeals, Sanctioned Boss Kills) back to him for half price in Favor. From the Forge, or from its card in the Satchel.'],
@@ -10807,7 +10833,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: delete a Covenant, and Hewg buys back.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Undo, and deleting a Covenant.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -12605,6 +12631,20 @@ function tcGuardBackend(b){
       return deleteRun(runId,expectedRevision);
     };
   }
+  // Undo, like delete, only touches the run open in this slot.
+  if(typeof b.undoLastSave==='function'){
+    const undoLastSave=b.undoLastSave.bind(b);
+    b.undoLastSave=async(runId,expectedRevision)=>{
+      const other=tcOtherSlotRunId();
+      if(!run?.id||runId!==run.id||tcRunMode(run.state)!==tcActiveSlot||(other&&other===runId)){
+        console.error(`Blocked undo in the ${tcActiveSlot} slot.`,{runId,openRun:run?.id});
+        throw new Error('That undo was stopped to protect your other run. Nothing was changed.');
+      }
+      const result=await undoLastSave(runId,expectedRevision);
+      if(result?.success&&result.state)tcAssertSlotRun({id:runId,state:result.state},'undo');
+      return result;
+    };
+  }
   // A save or load that fails may mean the partner deleted the room.
   const getRun=b.getRun.bind(b),updateRunGuarded=b.updateRun;
   b.getRun=async(runId)=>{try{return await getRun(runId);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};
@@ -13171,9 +13211,85 @@ tcOpenArchiveView=function(rec){
 };
 /* --- End deleting a Covenant --- */
 
+/* --- Undo the last action (v2.5) ---
+   After a successful action (any commit that is not quiet and saved a new
+   revision, except Build Lab saves), an "Undo" pill waits above the
+   navigation for a minute. backend.undoLastSave(runId, revision) puts back
+   the version that save replaced, as a new revision, only if nobody has saved
+   since (server: undo_covenant_save in supabase/run-safety.sql, from
+   public.run_revisions; local: the replaced copy kept in memory). Afterwards
+   the pill offers "Put it back" for a minute, which is the same call again.
+   The slot guard only lets it touch the run open in this slot. */
+const TC_UNDO_MS=60000;
+let tcUndoOffer=null,tcUndoTimer=null,tcUndoBusy=false;
+function tcUndoShort(text){const t=String(text||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,68).trimEnd()+'…':t;}
+function tcHideUndo(){
+  clearTimeout(tcUndoTimer);tcUndoTimer=null;tcUndoOffer=null;
+  const el=document.querySelector('#tcUndo');
+  if(!el)return;
+  el.classList.add('out');setTimeout(()=>{if(!tcUndoOffer)el.remove();},220);
+}
+function tcOfferUndo(kind,label){
+  if(!run?.id||typeof backend?.undoLastSave!=='function')return;
+  clearTimeout(tcUndoTimer);
+  tcUndoOffer={runId:run.id,revision:Number(run.revision),kind,at:Date.now()};
+  let el=document.querySelector('#tcUndo');
+  if(!el){el=document.createElement('div');el.id='tcUndo';el.setAttribute('role','status');document.body.appendChild(el);}
+  el.className=kind==='redo'?'redo':'';
+  el.innerHTML=`<button type="button" data-undo>${kind==='redo'?'Put it back':'Undo'}</button><span>${h(kind==='redo'?`Undone: ${tcUndoShort(label)}`:tcUndoShort(label))}</span><i aria-hidden="true"></i>`;
+  const bar=el.querySelector('i');
+  if(bar?.animate&&!tcReducedMotion())bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:TC_UNDO_MS,easing:'linear',fill:'forwards'});
+  tcUndoTimer=setTimeout(tcHideUndo,TC_UNDO_MS);
+}
+// Offer Undo after a real action.
+const tcCommitBeforeUndo=commit;
+commit=async function(nextState,options={}){
+  const runId=run?.id,revision=Number(run?.revision);
+  const ok=await tcCommitBeforeUndo(nextState,options);
+  if(ok&&!options?.quiet&&run?.id===runId&&Number(run.revision)>revision){
+    const action=run.state?.lastAction||'Your last action';
+    if(!/’s build\.$|'s build\.$/.test(action))tcOfferUndo('undo',action);
+  }
+  return ok;
+};
+async function tcUndoNow(){
+  const offer=tcUndoOffer;if(!offer||tcUndoBusy)return;
+  if(pending)return setToast('One action is still saving.');
+  if(!run?.id||run.id!==offer.runId||Number(run.revision)!==offer.revision){tcHideUndo();return setToast('Someone saved since, so there’s nothing to undo.');}
+  const label=offer.kind==='redo'?'':run.state?.lastAction;
+  tcUndoBusy=true;pending=true;
+  const btn=document.querySelector('#tcUndo [data-undo]');if(btn){btn.disabled=true;btn.textContent=offer.kind==='redo'?'Putting back…':'Undoing…';}
+  try{
+    const res=await backend.undoLastSave(offer.runId,offer.revision);
+    const revision=Number(res?.revision||0);
+    if(res?.state&&revision>=Number(run.revision||0)&&run?.id===offer.runId){
+      const previousState=run.state;
+      run={...run,state:tcNormalizeRunState(res.state),revision};
+      if(typeof tcClearStaleSharedTransients==='function')tcClearStaleSharedTransients(previousState,run.state);
+      pendingRewardReveal=null;pendingRevealId=null;
+      renderRun();
+    }
+    if(!res?.success){tcHideUndo();setToast('Someone saved since, so nothing was undone.');return;}
+    if(offer.kind==='redo'){tcHideUndo();setToast('Put back.');}
+    else{setToast('Undone.');tcOfferUndo('redo',label);}
+  }catch(error){
+    console.warn('Undo failed',error);
+    const msg=String(error?.message||'');
+    tcHideUndo();
+    setToast(/Too late/.test(msg)?'Too late to undo that.':/Nothing to undo/.test(msg)?'There’s nothing to undo.':/protect/.test(msg)?msg:'Couldn’t undo. Nothing was changed.');
+  }finally{tcUndoBusy=false;pending=false;}
+}
+document.addEventListener('click',event=>{if(event.target.closest('#tcUndo [data-undo]')){event.preventDefault();tcUndoNow();}});
+// The offer ends when a newer save arrives, the run closes or another opens.
+tcWatchBody(()=>{
+  if(!tcUndoOffer||tcUndoBusy)return;
+  if(!run?.id||run.id!==tcUndoOffer.runId||Number(run.revision)!==tcUndoOffer.revision)tcHideUndo();
+});
+/* --- End undo --- */
+
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261204-v2.4';
+const TC_BUILD_ID='20261204-v2.5';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -15445,6 +15561,18 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-theme-card p{margin:2px 0 0;font-family:var(--serif)!important;font-size:14.5px;line-height:1.4;color:#d9cbb2;text-transform:none;letter-spacing:0}
 :is(#app,html) .tc-theme-card .tc-theme-rules{font-style:italic;color:#a89880}
 :is(#app,html) .tc-theme-card .tc-theme-off{color:#e08a7a;font-style:italic}
+
+/* --- Undo --- */
+#tcUndo{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:89;max-width:520px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid rgba(232,194,122,.45);border-radius:3px;background:linear-gradient(180deg,#221a12,#130f0b);box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden;animation:tcToastIn .28s cubic-bezier(.2,.9,.25,1) both}
+html:has(#toast) #tcUndo{bottom:calc(128px + env(safe-area-inset-bottom))}
+html:not(:has(.tc-bottom-nav)) #tcUndo{bottom:calc(16px + env(safe-area-inset-bottom))}
+html:not(:has(.tc-bottom-nav)):has(#toast) #tcUndo{bottom:calc(72px + env(safe-area-inset-bottom))}
+#tcUndo.out{animation:tcToastOut .22s ease-in both}
+#tcUndo button{min-height:40px;min-width:76px;padding:0 14px;border:1px solid #e8c27a;border-radius:3px;background:linear-gradient(180deg,rgba(232,194,122,.22),rgba(232,194,122,.06));color:#ffe2a6;font-family:var(--display);font-size:14px;letter-spacing:.06em}
+#tcUndo button:disabled{opacity:.6}
+#tcUndo span{min-width:0;font-family:var(--serif);font-size:14px;font-style:italic;line-height:1.3;color:#cdbfa6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#tcUndo i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#c9a25c;transform-origin:left center;opacity:.7}
+@media(prefers-reduced-motion:reduce){#tcUndo,#tcUndo.out{animation:none}}
 
 /* --- Deleting a Covenant --- */
 .tc-past-delete{display:block;margin:28px auto 8px;min-height:44px;padding:6px 14px;border:0;background:none;color:#e08a7a;font-family:var(--serif);font-size:15px;font-style:italic;text-decoration:underline;text-decoration-color:rgba(224,138,122,.4);text-underline-offset:3px}
