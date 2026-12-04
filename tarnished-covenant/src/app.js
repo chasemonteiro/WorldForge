@@ -1382,6 +1382,15 @@ function createLocalBackend(warning = '') {
     },
     async listArchives() { return (typeof tcLocalArchives === 'function' ? tcLocalArchives() : []).map(({state, ...rest}) => rest); },
     async getArchive(id) { return (typeof tcLocalArchives === 'function' ? tcLocalArchives() : []).find(a => a.id === id) || null; },
+    async deleteRun(runId, expectedRevision) {
+      const current = loadLocalRun();
+      if (current && Number(current.revision ?? 0) !== Number(expectedRevision ?? 0)) return { success:false, ...current };
+      clearLocalRun();
+      if (typeof tcLocalArchiveDropRun === 'function') tcLocalArchiveDropRun(runId);
+      return { success:true, id: runId };
+    },
+    async deleteArchive(id) { if (typeof tcLocalArchiveDrop === 'function') tcLocalArchiveDrop(id); return true; },
+    async runDeleted() { return { deleted:false }; },
     subscribe(_runId, fn) { listener = fn; return () => { listener = null; }; }
   };
 }
@@ -1465,6 +1474,29 @@ function createSupabaseBackend(supabase) {
         .single();
       if (error) throw error;
       return data;
+    },
+    // Deletes the room for good (its members and Past Covenants go with it),
+    // only if this phone holds the latest save. See supabase/run-delete.sql.
+    async deleteRun(runId, expectedRevision) {
+      const { data, error } = await supabase.rpc('delete_covenant_run', {
+        p_run_id: runId,
+        p_expected_revision: expectedRevision
+      });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { success: Boolean(row?.success), id: runId, revision: Number(row?.revision) };
+    },
+    async deleteArchive(id) {
+      const { error } = await supabase.rpc('delete_covenant_archive', { p_archive_id: id });
+      if (error) throw error;
+      return true;
+    },
+    // True only when the room was deleted on purpose (not for a network error).
+    async runDeleted(runId) {
+      const { data, error } = await supabase.rpc('covenant_run_deleted', { p_run_id: runId });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { deleted: Boolean(row?.deleted), deletedAt: row?.deleted_at || null, deletedBy: row?.deleted_by || '' };
     },
     subscribe(runId, fn) {
       if (channel) supabase.removeChannel(channel);
@@ -5306,9 +5338,10 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/solo-words.js}}
 {{src/systems/run-slots.js}}
 {{src/systems/solo-mode.js}}
+{{src/systems/run-delete.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.3.2';
+const TC_BUILD_ID='20261204-v2.4';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

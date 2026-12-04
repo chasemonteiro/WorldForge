@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.3.2';
+const TC_VERSION='2.4';
 const TC_WHATS_NEW=[
+  ['2.4: Delete a Covenant','Settings → Danger zone can now delete a Covenant for good, along with its Past Covenants, after you type DELETE. In co-op it’s gone for both of you, and the other phone is told who deleted it. Single Past Covenants can be deleted from inside each one.'],
   ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
   ['2.3.1: Hewg buys back','Sell any document from Hewg’s shelf you won’t use (Appeal Waivers, Refreshes, Letters of Clemency, Joint Appeals, Sanctioned Boss Kills) back to him for half price in Favor. From the Forge, or from its card in the Satchel.'],
   ['2.3: Character runs','Choose a character for each of you when a Covenant begins, or spin the reel (it’s final). Sixteen new characters join the ten, each with weapon classes, spells, armor and a stat rule. Runs start as a Wretch with the Lands Between Rune spent, and the Build tab quietly marks whether your stats keep to the rule.'],
@@ -149,12 +150,13 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Hewg buys back, and character runs.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: delete a Covenant, and Hewg buys back.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
       <button type="button" class="tc-set-row" data-set="restart"><span><strong>Begin a new Covenant</strong><small>This run is saved to Past Covenants, then a fresh run starts${together?' for both of you':''}.</small></span></button>
       <div id="restartConfirm"></div>
+      <button type="button" class="tc-set-row" data-set="delete"><span><strong>Delete this Covenant</strong><small>Gone for good${together?' for both of you':''}, along with its Past Covenants. This can’t be undone.</small></span></button>
     </div>
     ${tcSettingsFooter(state)}
   </section>${navMarkup('settings')}`;
@@ -236,6 +238,8 @@ function tcSettingsAction(kind){
     if(pending)return setToast('One action is still saving.');
     if(typeof tcGoToTitle==='function')return tcGoToTitle();
     unsubscribe?.();run=null;renderHome();
+  }else if(kind==='delete'){
+    if(typeof tcConfirmDeleteRun==='function')tcConfirmDeleteRun();
   }else if(kind==='restart'){
     const s=tcSettingsSheet('Begin a new Covenant?',`<p class="tc-set-p">This run is saved to Past Covenants, where you can open it any time. Then bosses, regions, Favor and the Satchel start fresh${backend?.mode==='shared'?' for both of you':''}. The saved run can be read but not resumed.</p><label class="tc-set-label" for="tcRestartWord">Type RESTART to continue</label><input id="tcRestartWord" class="tc-pick-search" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn curse" data-confirm-restart disabled>Continue</button>`);
     const input=s.el.querySelector('#tcRestartWord'),go=s.el.querySelector('[data-confirm-restart]');
