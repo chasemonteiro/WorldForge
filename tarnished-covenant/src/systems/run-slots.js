@@ -86,6 +86,22 @@ function tcGuardBackend(b){
     return createRun(displayName,state);
   };
   b.joinRun=async(code,displayName)=>tcAssertSlotRun(await joinRun(code,displayName),'join');
+  // Deleting is allowed only for the run open in this slot.
+  if(typeof b.deleteRun==='function'){
+    const deleteRun=b.deleteRun.bind(b);
+    b.deleteRun=async(runId,expectedRevision)=>{
+      const other=tcOtherSlotRunId();
+      if(!run?.id||runId!==run.id||tcRunMode(run.state)!==tcActiveSlot||(other&&other===runId)){
+        console.error(`Blocked delete in the ${tcActiveSlot} slot.`,{runId,openRun:run?.id});
+        throw new Error('That delete was stopped to protect your other run. Nothing was changed.');
+      }
+      return deleteRun(runId,expectedRevision);
+    };
+  }
+  // A save or load that fails may mean the partner deleted the room.
+  const getRun=b.getRun.bind(b),updateRunGuarded=b.updateRun;
+  b.getRun=async(runId)=>{try{return await getRun(runId);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};
+  b.updateRun=async(runId,expectedRevision,state)=>{try{return await updateRunGuarded(runId,expectedRevision,state);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};
   b.__tcSlotGuard=true;
   return b;
 }

@@ -3294,6 +3294,15 @@ function createLocalBackend(warning = '') {
     },
     async listArchives() { return (typeof tcLocalArchives === 'function' ? tcLocalArchives() : []).map(({state, ...rest}) => rest); },
     async getArchive(id) { return (typeof tcLocalArchives === 'function' ? tcLocalArchives() : []).find(a => a.id === id) || null; },
+    async deleteRun(runId, expectedRevision) {
+      const current = loadLocalRun();
+      if (current && Number(current.revision ?? 0) !== Number(expectedRevision ?? 0)) return { success:false, ...current };
+      clearLocalRun();
+      if (typeof tcLocalArchiveDropRun === 'function') tcLocalArchiveDropRun(runId);
+      return { success:true, id: runId };
+    },
+    async deleteArchive(id) { if (typeof tcLocalArchiveDrop === 'function') tcLocalArchiveDrop(id); return true; },
+    async runDeleted() { return { deleted:false }; },
     subscribe(_runId, fn) { listener = fn; return () => { listener = null; }; }
   };
 }
@@ -3377,6 +3386,29 @@ function createSupabaseBackend(supabase) {
         .single();
       if (error) throw error;
       return data;
+    },
+    // Deletes the room for good (its members and Past Covenants go with it),
+    // only if this phone holds the latest save. See supabase/run-delete.sql.
+    async deleteRun(runId, expectedRevision) {
+      const { data, error } = await supabase.rpc('delete_covenant_run', {
+        p_run_id: runId,
+        p_expected_revision: expectedRevision
+      });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { success: Boolean(row?.success), id: runId, revision: Number(row?.revision) };
+    },
+    async deleteArchive(id) {
+      const { error } = await supabase.rpc('delete_covenant_archive', { p_archive_id: id });
+      if (error) throw error;
+      return true;
+    },
+    // True only when the room was deleted on purpose (not for a network error).
+    async runDeleted(runId) {
+      const { data, error } = await supabase.rpc('covenant_run_deleted', { p_run_id: runId });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      return { deleted: Boolean(row?.deleted), deletedAt: row?.deleted_at || null, deletedBy: row?.deleted_by || '' };
     },
     subscribe(runId, fn) {
       if (channel) supabase.removeChannel(channel);
@@ -10695,8 +10727,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.3.2';
+const TC_VERSION='2.4';
 const TC_WHATS_NEW=[
+  ['2.4: Delete a Covenant','Settings → Danger zone can now delete a Covenant for good, along with its Past Covenants, after you type DELETE. In co-op it’s gone for both of you, and the other phone is told who deleted it. Single Past Covenants can be deleted from inside each one.'],
   ['2.3.2: Lighter on the battery','Under the hood: the app watched the screen eighteen separate ways; now it watches once and shares the news. Nothing looks different.'],
   ['2.3.1: Hewg buys back','Sell any document from Hewg’s shelf you won’t use (Appeal Waivers, Refreshes, Letters of Clemency, Joint Appeals, Sanctioned Boss Kills) back to him for half price in Favor. From the Forge, or from its card in the Satchel.'],
   ['2.3: Character runs','Choose a character for each of you when a Covenant begins, or spin the reel (it’s final). Sixteen new characters join the ten, each with weapon classes, spells, armor and a stat rule. Runs start as a Wretch with the Lands Between Rune spent, and the Build tab quietly marks whether your stats keep to the rule.'],
@@ -10774,12 +10807,13 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Hewg buys back, and character runs.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: delete a Covenant, and Hewg buys back.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
       <button type="button" class="tc-set-row" data-set="restart"><span><strong>Begin a new Covenant</strong><small>This run is saved to Past Covenants, then a fresh run starts${together?' for both of you':''}.</small></span></button>
       <div id="restartConfirm"></div>
+      <button type="button" class="tc-set-row" data-set="delete"><span><strong>Delete this Covenant</strong><small>Gone for good${together?' for both of you':''}, along with its Past Covenants. This can’t be undone.</small></span></button>
     </div>
     ${tcSettingsFooter(state)}
   </section>${navMarkup('settings')}`;
@@ -10861,6 +10895,8 @@ function tcSettingsAction(kind){
     if(pending)return setToast('One action is still saving.');
     if(typeof tcGoToTitle==='function')return tcGoToTitle();
     unsubscribe?.();run=null;renderHome();
+  }else if(kind==='delete'){
+    if(typeof tcConfirmDeleteRun==='function')tcConfirmDeleteRun();
   }else if(kind==='restart'){
     const s=tcSettingsSheet('Begin a new Covenant?',`<p class="tc-set-p">This run is saved to Past Covenants, where you can open it any time. Then bosses, regions, Favor and the Satchel start fresh${backend?.mode==='shared'?' for both of you':''}. The saved run can be read but not resumed.</p><label class="tc-set-label" for="tcRestartWord">Type RESTART to continue</label><input id="tcRestartWord" class="tc-pick-search" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn curse" data-confirm-restart disabled>Continue</button>`);
     const input=s.el.querySelector('#tcRestartWord'),go=s.el.querySelector('[data-confirm-restart]');
@@ -12557,6 +12593,22 @@ function tcGuardBackend(b){
     return createRun(displayName,state);
   };
   b.joinRun=async(code,displayName)=>tcAssertSlotRun(await joinRun(code,displayName),'join');
+  // Deleting is allowed only for the run open in this slot.
+  if(typeof b.deleteRun==='function'){
+    const deleteRun=b.deleteRun.bind(b);
+    b.deleteRun=async(runId,expectedRevision)=>{
+      const other=tcOtherSlotRunId();
+      if(!run?.id||runId!==run.id||tcRunMode(run.state)!==tcActiveSlot||(other&&other===runId)){
+        console.error(`Blocked delete in the ${tcActiveSlot} slot.`,{runId,openRun:run?.id});
+        throw new Error('That delete was stopped to protect your other run. Nothing was changed.');
+      }
+      return deleteRun(runId,expectedRevision);
+    };
+  }
+  // A save or load that fails may mean the partner deleted the room.
+  const getRun=b.getRun.bind(b),updateRunGuarded=b.updateRun;
+  b.getRun=async(runId)=>{try{return await getRun(runId);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};
+  b.updateRun=async(runId,expectedRevision,state)=>{try{return await updateRunGuarded(runId,expectedRevision,state);}catch(error){if(typeof tcCheckDeleted==='function')tcCheckDeleted(runId);throw error;}};
   b.__tcSlotGuard=true;
   return b;
 }
@@ -12977,9 +13029,151 @@ renderRun=function(){
 };
 /* --- End solo play --- */
 
+/* --- Deleting a Covenant (v2.4) ---
+   Settings → Danger zone → "Delete this Covenant", behind a typed DELETE.
+   backend.deleteRun(runId, expectedRevision) removes the room for good: on the
+   shared backend the server (supabase/run-delete.sql) deletes the run, its
+   members and its Past Covenants, but only if this phone holds the latest
+   save; locally it drops the slot's saved run and its archives. The slot guard
+   (run-slots.js) only lets it target the run open in this slot.
+   The other phone: when a load or save fails, tcCheckDeleted asks the server
+   whether the room was deleted on purpose (covenant_run_deleted). Only a yes
+   empties that slot; a network or sign-in problem never does.
+   Single Past Covenants are deleted from inside their viewer. */
+function tcLocalArchiveDrop(id){
+  const list=tcLocalArchives().filter(a=>a.id!==id);
+  try{localStorage.setItem(TC_LOCAL_ARCHIVE_KEY,JSON.stringify(list));}catch(error){console.warn(error);}
+}
+function tcLocalArchiveDropRun(runId){
+  const list=tcLocalArchives().filter(a=>a.run_id!==runId);
+  try{localStorage.setItem(TC_LOCAL_ARCHIVE_KEY,JSON.stringify(list));}catch(error){console.warn(error);}
+}
+// Forget a slot's run on this phone: its session and its title-screen card.
+function tcForgetSlot(slot){
+  if(slot==='solo'){try{localStorage.removeItem(TC_SOLO_SESSION_KEY);}catch{}}
+  else{tcClearCoopSession();tcSlotIncomingCode='';}
+  const cache=tcTitleCache();delete cache[slot];tcSaveTitleCache(cache);
+}
+// A notice that stays on the title screen (a toast is wiped by its redraw)
+// until a run is opened.
+let tcTitleNotice='';
+tcWatchBody(()=>{
+  const screen=app.querySelector('.tc-title-screen');
+  if(!screen){if(run)tcTitleNotice='';return;}
+  if(!tcTitleNotice||screen.querySelector('.tc-title-notice'))return;
+  const note=document.createElement('p');note.className='tc-title-notice';note.setAttribute('role','status');note.textContent=tcTitleNotice;
+  screen.querySelector('.tc-title-cards')?.before(note);
+});
+function tcLeaveDeletedRun(slot,message){
+  unsubscribe?.();unsubscribe=null;
+  run=null;postBattleReport=null;pendingRewardReveal=null;pendingRevealId=null;
+  document.querySelectorAll('.tc-pick-sheet-wrap,.tc-past-view,.tc-overlay').forEach(el=>el.remove());
+  tcForgetSlot(slot);
+  tcTitleNotice=message||'';
+  tcGoToTitle();
+}
+const tcDeletedChecks=new Map(),tcDeletedSeen=new Map();
+async function tcCheckDeleted(runId){
+  if(!runId||backend?.mode!=='shared'||typeof backend.runDeleted!=='function')return false;
+  const last=tcDeletedChecks.get(runId)||0;
+  if(Date.now()-last<20000)return false;
+  tcDeletedChecks.set(runId,Date.now());
+  let res=null;
+  try{res=await backend.runDeleted(runId);}catch(error){console.warn('Delete check unavailable',error);return false;}
+  if(!res?.deleted)return false;
+  const slot=tcLoadCoopSession()?.runId===runId?'coop':(tcLoadSoloSession()?.runId===runId?'solo':null);
+  if(!slot)return true;
+  const who=String(res.deletedBy||'').trim();
+  const message=slot==='solo'?'Your solo Covenant was deleted.':`${who||'Your partner'} deleted your co-op Covenant.`;
+  tcDeletedSeen.set(runId,message);
+  if(run?.id===runId)tcLeaveDeletedRun(slot,message);
+  else{
+    tcForgetSlot(slot);
+    // While resuming, the resume wrapper below takes the phone to the title.
+    if(!run){tcTitleNotice=message;if(!tcRecoveryInProgress&&app.querySelector('.tc-title-screen'))tcRenderTitle();}
+    else setToast(message);
+  }
+  return true;
+}
+// Resuming a run that was deleted: go to the title instead of retrying.
+const tcRecoverRememberedRunBeforeDelete=tcRecoverRememberedRun;
+tcRecoverRememberedRun=async function(){
+  const remembered={...(session||{})};
+  const result=await tcRecoverRememberedRunBeforeDelete();
+  if(result===false&&remembered.runId){
+    tcDeletedChecks.delete(remembered.runId);
+    await tcCheckDeleted(remembered.runId);
+    const message=tcDeletedSeen.get(remembered.runId);
+    if(message&&!run){tcTitleNotice=message;tcGoToTitle();}
+  }
+  return result;
+};
+
+function tcConfirmDeleteRun(){
+  if(!run?.id||!run.state)return;
+  if(pending)return setToast('One action is still saving.');
+  const state=run.state,solo=tcIsSolo(state),together=backend?.mode==='shared'&&!solo;
+  const fights=Array.isArray(state.history)?state.history.length:0;
+  const where=String(state.region||'').replace(/ · DLC$/,'');
+  const s=tcSettingsSheet('Delete this Covenant?',`<p class="tc-set-p">This deletes the run${where?` in ${h(where)}`:''}, ${fights} ${fights===1?'fight':'fights'} in, <strong>for good</strong>${together?', on both phones':''}. It isn’t saved to Past Covenants.</p>
+    <p class="tc-set-p" data-del-archives>Checking for Past Covenants saved in this ${solo?'run':'room'}…</p>
+    <p class="tc-set-p muted">To keep a copy, use Begin a new Covenant instead, or download a backup first.</p>
+    <label class="tc-set-label" for="tcDeleteWord">Type DELETE to continue</label>
+    <input id="tcDeleteWord" class="tc-pick-search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+    <button type="button" class="btn curse" data-confirm-delete disabled>Delete it for good</button>`);
+  const input=s.el.querySelector('#tcDeleteWord'),go=s.el.querySelector('[data-confirm-delete]'),note=s.el.querySelector('[data-del-archives]');
+  Promise.resolve(typeof backend?.listArchives==='function'?backend.listArchives(run.id):[]).then(list=>{
+    const n=Array.isArray(list)?list.length:0;
+    note.textContent=n?`${n} ${n===1?'Past Covenant':'Past Covenants'} saved here will be deleted too.`:'No Past Covenants are saved here.';
+  }).catch(()=>{note.textContent='Any Past Covenants saved here will be deleted too.';});
+  input.addEventListener('input',()=>{go.disabled=input.value.trim().toUpperCase()!=='DELETE';});
+  go.addEventListener('click',async()=>{
+    if(go.disabled)return;
+    go.disabled=true;input.disabled=true;go.textContent='Deleting…';
+    const slot=tcActiveSlot,runId=run.id;
+    try{
+      const res=await backend.deleteRun(runId,run.revision);
+      if(!res?.success){
+        s.close();
+        try{const fresh=await backend.getRun(runId);if(fresh?.state&&run?.id===runId){run={...run,...fresh,state:tcNormalizeRunState(fresh.state)};renderRun();}}catch(error){console.warn(error);}
+        setToast('A newer save just arrived, so nothing was deleted. Check it and try again.');
+        return;
+      }
+      s.close();
+      tcLeaveDeletedRun(slot,'Covenant deleted.');
+    }catch(error){
+      console.warn('Delete failed',error);
+      go.textContent='Delete it for good';input.disabled=false;go.disabled=input.value.trim().toUpperCase()!=='DELETE';
+      setToast(String(error?.message||'').includes('protect')?error.message:'Couldn’t delete it. Nothing was changed. Check your connection and try again.');
+    }
+  });
+}
+
+// Past Covenants: delete one from inside its viewer.
+const tcOpenArchiveViewBeforeDelete=tcOpenArchiveView;
+tcOpenArchiveView=function(rec){
+  tcOpenArchiveViewBeforeDelete(rec);
+  const view=document.querySelector('.tc-past-view');
+  if(!view||!rec?.id||typeof backend?.deleteArchive!=='function')return;
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='tc-past-delete';btn.textContent='Delete this Past Covenant';
+  view.querySelector('.tc-past-inner')?.appendChild(btn);
+  btn.addEventListener('click',()=>{
+    const s=tcSettingsSheet('Delete this Past Covenant?',`<p class="tc-set-p">It’s removed from Past Covenants for good${backend?.mode==='shared'?' on both phones':''}. Your current run isn’t touched.</p><button type="button" class="btn curse" data-confirm-archive-delete>Delete it</button>`);
+    s.el.classList.add('tc-over-past');
+    const go=s.el.querySelector('[data-confirm-archive-delete]');
+    go.addEventListener('click',async()=>{
+      go.disabled=true;go.textContent='Deleting…';
+      try{await backend.deleteArchive(rec.id);s.close();view.remove();setToast('Past Covenant deleted.');}
+      catch(error){console.warn(error);go.disabled=false;go.textContent='Delete it';setToast('Couldn’t delete it. Nothing was changed.');}
+    });
+  });
+};
+/* --- End deleting a Covenant --- */
+
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261203-v2.3.2';
+const TC_BUILD_ID='20261204-v2.4';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -15251,6 +15445,12 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-theme-card p{margin:2px 0 0;font-family:var(--serif)!important;font-size:14.5px;line-height:1.4;color:#d9cbb2;text-transform:none;letter-spacing:0}
 :is(#app,html) .tc-theme-card .tc-theme-rules{font-style:italic;color:#a89880}
 :is(#app,html) .tc-theme-card .tc-theme-off{color:#e08a7a;font-style:italic}
+
+/* --- Deleting a Covenant --- */
+.tc-past-delete{display:block;margin:28px auto 8px;min-height:44px;padding:6px 14px;border:0;background:none;color:#e08a7a;font-family:var(--serif);font-size:15px;font-style:italic;text-decoration:underline;text-decoration-color:rgba(224,138,122,.4);text-underline-offset:3px}
+.tc-past-delete:disabled{opacity:.5}
+.tc-pick-sheet-wrap.tc-over-past{z-index:90}
+.tc-title-notice{margin:0 auto 14px;max-width:340px;padding:9px 14px;border:1px solid rgba(208,103,90,.45);border-radius:3px;background:rgba(60,18,14,.45);font-family:var(--serif);font-size:15px;font-style:italic;line-height:1.4;text-align:center;color:#f0b4a6}
 
 /* --- Hewg buys back --- */
 :is(#app,html) .tc-forge-sell-help,:is(#app,html) .tc-forge-sell-empty{margin:-4px 0 10px;font-family:var(--serif)!important;font-size:14px;font-style:italic;line-height:1.4;color:#a89880;text-transform:none!important;letter-spacing:0!important}
