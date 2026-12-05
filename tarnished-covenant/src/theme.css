@@ -1829,6 +1829,15 @@ html.tc-pref-quiet .tc-quip{display:none!important}
 :is(#app,html) .tc-pickup .tc-pickup-rule{margin-top:3px;font-size:13px;font-style:italic;color:#a89880}
 :is(#app,html) .tc-pickup .tc-trip-tally{margin-top:4px;font-size:13px;color:#e08a7a}
 :is(#app,html) .tc-pickup-box{min-width:0;max-width:100%}
+:is(#app,html) .tc-chaos-timer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:12px 0 2px;padding:10px 12px;border:1px solid rgba(217,122,102,.35);background:rgba(20,6,4,.45);text-align:left}
+:is(#app,html) .tc-chaos-timer .tc-timer-face{font-family:var(--display);font-size:34px;line-height:1;letter-spacing:.04em;color:#f0ddb2;font-variant-numeric:tabular-nums}
+:is(#app,html) .tc-chaos-timer .tc-timer-btn{min-width:84px;min-height:42px;padding:6px 14px;border:1px solid #c9a25c;background:transparent;color:#f0ddb2;font-family:var(--display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+:is(#app,html) .tc-chaos-timer small{grid-column:1/-1;font-family:var(--serif);font-style:italic;font-size:13px;line-height:1.35;color:#a89880;letter-spacing:0;text-transform:none}
+:is(#app,html) .tc-chaos-timer.running{border-color:#e8c27a}
+:is(#app,html) .tc-chaos-timer.done{border-color:#e05a44;animation:tcTimerFlash .7s ease-in-out 6}
+:is(#app,html) .tc-chaos-timer.done .tc-timer-face{color:#ff9a84;font-size:26px}
+@keyframes tcTimerFlash{0%,100%{background:rgba(20,6,4,.45)}50%{background:rgba(190,50,30,.45)}}
+@media (prefers-reduced-motion:reduce){:is(#app,html) .tc-chaos-timer.done{animation:none;background:rgba(150,40,25,.4)}}
 :is(#app,html) .tc-trip-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}
 :is(#app,html) .tc-trip-row .btn,:is(#app,html) .tc-trip-appeal{min-width:0!important;min-height:40px;margin:0!important;padding:7px 4px!important;font-size:15px!important;white-space:normal!important}
 :is(#app,html) .tc-trip-appeal{width:100%;margin-top:6px!important}

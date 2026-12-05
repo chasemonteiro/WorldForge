@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.6';
+const TC_VERSION='2.6.1';
 const TC_WHATS_NEW=[
+  ['2.6.1: Chaos timers','When a Chaos trigger or decree names 15 seconds or more (“30 seconds after the first player damages the boss”, “when the fight reaches three minutes”, “nobody may heal for 20 seconds”), its card now has a small timer. Tap Start; at zero the phone buzzes and the timer flashes. It runs on your phone only and saves nothing to the run.'],
   ['2.6: Character runs go on the road','In a character run, weapons now come from any region you could reach by now, not just this one, and each of you gets every weapon your character allows once before any repeats. When yours lies elsewhere, the Weapons tab says where and you fetch it alone: Trip failed or Fetched it. First-try fetches pay +1 Favor; three failed trips and the weapon can be Appealed free. The Dossier keeps count. Other runs are dealt as before.'],
   ['2.5.1: Undo lives in Settings','No more Undo button popping up while you play. Settings → The run → Undo your last action, with a confirm, for five minutes after you do something (as long as nobody saves after it). The same row can put it back.'],
   ['2.5: Undo','After an action (filing a fight, spending Favor, an Appeal and so on), an Undo button waits by the navigation for a minute. One tap puts the run back as it was just before, on both phones, as long as nobody has saved since. Tap Undo again to put the action back.'],
@@ -154,7 +155,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: character runs go on the road.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Chaos timers.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
