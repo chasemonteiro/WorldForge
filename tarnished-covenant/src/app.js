@@ -5360,6 +5360,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 
 {{src/systems/covenant-bingo.js}}
 {{src/systems/character-dealing.js}}
+{{src/systems/chaos-timer.js}}
 
 {{src/systems/solo-words.js}}
 {{src/systems/run-slots.js}}
@@ -5368,7 +5369,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261204-v2.6';
+const TC_BUILD_ID='20261205-v2.6.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
