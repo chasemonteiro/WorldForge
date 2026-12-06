@@ -9,7 +9,7 @@
    Appeal for that player (normal penalty) unless weapons are already locked by
    a world victory; the counter then starts again. */
 const TC_RULE_INFO={
-  kitRoll:['Kit roll','Each fight also deals each of you two talismans to wear.'],
+  kitRoll:['Kit roll','Each fight also deals each of you a loadout from this region: a shield or a spell with its staff or seal, an Ash of War, and in solo a Spirit Ash.'],
   strikes:['Strikes','Count your deaths. A third death in one fight re-draws that player’s weapon, with an Appeal penalty.']
 };
 function tcRules(state){const r=state?.rules;return {kitRoll:Boolean(r?.kitRoll),strikes:Boolean(r?.strikes)};}
@@ -61,7 +61,7 @@ const tcCompleteEncounterBeforeRules=completeEncounter;
 completeEncounter=function(state,actor){
   const next=tcCompleteEncounterBeforeRules(state,actor),c=state?.current,entry=next?.history?.[0];
   if(entry&&c){
-    if(c.kit)entry.kit={chase:[...(c.kit.chase||[])],morgan:[...(c.kit.morgan||[])]};
+    if(c.kit)entry.kit=c.kit.v===2?{v:2,chase:structuredClone(c.kit.chase||null),morgan:structuredClone(c.kit.morgan||null)}:{chase:[...(c.kit.chase||[])],morgan:[...(c.kit.morgan||[])]};
     if(c.strikes)entry.deaths={chase:Number(c.strikes.totalChase??c.strikes.chase??0),morgan:Number(c.strikes.totalMorgan??c.strikes.morgan??0)};
   }
   return next;

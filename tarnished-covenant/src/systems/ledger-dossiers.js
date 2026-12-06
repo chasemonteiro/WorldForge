@@ -28,7 +28,7 @@ function tcDossierRow(entry,index,state){
   ].join('');
   return `<details class="tc-dossier-row ${capstone?'capstone':''}" ${capstone?'data-capstone':''} ${chaos?'data-chaos':''} ${penalties?'data-penalty':''}>
     <summary><span class="tc-dr-date">${h(date||'')}</span><span class="tc-dr-main"><strong>${h(entry?.name||'Unknown foe')}</strong><small>${weapons||'No weapons on record'}</small></span><span class="tc-dr-marks">${marks}</span></summary>
-    <div class="tc-dr-evidence">${typeof tcDossierRemark==='function'?tcQuip(tcDossierRemark(entry),'tc-dossier-remark'):''}${entry?.kit?`<p class="tc-dr-kit">Talismans worn: ${h(names[0])} — ${h((entry.kit.chase||[]).join(', ')||'none')}; ${h(names[1])} — ${h((entry.kit.morgan||[]).join(', ')||'none')}.</p>`:''}${tcDossierEvidence(entry,index,state)}</div>
+    <div class="tc-dr-evidence">${typeof tcDossierRemark==='function'?tcQuip(tcDossierRemark(entry),'tc-dossier-remark'):''}${entry?.kit?`<p class="tc-dr-kit">${h(typeof tcKitRecordText==='function'?tcKitRecordText(entry.kit,names):'')}</p>`:''}${tcDossierEvidence(entry,index,state)}</div>
   </details>`;
 }
 function tcDossierChapters(state){

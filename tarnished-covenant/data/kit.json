@@ -1,0 +1,5478 @@
+{
+ "shields": [
+  {
+   "name": "Shield of Night",
+   "size": "small",
+   "req": {
+    "str": 8,
+    "dex": 15
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Buckler",
+   "size": "small",
+   "req": {
+    "str": 8,
+    "dex": 13
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Pillory Shield",
+   "size": "small",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Red Thorn Roundshield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Riveted Wooden Shield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Blue-White Wooden Shield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Rift Shield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Iron Roundshield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Gilded Iron Shield",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Ice Crest Shield",
+   "size": "small",
+   "req": {
+    "str": 9
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Smoldering Shield",
+   "size": "small",
+   "req": {
+    "str": 10,
+    "dex": 9,
+    "fai": 12
+   },
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Spiralhorn Shield",
+   "size": "small",
+   "req": {
+    "str": 8,
+    "dex": 10
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Coil Shield",
+   "size": "small",
+   "req": {
+    "str": 10,
+    "dex": 10
+   },
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Smithscript Shield",
+   "size": "small",
+   "req": {
+    "str": 10,
+    "dex": 15,
+    "int": 11,
+    "fai": 11
+   },
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Kite Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Marred Leather Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Marred Wooden Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Silver Mirrorshield",
+   "size": "medium",
+   "req": {
+    "str": 12,
+    "dex": 10,
+    "int": 10
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Round Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Scorpion Kite Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Twinbird Kite Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Blue-Gold Kite Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Great Turtle Shell",
+   "size": "medium",
+   "req": {
+    "str": 14
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Shield of the Guilty",
+   "size": "small",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Carian Knight's Shield",
+   "size": "medium",
+   "req": {
+    "str": 10,
+    "dex": 10,
+    "int": 15
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Large Leather Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Horse Crest Wooden Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Candletree Wooden Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Flame Crest Wooden Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Hawk Crest Wooden Shield",
+   "size": "medium",
+   "req": {
+    "str": 8
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Beast Crest Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Red Crest Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Blue Crest Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Eclipse Crest Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Inverted Hawk Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Heater Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Black Leather Shield",
+   "size": "medium",
+   "req": {
+    "str": 10
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Wolf Crest Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Serpent Crest Shield",
+   "size": "medium",
+   "req": {
+    "str": 12
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Golden Lion Shield",
+   "size": "medium",
+   "req": {
+    "str": 11
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Silver Grooved Shield",
+   "size": "medium",
+   "req": {
+    "str": 9,
+    "dex": 12
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Dragon Towershield",
+   "size": "great",
+   "req": {
+    "str": 30
+   },
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Distinguished Greatshield",
+   "size": "great",
+   "req": {
+    "str": 32
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Crucible Hornshield",
+   "size": "great",
+   "req": {
+    "str": 26
+   },
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Dragonclaw Shield",
+   "size": "great",
+   "req": {
+    "str": 28,
+    "dex": 12
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Draconic Tree Sentinel",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Briar Greatshield",
+   "size": "great",
+   "req": {
+    "str": 21
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Bell Bearing Hunter",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Erdtree Greatshield",
+   "size": "great",
+   "req": {
+    "str": 30,
+    "fai": 12
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Tree Sentinel (Duo)",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Golden Beast Crest Shield",
+   "size": "great",
+   "req": {
+    "str": 24
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Grafted Scion",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Jellyfish Shield",
+   "size": "great",
+   "req": {
+    "str": 20,
+    "dex": 14
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Fingerprint Stone Shield",
+   "size": "great",
+   "req": {
+    "str": 48
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Icon Shield",
+   "size": "great",
+   "req": {
+    "str": 22
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "One-Eyed Shield",
+   "size": "great",
+   "req": {
+    "str": 36
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Visage Shield",
+   "size": "great",
+   "req": {
+    "str": 44
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Spiked Palisade Shield",
+   "size": "great",
+   "req": {
+    "str": 20
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Manor Towershield",
+   "size": "great",
+   "req": {
+    "str": 30
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Crossed-Tree Towershield",
+   "size": "great",
+   "req": {
+    "str": 30
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ant's Skull Plate",
+   "size": "great",
+   "req": {
+    "str": 28
+   },
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ]
+  },
+  {
+   "name": "Wooden Greatshield",
+   "size": "great",
+   "req": {
+    "str": 14
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Black Steel Greatshield",
+   "size": "great",
+   "req": {
+    "str": 35
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Verdigris Greatshield",
+   "size": "great",
+   "req": {
+    "str": 49
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  }
+ ],
+ "spells": [
+  {
+   "name": "Adula's Moonblade",
+   "school": "sorcery",
+   "req": {
+    "int": 32
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Agheel's Flame",
+   "school": "incantation",
+   "req": {
+    "fai": 23,
+    "arc": 15
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ambush Shard",
+   "school": "sorcery",
+   "req": {
+    "int": 23
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Ancient Death Rancor",
+   "school": "sorcery",
+   "req": {
+    "int": 34,
+    "fai": 24
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Death Rite Bird",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ancient Dragons' Lightning Spear",
+   "school": "incantation",
+   "req": {},
+   "tags": [
+    "dragon",
+    "light"
+   ],
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Ancient Dragons' Lightning Strike",
+   "school": "incantation",
+   "req": {
+    "fai": 26
+   },
+   "tags": [
+    "dragon",
+    "light"
+   ],
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Aspects of the Crucible: Bloom",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "tags": [
+    "rot",
+    "miquella"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Aspects of the Crucible: Breath",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Aspects of the Crucible: Horns",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Crucible Knight",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Aspects of the Crucible: Tail",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Crucible Knight",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Aspects of the Crucible: Thorns",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "tags": [
+    "miquella"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ],
+   "gates": {
+    "Scadu Altus + Shadow Keep · DLC": [
+     {
+      "name": "Golden Hippopotamus",
+      "region": "Scadu Altus + Shadow Keep · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Assassin's Approach",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Barrier of Gold",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Bayle's Flame Lightning",
+   "school": "incantation",
+   "req": {
+    "arc": 53
+   },
+   "tags": [
+    "fire",
+    "dragon",
+    "light"
+   ],
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Bayle's Tyranny",
+   "school": "incantation",
+   "req": {
+    "arc": 49
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Beast Claw",
+   "school": "incantation",
+   "req": {
+    "fai": 8
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid",
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Bestial Constitution",
+   "school": "incantation",
+   "req": {
+    "fai": 9
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Bestial Sling",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Bestial Vitality",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Black Blade",
+   "school": "incantation",
+   "req": {
+    "fai": 46
+   },
+   "regions": [
+    "Crumbling Farum Azula"
+   ],
+   "gates": {
+    "Crumbling Farum Azula": [
+     {
+      "name": "Maliketh, the Black Blade",
+      "region": "Crumbling Farum Azula"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Black Flame",
+   "school": "incantation",
+   "req": {
+    "fai": 20
+   },
+   "tags": [
+    "fire",
+    "godskin"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Black Flame Blade",
+   "school": "incantation",
+   "req": {
+    "fai": 17
+   },
+   "tags": [
+    "fire",
+    "godskin"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Black Flame Ritual",
+   "school": "incantation",
+   "req": {
+    "fai": 42
+   },
+   "tags": [
+    "fire",
+    "godskin"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Black Flame's Protection",
+   "school": "incantation",
+   "req": {
+    "fai": 30
+   },
+   "tags": [
+    "fire",
+    "godskin",
+    "golden"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Blades of Stone",
+   "school": "sorcery",
+   "req": {
+    "int": 48
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ],
+   "gates": {
+    "Scadu Altus + Shadow Keep · DLC": [
+     {
+      "name": "Commander Gaius",
+      "region": "Scadu Altus + Shadow Keep · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Blessing of the Erdtree",
+   "school": "incantation",
+   "req": {
+    "fai": 38
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Blessing's Boon",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Bloodboon",
+   "school": "incantation",
+   "req": {
+    "fai": 14,
+    "arc": 17
+   },
+   "tags": [
+    "blood"
+   ],
+   "regions": [
+    "Mohgwyn Palace"
+   ],
+   "gates": {
+    "Mohgwyn Palace": [
+     {
+      "name": "Mohg, Lord of Blood",
+      "region": "Mohgwyn Palace"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bloodflame Blade",
+   "school": "incantation",
+   "req": {
+    "fai": 12,
+    "arc": 10
+   },
+   "tags": [
+    "blood"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Bloodflame Talons",
+   "school": "incantation",
+   "req": {
+    "fai": 13,
+    "arc": 15
+   },
+   "tags": [
+    "blood"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Borealis's Mist",
+   "school": "incantation",
+   "req": {
+    "fai": 23,
+    "arc": 15
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Briars of Punishment",
+   "school": "incantation",
+   "req": {
+    "fai": 21
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Briars of Sin",
+   "school": "sorcery",
+   "req": {
+    "fai": 24
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Burn, O Flame!",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ],
+   "gates": {
+    "Mountaintops of the Giants": [
+     {
+      "name": "Fire Giant",
+      "region": "Mountaintops of the Giants"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cannon of Haima",
+   "school": "sorcery",
+   "req": {
+    "int": 25
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Carian Greatsword",
+   "school": "sorcery",
+   "req": {
+    "int": 24
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Carian Phalanx",
+   "school": "sorcery",
+   "req": {
+    "int": 34
+   },
+   "regions": [
+    "Liurnia of the Lakes",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Carian Piercer",
+   "school": "sorcery",
+   "req": {
+    "int": 27
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Carian Retaliation",
+   "school": "sorcery",
+   "req": {
+    "int": 17
+   },
+   "regions": [
+    "Liurnia of the Lakes",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Carian Slicer",
+   "school": "sorcery",
+   "req": {
+    "int": 14
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Catch Flame",
+   "school": "incantation",
+   "req": {
+    "fai": 8
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Cherishing Fingers",
+   "school": "sorcery",
+   "req": {
+    "int": 36
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Collapsing Stars",
+   "school": "sorcery",
+   "req": {
+    "int": 36
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Comet",
+   "school": "sorcery",
+   "req": {
+    "int": 52
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Comet Azur",
+   "school": "sorcery",
+   "req": {
+    "int": 60
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Crystal Barrage",
+   "school": "sorcery",
+   "req": {
+    "int": 23
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Crystal Burst",
+   "school": "sorcery",
+   "req": {
+    "int": 18
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Crystal Release",
+   "school": "sorcery",
+   "req": {
+    "int": 41
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Crystalian",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Crystal Torrent",
+   "school": "sorcery",
+   "req": {
+    "int": 47
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Cure Poison",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Darkness",
+   "school": "incantation",
+   "req": {
+    "fai": 18
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Death Lightning",
+   "school": "incantation",
+   "req": {
+    "fai": 47
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Deeproot Depths"
+   ],
+   "gates": {
+    "Deeproot Depths": [
+     {
+      "name": "Lichdragon Fortissax",
+      "region": "Deeproot Depths"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Discus of Light",
+   "school": "incantation",
+   "req": {
+    "int": 13,
+    "fai": 13
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Divine Beast Tornado",
+   "school": "incantation",
+   "req": {
+    "fai": 28
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ],
+   "gates": {
+    "Ancient Ruins of Rauh · DLC": [
+     {
+      "name": "Divine Beast Dancing Lion",
+      "region": "Ancient Ruins of Rauh · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Divine Bird Feathers",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Divine Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Dragonbolt Blessing",
+   "school": "incantation",
+   "req": {
+    "fai": 21
+   },
+   "tags": [
+    "dragon",
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Dragonbolt of Florissax",
+   "school": "incantation",
+   "req": {
+    "fai": 52
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Dragonclaw",
+   "school": "incantation",
+   "req": {
+    "fai": 17,
+    "arc": 13
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Dragonfire",
+   "school": "incantation",
+   "req": {
+    "fai": 15,
+    "arc": 12
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Dragonice",
+   "school": "incantation",
+   "req": {
+    "fai": 15,
+    "arc": 12
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Dragonmaw",
+   "school": "incantation",
+   "req": {
+    "fai": 24,
+    "arc": 16
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ekzykes's Decay",
+   "school": "incantation",
+   "req": {
+    "fai": 23,
+    "arc": 15
+   },
+   "tags": [
+    "fire",
+    "dragon",
+    "rot"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Elden Stars",
+   "school": "incantation",
+   "req": {
+    "fai": 50
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Electrify Armament",
+   "school": "incantation",
+   "req": {
+    "fai": 15
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Electrocharge",
+   "school": "incantation",
+   "req": {
+    "fai": 30
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Erdtree Heal",
+   "school": "incantation",
+   "req": {
+    "fai": 42
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Leyndell, Ashen Capital"
+   ]
+  },
+  {
+   "name": "Eternal Darkness",
+   "school": "sorcery",
+   "req": {
+    "int": 35
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Explosive Ghostflame",
+   "school": "sorcery",
+   "req": {
+    "int": 42,
+    "fai": 30
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ],
+   "gates": {
+    "Mountaintops of the Giants": [
+     {
+      "name": "Death Rite Bird",
+      "region": "Mountaintops of the Giants"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fia's Mist",
+   "school": "sorcery",
+   "req": {
+    "int": 23,
+    "fai": 18
+   },
+   "regions": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Fire Serpent",
+   "school": "incantation",
+   "req": {
+    "fai": 16
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire's Deadly Sin",
+   "school": "incantation",
+   "req": {
+    "fai": 19
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Flame Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Flame Sling",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Flame of the Fell God",
+   "school": "incantation",
+   "req": {
+    "fai": 41
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Adan, Thief of Fire",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Flame, Fall Upon Them",
+   "school": "incantation",
+   "req": {
+    "fai": 28
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Flame, Protect Me",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Fleeting Microcosm",
+   "school": "sorcery",
+   "req": {
+    "int": 42
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fortissax's Lightning Spear",
+   "school": "incantation",
+   "req": {
+    "fai": 46
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Deeproot Depths"
+   ],
+   "gates": {
+    "Deeproot Depths": [
+     {
+      "name": "Lichdragon Fortissax",
+      "region": "Deeproot Depths"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Founding Rain of Stars",
+   "school": "sorcery",
+   "req": {
+    "int": 52
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Freezing Mist",
+   "school": "sorcery",
+   "req": {
+    "int": 21
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Frenzied Burst",
+   "school": "incantation",
+   "req": {
+    "fai": 22
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Frozen Armament",
+   "school": "sorcery",
+   "req": {
+    "int": 15
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Frozen Lightning Spear",
+   "school": "incantation",
+   "req": {
+    "fai": 34
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ],
+   "gates": {
+    "Lake of Rot + Grand Cloister": [
+     {
+      "name": "Dragonkin Soldier",
+      "region": "Lake of Rot + Grand Cloister"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Furious Blade of Ansbach",
+   "school": "incantation",
+   "req": {
+    "fai": 19,
+    "arc": 27
+   },
+   "regions": [
+    "Enir-Ilim · DLC"
+   ]
+  },
+  {
+   "name": "Gavel of Haima",
+   "school": "sorcery",
+   "req": {
+    "int": 25
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Gelmir's Fury",
+   "school": "sorcery",
+   "req": {
+    "int": 28,
+    "fai": 15
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ghostflame Breath",
+   "school": "incantation",
+   "req": {
+    "fai": 23,
+    "arc": 15
+   },
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Giant Golden Arc",
+   "school": "incantation",
+   "req": {
+    "fai": 34
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Giantsflame Take Thee",
+   "school": "incantation",
+   "req": {
+    "fai": 30
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Glintblade Phalanx",
+   "school": "sorcery",
+   "req": {
+    "int": 22
+   },
+   "regions": [
+    "Limgrave + Stormveil",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Glintblade Trio",
+   "school": "sorcery",
+   "req": {
+    "int": 28
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Glintstone Arc",
+   "school": "sorcery",
+   "req": {
+    "int": 13
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil",
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Glintstone Breath",
+   "school": "incantation",
+   "req": {},
+   "tags": [
+    "dragon",
+    "light"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Glintstone Cometshard",
+   "school": "sorcery",
+   "req": {
+    "int": 36
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Glintstone Icecrag",
+   "school": "sorcery",
+   "req": {
+    "int": 15
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Glintstone Nail",
+   "school": "sorcery",
+   "req": {
+    "int": 18
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Glintstone Nails",
+   "school": "sorcery",
+   "req": {
+    "int": 32
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Glintstone Pebble",
+   "school": "sorcery",
+   "req": {
+    "int": 10
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil",
+    "Liurnia of the Lakes",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Glintstone Stars",
+   "school": "sorcery",
+   "req": {
+    "int": 12
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Caelid",
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Golden Arcs",
+   "school": "incantation",
+   "req": {
+    "fai": 22
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Golden Lightning Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Golden Vow",
+   "school": "incantation",
+   "req": {
+    "fai": 25
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Gravitational Missile",
+   "school": "sorcery",
+   "req": {
+    "int": 36
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ],
+   "gates": {
+    "Scadu Altus + Shadow Keep · DLC": [
+     {
+      "name": "Fallingstar Beast",
+      "region": "Scadu Altus + Shadow Keep · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gravity Well",
+   "school": "sorcery",
+   "req": {
+    "int": 17
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Great Glintstone Shard",
+   "school": "sorcery",
+   "req": {
+    "int": 16
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil",
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Great Heal",
+   "school": "incantation",
+   "req": {
+    "fai": 15
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Great Oracular Bubble",
+   "school": "sorcery",
+   "req": {
+    "int": 25,
+    "arc": 18
+   },
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Greatblade Phalanx",
+   "school": "sorcery",
+   "req": {
+    "int": 29
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Greyoll's Roar",
+   "school": "incantation",
+   "req": {
+    "fai": 28,
+    "arc": 17
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Gurranq's Beast Claw",
+   "school": "incantation",
+   "req": {
+    "fai": 15
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Heal",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Heal from Afar",
+   "school": "incantation",
+   "req": {
+    "fai": 18
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Honed Bolt",
+   "school": "incantation",
+   "req": {
+    "fai": 24
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Howl of Shabriri",
+   "school": "incantation",
+   "req": {
+    "fai": 33
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Immutable Shield",
+   "school": "incantation",
+   "req": {
+    "int": 19,
+    "fai": 19
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Impenetrable Thorns",
+   "school": "sorcery",
+   "req": {
+    "fai": 24
+   },
+   "tags": [
+    "miquella"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Inescapable Frenzy",
+   "school": "incantation",
+   "req": {
+    "fai": 21
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Knight's Lightning Spear",
+   "school": "incantation",
+   "req": {
+    "fai": 36
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Land of Shadow",
+   "school": "incantation",
+   "req": {
+    "fai": 58
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ],
+   "gates": {
+    "Scadu Altus + Shadow Keep · DLC": [
+     {
+      "name": "Scadutree Avatar",
+      "region": "Scadu Altus + Shadow Keep · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lansseax's Glaive",
+   "school": "incantation",
+   "req": {
+    "fai": 40
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Law of Causality",
+   "school": "incantation",
+   "req": {},
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Law of Regression",
+   "school": "incantation",
+   "req": {
+    "int": 37
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Light of Miquella",
+   "school": "incantation",
+   "req": {
+    "fai": 72
+   },
+   "tags": [
+    "golden",
+    "miquella",
+    "light"
+   ],
+   "regions": [
+    "Enir-Ilim · DLC"
+   ],
+   "gates": {
+    "Enir-Ilim · DLC": [
+     {
+      "name": "Promised Consort Radahn",
+      "region": "Enir-Ilim · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lightning Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Lightning Spear",
+   "school": "incantation",
+   "req": {
+    "fai": 17
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Lightning Strike",
+   "school": "incantation",
+   "req": {
+    "fai": 28
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Litany of Proper Death",
+   "school": "incantation",
+   "req": {
+    "int": 17,
+    "fai": 17
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Lord's Aid",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Lord's Divine Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 27
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Lord's Heal",
+   "school": "incantation",
+   "req": {
+    "fai": 20
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Loretta's Greatbow",
+   "school": "sorcery",
+   "req": {
+    "int": 26
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Loretta's Mastery",
+   "school": "sorcery",
+   "req": {
+    "int": 46
+   },
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Lucidity",
+   "school": "sorcery",
+   "req": {
+    "int": 17
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Magic Downpour",
+   "school": "sorcery",
+   "req": {
+    "int": 15
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Magic Fortification",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Magic Glintblade",
+   "school": "sorcery",
+   "req": {
+    "int": 14
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Magma Breath",
+   "school": "incantation",
+   "req": {
+    "fai": 14,
+    "arc": 10
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Magma Shot",
+   "school": "sorcery",
+   "req": {
+    "int": 19,
+    "fai": 10
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Mantle of Thorns",
+   "school": "sorcery",
+   "req": {
+    "fai": 20
+   },
+   "tags": [
+    "miquella"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Mass of Putrescence",
+   "school": "sorcery",
+   "req": {
+    "int": 28,
+    "fai": 22
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Cerulean Coast · DLC"
+   ]
+  },
+  {
+   "name": "Messmer's Orb",
+   "school": "incantation",
+   "req": {
+    "fai": 60
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ],
+   "gates": {
+    "Scadu Altus + Shadow Keep · DLC": [
+     {
+      "name": "Messmer the Impaler",
+      "region": "Scadu Altus + Shadow Keep · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Meteorite",
+   "school": "sorcery",
+   "req": {
+    "int": 30
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Onyx Lord",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Meteorite of Astel",
+   "school": "sorcery",
+   "req": {
+    "int": 55
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Midra's Flame of Frenzy",
+   "school": "incantation",
+   "req": {
+    "fai": 41
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Abyssal Woods · DLC"
+   ],
+   "gates": {
+    "Abyssal Woods · DLC": [
+     {
+      "name": "Midra, Lord of Frenzied Flame",
+      "region": "Abyssal Woods · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Minor Erdtree",
+   "school": "incantation",
+   "req": {
+    "fai": 70
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Miriam's Vanishing",
+   "school": "sorcery",
+   "req": {
+    "int": 26
+   },
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Multilayered Ring of Light",
+   "school": "incantation",
+   "req": {
+    "fai": 36
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Cerulean Coast · DLC"
+   ]
+  },
+  {
+   "name": "Night Comet",
+   "school": "sorcery",
+   "req": {
+    "int": 38
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Night Maiden's Mist",
+   "school": "sorcery",
+   "req": {
+    "int": 14
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Night Shard",
+   "school": "sorcery",
+   "req": {
+    "int": 18
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Noble Presence",
+   "school": "incantation",
+   "req": {
+    "fai": 26
+   },
+   "tags": [
+    "godskin"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ],
+   "gates": {
+    "Mt. Gelmir": [
+     {
+      "name": "Godskin Noble",
+      "region": "Mt. Gelmir"
+     }
+    ]
+   }
+  },
+  {
+   "name": "O, Flame!",
+   "school": "incantation",
+   "req": {
+    "fai": 16
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Oracle Bubbles",
+   "school": "sorcery",
+   "req": {
+    "int": 19,
+    "arc": 15
+   },
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Order Healing",
+   "school": "incantation",
+   "req": {},
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Order's Blade",
+   "school": "incantation",
+   "req": {
+    "int": 13,
+    "fai": 13
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Pest Threads",
+   "school": "incantation",
+   "req": {
+    "fai": 11
+   },
+   "tags": [
+    "rot",
+    "miquella"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Pest-Thread Spears",
+   "school": "incantation",
+   "req": {
+    "fai": 26
+   },
+   "tags": [
+    "rot",
+    "miquella"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Placidusax's Ruin",
+   "school": "incantation",
+   "req": {
+    "fai": 36
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Crumbling Farum Azula"
+   ],
+   "gates": {
+    "Crumbling Farum Azula": [
+     {
+      "name": "Dragonlord Placidusax",
+      "region": "Crumbling Farum Azula"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Poison Armament",
+   "school": "incantation",
+   "req": {
+    "fai": 10
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Poison Mist",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Protection of the Erdtree",
+   "school": "incantation",
+   "req": {
+    "fai": 35
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Radagon's Rings of Light",
+   "school": "incantation",
+   "req": {
+    "int": 31,
+    "fai": 31
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Rain of Fire",
+   "school": "incantation",
+   "req": {
+    "fai": 52
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Rancorcall",
+   "school": "sorcery",
+   "req": {
+    "int": 16,
+    "fai": 14
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ranni's Dark Moon",
+   "school": "sorcery",
+   "req": {
+    "int": 68
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Rejection",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "heal"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Rellana's Twin Moons",
+   "school": "sorcery",
+   "req": {
+    "int": 72
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ],
+   "gates": {
+    "Gravesite Plain · DLC": [
+     {
+      "name": "Rellana, Twin Moon Knight",
+      "region": "Gravesite Plain · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rennala's Full Moon",
+   "school": "sorcery",
+   "req": {
+    "int": 70
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Rennala, Queen of the Full Moon",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rings of Spectral Light",
+   "school": "sorcery",
+   "req": {
+    "int": 24,
+    "fai": 18
+   },
+   "tags": [
+    "miquella",
+    "light"
+   ],
+   "regions": [
+    "Cerulean Coast · DLC"
+   ]
+  },
+  {
+   "name": "Roar of Rugalea",
+   "school": "incantation",
+   "req": {
+    "fai": 14
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Rock Blaster",
+   "school": "sorcery",
+   "req": {
+    "int": 21
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Rock Sling",
+   "school": "sorcery",
+   "req": {
+    "int": 18
+   },
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Roiling Magma",
+   "school": "sorcery",
+   "req": {
+    "int": 21,
+    "fai": 12
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Rotten Breath",
+   "school": "incantation",
+   "req": {
+    "fai": 15,
+    "arc": 12
+   },
+   "tags": [
+    "dragon",
+    "rot"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Rotten Butterflies",
+   "school": "incantation",
+   "req": {
+    "fai": 33
+   },
+   "tags": [
+    "rot",
+    "miquella"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ],
+   "gates": {
+    "Ancient Ruins of Rauh · DLC": [
+     {
+      "name": "Romina, Saint of the Bud",
+      "region": "Ancient Ruins of Rauh · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rykard's Rancor",
+   "school": "sorcery",
+   "req": {
+    "int": 40,
+    "fai": 18
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ],
+   "gates": {
+    "Mt. Gelmir": [
+     {
+      "name": "Rykard, Lord of Blasphemy",
+      "region": "Mt. Gelmir"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scarlet Aeonia",
+   "school": "incantation",
+   "req": {
+    "fai": 35
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Miquella’s Haligtree"
+   ],
+   "gates": {
+    "Miquella’s Haligtree": [
+     {
+      "name": "Malenia, Blade of Miquella",
+      "region": "Miquella’s Haligtree"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scholar's Armament",
+   "school": "sorcery",
+   "req": {
+    "int": 12
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Scholar's Shield",
+   "school": "sorcery",
+   "req": {
+    "int": 12
+   },
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Scouring Black Flame",
+   "school": "incantation",
+   "req": {
+    "fai": 28
+   },
+   "tags": [
+    "fire",
+    "godskin"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Godskin Apostle",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Shadow Bait",
+   "school": "incantation",
+   "req": {
+    "fai": 13
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Shard Spiral",
+   "school": "sorcery",
+   "req": {
+    "int": 27
+   },
+   "tags": [
+    "fire",
+    "golden"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Shatter Earth",
+   "school": "sorcery",
+   "req": {
+    "int": 15
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Shattering Crystal",
+   "school": "sorcery",
+   "req": {
+    "int": 38
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Smarag's Glintstone Breath",
+   "school": "incantation",
+   "req": {
+    "fai": 23,
+    "arc": 15
+   },
+   "tags": [
+    "fire",
+    "dragon",
+    "light"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Spira",
+   "school": "incantation",
+   "req": {
+    "fai": 48
+   },
+   "tags": [
+    "fire",
+    "golden"
+   ],
+   "regions": [
+    "Enir-Ilim · DLC"
+   ]
+  },
+  {
+   "name": "Star Shower",
+   "school": "sorcery",
+   "req": {
+    "int": 24
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Starlight",
+   "school": "sorcery",
+   "req": {
+    "int": 15
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Stars of Ruin",
+   "school": "sorcery",
+   "req": {
+    "int": 43
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Stone of Gurranq",
+   "school": "incantation",
+   "req": {
+    "fai": 13
+   },
+   "tags": [
+    "beast"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Surge, O Flame!",
+   "school": "incantation",
+   "req": {
+    "fai": 9
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Swarm of Flies",
+   "school": "incantation",
+   "req": {
+    "fai": 11,
+    "arc": 16
+   },
+   "tags": [
+    "blood",
+    "rot"
+   ],
+   "regions": [
+    "Mohgwyn Palace"
+   ]
+  },
+  {
+   "name": "Swift Glintstone Shard",
+   "school": "sorcery",
+   "req": {
+    "int": 12
+   },
+   "tags": [
+    "light"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Terra Magica",
+   "school": "sorcery",
+   "req": {
+    "int": 20
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "The Flame of Frenzy",
+   "school": "incantation",
+   "req": {
+    "fai": 16
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Theodorix's Magma",
+   "school": "incantation",
+   "req": {
+    "fai": 21,
+    "arc": 14
+   },
+   "tags": [
+    "fire",
+    "dragon"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Thops's Barrier",
+   "school": "sorcery",
+   "req": {
+    "int": 18
+   },
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Tibia's Summons",
+   "school": "sorcery",
+   "req": {
+    "int": 28,
+    "fai": 20
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Tibia Mariner",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Triple Rings of Light",
+   "school": "incantation",
+   "req": {
+    "int": 23,
+    "fai": 23
+   },
+   "tags": [
+    "golden",
+    "light"
+   ],
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Unendurable Frenzy",
+   "school": "incantation",
+   "req": {
+    "fai": 31
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Unseen Blade",
+   "school": "sorcery",
+   "req": {
+    "int": 12
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Unseen Form",
+   "school": "sorcery",
+   "req": {
+    "int": 16
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Urgent Heal",
+   "school": "incantation",
+   "req": {
+    "fai": 8
+   },
+   "tags": [
+    "golden",
+    "heal"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Vortex of Putrescence",
+   "school": "sorcery",
+   "req": {
+    "int": 32,
+    "fai": 26
+   },
+   "tags": [
+    "rot"
+   ],
+   "regions": [
+    "Cerulean Coast · DLC"
+   ],
+   "gates": {
+    "Cerulean Coast · DLC": [
+     {
+      "name": "Putrescent Knight",
+      "region": "Cerulean Coast · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vyke's Dragonbolt",
+   "school": "incantation",
+   "req": {},
+   "tags": [
+    "dragon"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Watchful Spirit",
+   "school": "incantation",
+   "req": {
+    "fai": 26
+   },
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Whirl, O Flame!",
+   "school": "incantation",
+   "req": {
+    "fai": 13
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Wrath from Afar",
+   "school": "incantation",
+   "req": {
+    "fai": 34
+   },
+   "tags": [
+    "golden"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Wrath of Gold",
+   "school": "incantation",
+   "req": {
+    "fai": 32
+   },
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Zamor Ice Storm",
+   "school": "sorcery",
+   "req": {
+    "int": 36
+   },
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  }
+ ],
+ "ashes": [
+  {
+   "name": "Ash of War: Aspects of the Crucible: Wings",
+   "ash": "Aspects of the Crucible: Wings",
+   "on": [
+    "*melee",
+    "-Whip"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Assassin's Gambit",
+   "ash": "Assassin's Gambit",
+   "on": [
+    "Straight Sword",
+    "Thrusting Sword"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ash of War: Barbaric Roar",
+   "ash": "Barbaric Roar",
+   "on": [
+    "*melee",
+    "-Dagger",
+    "-Thrusting Sword",
+    "-Whip"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Barrage",
+   "ash": "Barrage",
+   "on": [
+    "Light Bow"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ash of War: Beast's Roar",
+   "ash": "Beast's Roar",
+   "on": [
+    "*melee",
+    "-Dagger",
+    "-Thrusting Sword",
+    "-Whip"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Black Flame Tornado",
+   "ash": "Black Flame Tornado",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Reaper",
+    "Twinblade"
+   ],
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Ash of War: Blinkbolt",
+   "ash": "Blinkbolt",
+   "on": [
+    "*melee",
+    "-Whip"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Blood Blade",
+   "ash": "Blood Blade",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Curved Sword",
+    "Katana",
+    "Thrusting Sword",
+    "Twinblade",
+    "Backhand Blade"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Blood Tax",
+   "ash": "Blood Tax",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Heavy Thrusting Sword",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Twinblade",
+    "Greatsword",
+    "Katana"
+   ],
+   "regions": [
+    "Mohgwyn Palace"
+   ]
+  },
+  {
+   "name": "Ash of War: Bloodhound's Step",
+   "ash": "Bloodhound's Step",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Caelid"
+   ],
+   "gates": {
+    "Caelid": [
+     {
+      "name": "Night's Cavalry (Dragonbarrow)",
+      "region": "Caelid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Bloody Slash",
+   "ash": "Bloody Slash",
+   "on": [
+    "*swords"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Carian Grandeur",
+   "ash": "Carian Grandeur",
+   "on": [
+    "*swords"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Carian Greatsword",
+   "ash": "Carian Greatsword",
+   "on": [
+    "*swords"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Carian Sovereignty",
+   "ash": "Carian Sovereignty",
+   "on": [
+    "*swords",
+    "Spear",
+    "Great Spear",
+    "Halberd"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Charge Forth",
+   "ash": "Charge Forth",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Heavy Thrusting Sword",
+    "Twinblade"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Chilling Mist",
+   "ash": "Chilling Mist",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Cragblade",
+   "ash": "Cragblade",
+   "on": [
+    "*melee",
+    "-Whip"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Determination",
+   "ash": "Determination",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Divine Beast Frost Stomp",
+   "ash": "Divine Beast Frost Stomp",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ],
+   "gates": {
+    "Gravesite Plain · DLC": [
+     {
+      "name": "Divine Beast Dancing Lion",
+      "region": "Gravesite Plain · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Double Slash",
+   "ash": "Double Slash",
+   "on": [
+    "*swords",
+    "Axe",
+    "Greataxe",
+    "Halberd",
+    "Reaper"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Dryleaf Whirlwind",
+   "ash": "Dryleaf Whirlwind",
+   "on": [
+    "Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Earthshaker",
+   "ash": "Earthshaker",
+   "on": [
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Enchanted Shot",
+   "ash": "Enchanted Shot",
+   "on": [
+    "Light Bow",
+    "Bow"
+   ],
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Ash of War: Endure",
+   "ash": "Endure",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Eruption",
+   "ash": "Eruption",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ash of War: Flame Skewer",
+   "ash": "Flame Skewer",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Heavy Thrusting Sword",
+    "Twinblade"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Flame Spear",
+   "ash": "Flame Spear",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Heavy Thrusting Sword",
+    "Twinblade"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Flame of the Redmanes",
+   "ash": "Flame of the Redmanes",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Flaming Strike",
+   "ash": "Flaming Strike",
+   "on": [
+    "*melee",
+    "-Colossal Sword",
+    "-Colossal Weapon",
+    "-Whip"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Ghostflame Call",
+   "ash": "Ghostflame Call",
+   "on": [
+    "*melee",
+    "-Whip"
+   ],
+   "regions": [
+    "Cerulean Coast · DLC"
+   ],
+   "gates": {
+    "Cerulean Coast · DLC": [
+     {
+      "name": "Death Rite Bird",
+      "region": "Cerulean Coast · DLC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Giant Hunt",
+   "ash": "Giant Hunt",
+   "on": [
+    "Greatsword",
+    "Colossal Sword",
+    "Heavy Thrusting Sword",
+    "Great Spear",
+    "Spear",
+    "Twinblade",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Night's Cavalry (Liurnia South)",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Glintstone Pebble",
+   "ash": "Glintstone Pebble",
+   "on": [
+    "*swords",
+    "Spear",
+    "Great Spear",
+    "Halberd"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Golden Land",
+   "ash": "Golden Land",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Ash of War: Golden Slam",
+   "ash": "Golden Slam",
+   "on": [
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Golden Vow",
+   "ash": "Golden Vow",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Gravitas",
+   "ash": "Gravitas",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Ground Slam",
+   "ash": "Ground Slam",
+   "on": [
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Hoarah Loux's Earthshaker",
+   "ash": "Hoarah Loux's Earthshaker",
+   "on": [
+    "Fist",
+    "Claw"
+   ],
+   "regions": [
+    "Leyndell, Ashen Capital"
+   ],
+   "gates": {
+    "Leyndell, Ashen Capital": [
+     {
+      "name": "Godfrey, First Elden Lord / Hoarah Loux",
+      "region": "Leyndell, Ashen Capital"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Hoarfrost Stomp",
+   "ash": "Hoarfrost Stomp",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Ice Spear",
+   "ash": "Ice Spear",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Heavy Thrusting Sword",
+    "Twinblade"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Night's Cavalry (Liurnia South)",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Impaling Thrust",
+   "ash": "Impaling Thrust",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Heavy Thrusting Sword",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Twinblade",
+    "Greatsword",
+    "Katana"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Kick",
+   "ash": "Kick",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Lifesteal Fist",
+   "ash": "Lifesteal Fist",
+   "on": [
+    "Fist",
+    "Claw"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Lightning Ram",
+   "ash": "Lightning Ram",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Lightning Slash",
+   "ash": "Lightning Slash",
+   "on": [
+    "*swords",
+    "Colossal Sword",
+    "Axe",
+    "Greataxe",
+    "Hammer",
+    "Great Hammer",
+    "Colossal Weapon",
+    "Flail"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Lion's Claw",
+   "ash": "Lion's Claw",
+   "on": [
+    "*swords",
+    "Colossal Sword",
+    "Axe",
+    "Greataxe",
+    "Hammer",
+    "Great Hammer",
+    "Colossal Weapon",
+    "Flail",
+    "-Dagger",
+    "-Thrusting Sword"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Loretta's Slash",
+   "ash": "Loretta's Slash",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Reaper",
+    "Twinblade"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Mighty Shot",
+   "ash": "Mighty Shot",
+   "on": [
+    "Light Bow",
+    "Bow"
+   ],
+   "regions": [
+    "Weeping Peninsula"
+   ]
+  },
+  {
+   "name": "Ash of War: No Skill",
+   "ash": "No Skill",
+   "on": [
+    "Torch"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Parry",
+   "ash": "Parry",
+   "on": [
+    "Dagger",
+    "Curved Sword",
+    "Thrusting Sword",
+    "Fist",
+    "Claw"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Phantom Slash",
+   "ash": "Phantom Slash",
+   "on": [
+    "Spear",
+    "Halberd",
+    "Reaper",
+    "Twinblade"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ],
+   "gates": {
+    "Mountaintops of the Giants": [
+     {
+      "name": "Night's Cavalry (Duo)",
+      "region": "Mountaintops of the Giants"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Piercing Throw",
+   "ash": "Piercing Throw",
+   "on": [
+    "Throwing Blade"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Poison Moth Flight",
+   "ash": "Poison Moth Flight",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Curved Sword",
+    "Katana",
+    "Thrusting Sword",
+    "Backhand Blade"
+   ],
+   "regions": [
+    "Caelid"
+   ],
+   "gates": {
+    "Caelid": [
+     {
+      "name": "Night's Cavalry (Dragonbarrow)",
+      "region": "Caelid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Poisonous Mist",
+   "ash": "Poisonous Mist",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Prayerful Strike",
+   "ash": "Prayerful Strike",
+   "on": [
+    "Axe",
+    "Greataxe",
+    "Hammer",
+    "Great Hammer",
+    "Flail"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Prelate's Charge",
+   "ash": "Prelate's Charge",
+   "on": [
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Ash of War: Quickstep",
+   "ash": "Quickstep",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Raging Beast",
+   "ash": "Raging Beast",
+   "on": [
+    "Beast Claw"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Rain of Arrows",
+   "ash": "Rain of Arrows",
+   "on": [
+    "Light Bow",
+    "Bow",
+    "Greatbow"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Raptor of the Mists",
+   "ash": "Raptor of the Mists",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Repeating Thrust",
+   "ash": "Repeating Thrust",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Heavy Thrusting Sword",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Twinblade",
+    "Greatsword",
+    "Katana"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Night's Cavalry",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Rolling Sparks",
+   "ash": "Rolling Sparks",
+   "on": [
+    "Perfume Bottle"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Royal Knight's Resolve",
+   "ash": "Royal Knight's Resolve",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ash of War: Sacred Blade",
+   "ash": "Sacred Blade",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Sacred Order",
+   "ash": "Sacred Order",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Sacred Ring of Light",
+   "ash": "Sacred Ring of Light",
+   "on": [
+    "Spear",
+    "Halberd",
+    "Reaper"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Savage Lion's Claw",
+   "ash": "Savage Lion's Claw",
+   "on": [
+    "*swords",
+    "Colossal Sword",
+    "Axe",
+    "Greataxe",
+    "Hammer",
+    "Great Hammer",
+    "Colossal Weapon",
+    "Flail",
+    "-Dagger",
+    "-Thrusting Sword"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Scattershot Throw",
+   "ash": "Scattershot Throw",
+   "on": [
+    "Throwing Blade"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Seppuku",
+   "ash": "Seppuku",
+   "on": [
+    "*swords",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "-Dagger"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Ash of War: Shared Order",
+   "ash": "Shared Order",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Night's Cavalry",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: Shriek of Sorrow",
+   "ash": "Shriek of Sorrow",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Sky Shot",
+   "ash": "Sky Shot",
+   "on": [
+    "Light Bow",
+    "Bow"
+   ],
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Ash of War: Spectral Lance",
+   "ash": "Spectral Lance",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Halberd"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: Spinning Slash",
+   "ash": "Spinning Slash",
+   "on": [
+    "*swords",
+    "Axe",
+    "Greataxe",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Reaper"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Spinning Weapon",
+   "ash": "Spinning Weapon",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Curved Sword",
+    "Katana",
+    "Thrusting Sword",
+    "Twinblade",
+    "Axe",
+    "Hammer",
+    "Spear",
+    "Halberd",
+    "Reaper",
+    "Glintstone Staff"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Square Off",
+   "ash": "Square Off",
+   "on": [
+    "Straight Sword"
+   ],
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Ash of War: Stamp (Sweep)",
+   "ash": "Stamp (Sweep)",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Stamp (Upward Cut)",
+   "ash": "Stamp (Upward Cut)",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Storm Assault",
+   "ash": "Storm Assault",
+   "on": [
+    "Spear",
+    "Great Spear",
+    "Heavy Thrusting Sword",
+    "Twinblade"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Storm Blade",
+   "ash": "Storm Blade",
+   "on": [
+    "*swords"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Storm Stomp",
+   "ash": "Storm Stomp",
+   "on": [
+    "*melee",
+    "-Whip"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Stormcaller",
+   "ash": "Stormcaller",
+   "on": [
+    "*swords",
+    "Axe",
+    "Greataxe",
+    "Spear",
+    "Great Spear",
+    "Halberd",
+    "Reaper"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Swift Slash",
+   "ash": "Swift Slash",
+   "on": [
+    "Backhand Blade"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Sword Dance",
+   "ash": "Sword Dance",
+   "on": [
+    "*swords",
+    "Axe",
+    "Greataxe",
+    "Halberd",
+    "Reaper"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ash of War: The Poison Flower Blooms Twice",
+   "ash": "The Poison Flower Blooms Twice",
+   "on": [
+    "Dagger",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Heavy Thrusting Sword"
+   ],
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: Through and Through",
+   "ash": "Through and Through",
+   "on": [
+    "Greatbow"
+   ],
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Ash of War: Thunderbolt",
+   "ash": "Thunderbolt",
+   "on": [
+    "*melee",
+    "-Whip",
+    "-Fist",
+    "-Claw",
+    "-Beast Claw",
+    "-Hand-to-Hand Art"
+   ],
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Ash of War: Troll's Roar",
+   "ash": "Troll's Roar",
+   "on": [
+    "Greatsword",
+    "Curved Greatsword",
+    "Colossal Sword",
+    "Great Katana",
+    "Heavy Thrusting Sword",
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Ash of War: Unsheathe",
+   "ash": "Unsheathe",
+   "on": [
+    "Katana"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Vacuum Slice",
+   "ash": "Vacuum Slice",
+   "on": [
+    "*swords",
+    "Axe",
+    "Greataxe",
+    "-Dagger"
+   ],
+   "regions": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Ash of War: Wall of Sparks",
+   "ash": "Wall of Sparks",
+   "on": [
+    "Perfume Bottle"
+   ],
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Ash of War: War Cry",
+   "ash": "War Cry",
+   "on": [
+    "*melee",
+    "-Dagger",
+    "-Thrusting Sword",
+    "-Whip"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Waves of Darkness",
+   "ash": "Waves of Darkness",
+   "on": [
+    "Greataxe",
+    "Great Hammer",
+    "Colossal Weapon"
+   ],
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ],
+   "gates": {
+    "Lake of Rot + Grand Cloister": [
+     {
+      "name": "Astel, Naturalborn of the Void",
+      "region": "Lake of Rot + Grand Cloister"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ash of War: White Shadow's Lure",
+   "ash": "White Shadow's Lure",
+   "on": [
+    "*melee"
+   ],
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Ash of War: Wild Strikes",
+   "ash": "Wild Strikes",
+   "on": [
+    "Axe",
+    "Greataxe",
+    "Hammer",
+    "Great Hammer",
+    "Flail",
+    "Curved Sword",
+    "Curved Greatsword",
+    "Greatsword"
+   ],
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Ash of War: Wing Stance",
+   "ash": "Wing Stance",
+   "on": [
+    "Light Greatsword"
+   ],
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  }
+ ],
+ "spirits": [
+  {
+   "name": "Albinauric Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Ancestral Follower Ashes",
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Archer Ashes",
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ]
+  },
+  {
+   "name": "Avionette Soldier Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Banished Knight Oleg",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Ulcerated Tree Spirit",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Demi-Human Ashes",
+   "regions": [
+    "Weeping Peninsula"
+   ],
+   "gates": {
+    "Weeping Peninsula": [
+     {
+      "name": "Erdtree Burial Watchdog (Impaler's Catacombs)",
+      "region": "Weeping Peninsula"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fanged Imp Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Finger Maiden Therolina Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Giant Rat Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Black Knife Tiche",
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Black Knife Assassin",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Glintstone Sorcerer Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Godrick Soldier Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Jarwight Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Kaiden Sellsword Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Erdtree Burial Watchdog",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Greatshield Soldier Ashes",
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Lhutel the Headless",
+   "regions": [
+    "Weeping Peninsula"
+   ],
+   "gates": {
+    "Weeping Peninsula": [
+     {
+      "name": "Cemetery Shade",
+      "region": "Weeping Peninsula"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mad Pumpkin Head Ashes",
+   "regions": [
+    "Caelid"
+   ],
+   "gates": {
+    "Caelid": [
+     {
+      "name": "Erdtree Burial Watchdog (Duo)",
+      "region": "Caelid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Marionette Soldier Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Lone Wolf Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Mimic Tear Ashes",
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Noble Sorcerer Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Erdtree Burial Watchdog (Stormfoot Catacombs)",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Nomad Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Omenkiller Rollo",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Raya Lucaria Soldier Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Page Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Skeletal Militiaman Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Tibia Mariner",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Spirit Jellyfish Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Skeletal Bandit Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Tibia Mariner",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Stormhawk Deenh",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Twinsage Sorcerer Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ],
+   "gates": {
+    "Liurnia of the Lakes": [
+     {
+      "name": "Cemetery Shade",
+      "region": "Liurnia of the Lakes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wandering Noble Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Rotten Stray Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Warhawk Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Latenna the Albinauric",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Winged Misbegotten Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Bloodhound Knight Floh",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Perfumer Tricia",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Leyndell Soldier Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Miranda Sprout Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Vulgar Militia Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
+   "name": "Land Squirt Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Kindred of Rot Ashes",
+   "regions": [
+    "Caelid"
+   ],
+   "gates": {
+    "Caelid": [
+     {
+      "name": "Cemetery Shade",
+      "region": "Caelid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ancient Dragon Knight Kristoff",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Ancient Hero of Zamor",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Azula Beastman Ashes",
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Banished Knight Engvall",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Grave Warden Duelist",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Battlemage Hugues",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Blackflame Monk Amon",
+   "regions": [
+    "Mountaintops of the Giants"
+   ],
+   "gates": {
+    "Mountaintops of the Giants": [
+     {
+      "name": "Stray Mimic Tear",
+      "region": "Mountaintops of the Giants"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clayman Ashes",
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ]
+  },
+  {
+   "name": "Crystalian Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Depraved Perfumer Carmaan",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Cleanrot Knight Finlay",
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Dung Eater Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Fire Monk Ashes",
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Dolores the Sleeping Arrow Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Haligtree Soldier Ashes",
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Man-Serpent Ashes",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Mausoleum Soldier Ashes",
+   "regions": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Oracle Envoy Ashes",
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Putrid Corpse Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Radahn Soldier Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Redmane Knight Ogha",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Nepheli Loux Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Soldjars of Fortune Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Grave Warden Duelist",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ancient Dragon Florissax",
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Bigmouth Imp Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Black Knight Captain Huw",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Black Knight Commander Andreas",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Bloodfiend Hexer's Ashes",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Curseblade Meera",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Divine Bird Warrior Ornis",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Fingercreeper Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire Knight Hilde",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire Knight Queelign",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Gravebird Ashes",
+   "regions": [
+    "Cerulean Coast · DLC"
+   ]
+  },
+  {
+   "name": "Inquisitor Ashes",
+   "regions": [
+    "Enir-Ilim · DLC"
+   ]
+  },
+  {
+   "name": "Man-Fly Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Messmer Soldier Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Spider Scorpion Ashes",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Taylew the Golem Smith",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Demi-Human Swordsman Yosh",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Swordhand of Night Jolán",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Horned Warrior Ashes",
+   "regions": [
+    "Enir-Ilim · DLC"
+   ]
+  }
+ ],
+ "note": "Generated by tools/make-kit.py; do not edit by hand."
+}

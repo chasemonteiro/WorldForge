@@ -39,7 +39,8 @@ def outputs():
         return ('[\n    '+',\n    '.join(map(js,value))+'\n  ]') if len(value)>1 else js(value)
     regional='const SHEET_WEAPON_POOLS='+compact(pools)+';\nconst SHEET_BOSS_POOLS='+compact(json.loads((APP/'data/boss-pools.json').read_text()))+';'
     acquisition=re.sub(r'\{\{gate:([^}]+)\}\}',gate,layout)
-    includes={'generated/regional-pools.js':regional,'generated/acquisition-gates.js':acquisition}
+    kit=json.loads((APP/'data/kit.json').read_text());kit.pop('note',None)
+    includes={'generated/regional-pools.js':regional,'generated/acquisition-gates.js':acquisition,'generated/kit-pool.js':'const TC_KIT_POOL='+compact(kit)+';'}
     def expand(text,chain=()):
         def replace(m):
             key=m[1]
