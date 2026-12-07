@@ -9,7 +9,7 @@ app.run(`
   var before=JSON.stringify(st);
   var card=tcGraceNextCard(st),road=tcJourneyMarkup(st),ring=tcRuneRingMarkup(st),facts=tcRunFacts(st).join(' ');
 `);
-assert.ok(app.run('card.includes(st.current.target.name)&&card.includes(st.current.chase.name)'));
+assert.ok(app.run('card.includes(h(st.current.target.name))&&card.includes(h(st.current.chase.name))'));
 assert.equal(app.run("(road.match(/tc-road-stop here/g)||[]).length"),1,'exactly one current stop');
 assert.ok(app.run("road.includes('tc-road-stop done')"),'cleared regions are marked');
 assert.ok(app.run("ring.includes('tc-rune-mark got')"),'claimed remembrances light a rune');

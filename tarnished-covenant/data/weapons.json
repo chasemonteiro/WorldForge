@@ -498,7 +498,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 42,
+          "order": 41,
           "label": "Forked Greatsword"
         }
       ],
@@ -515,7 +515,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 43,
+          "order": 42,
           "label": "Forked Hatchet"
         }
       ],
@@ -556,7 +556,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 45,
+          "order": 44,
           "label": "Glintstone Staff"
         }
       ],
@@ -573,7 +573,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 46,
+          "order": 45,
           "label": "Grave Scythe"
         }
       ],
@@ -602,7 +602,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 48,
+          "order": 47,
           "label": "Heavy Crossbow"
         }
       ],
@@ -619,7 +619,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 49,
+          "order": 48,
           "label": "Knight's Greatsword"
         },
         {
@@ -658,7 +658,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 52,
+          "order": 51,
           "label": "Noble's Estoc"
         }
       ],
@@ -675,7 +675,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 53,
+          "order": 52,
           "label": "Noble's Slender Sword"
         }
       ],
@@ -704,7 +704,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 54,
+          "order": 53,
           "label": "Partisan"
         },
         {
@@ -779,7 +779,7 @@
         },
         {
           "name": "Mt. Gelmir",
-          "order": 11,
+          "order": 9,
           "label": "Spiked Club"
         }
       ],
@@ -844,7 +844,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 59,
+          "order": 58,
           "label": "Weathered Straight Sword"
         }
       ],
@@ -1023,7 +1023,7 @@
         },
         {
           "name": "Liurnia of the Lakes",
-          "order": 56,
+          "order": 55,
           "label": "Spiked Spear"
         }
       ],
@@ -1357,7 +1357,7 @@
         },
         {
           "name": "Mt. Gelmir",
-          "order": 16,
+          "order": 13,
           "label": "Hoslow's Petal Whip"
         }
       ],
@@ -1566,8 +1566,13 @@
       "name": "Stormhawk Axe",
       "regions": [
         {
-          "name": "Liurnia of the Lakes",
-          "order": 33,
+          "name": "Altus Plateau + Leyndell",
+          "order": 40,
+          "label": "Stormhawk Axe"
+        },
+        {
+          "name": "Mountaintops of the Giants",
+          "order": 19,
           "label": "Stormhawk Axe"
         }
       ],
@@ -1579,7 +1584,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 34,
+          "order": 33,
           "label": "Urumi"
         }
       ],
@@ -1591,7 +1596,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 35,
+          "order": 34,
           "label": "Vyke's War Spear"
         }
       ],
@@ -1603,7 +1608,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 36,
+          "order": 35,
           "label": "Watchdog's Staff"
         }
       ],
@@ -1615,7 +1620,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 37,
+          "order": 36,
           "label": "Chainlink Flail"
         }
       ],
@@ -1627,7 +1632,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 38,
+          "order": 37,
           "label": "Curved Club"
         },
         {
@@ -1644,7 +1649,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 39,
+          "order": 38,
           "label": "Curved Great Club"
         },
         {
@@ -1661,7 +1666,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 40,
+          "order": 39,
           "label": "Digger's Staff"
         }
       ],
@@ -1673,7 +1678,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 41,
+          "order": 40,
           "label": "Executioner's Greataxe"
         }
       ],
@@ -1685,7 +1690,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 44,
+          "order": 43,
           "label": "Glaive"
         }
       ],
@@ -1697,7 +1702,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 47,
+          "order": 46,
           "label": "Great Knife"
         }
       ],
@@ -1709,7 +1714,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 50,
+          "order": 49,
           "label": "Lazuli Glintstone Sword"
         }
       ],
@@ -1721,7 +1726,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 51,
+          "order": 50,
           "label": "Monk's Flamemace"
         }
       ],
@@ -1733,7 +1738,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 55,
+          "order": 54,
           "label": "Ripple Crescent Halberd"
         },
         {
@@ -1750,7 +1755,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 57,
+          "order": 56,
           "label": "Stone Club"
         }
       ],
@@ -1762,7 +1767,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 58,
+          "order": 57,
           "label": "Warped Axe"
         }
       ],
@@ -1774,7 +1779,7 @@
       "regions": [
         {
           "name": "Liurnia of the Lakes",
-          "order": 60,
+          "order": 59,
           "label": "Carian Regal Scepter"
         }
       ],
@@ -2702,7 +2707,7 @@
         },
         {
           "name": "Mt. Gelmir",
-          "order": 15,
+          "order": 12,
           "label": "Great Club"
         }
       ],
@@ -3227,8 +3232,8 @@
       "name": "Pulley Crossbow",
       "regions": [
         {
-          "name": "Mt. Gelmir",
-          "order": 5,
+          "name": "Altus Plateau + Leyndell",
+          "order": 41,
           "label": "Pulley Crossbow"
         }
       ],
@@ -3240,7 +3245,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 6,
+          "order": 5,
           "label": "Ringed Finger"
         }
       ],
@@ -3252,7 +3257,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 7,
+          "order": 6,
           "label": "Scavenger's Curved Sword"
         }
       ],
@@ -3264,7 +3269,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 8,
+          "order": 7,
           "label": "Serpentbone Blade"
         }
       ],
@@ -3276,7 +3281,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 9,
+          "order": 8,
           "label": "Serpent-Hunter"
         }
       ],
@@ -3287,9 +3292,15 @@
       "name": "Great Omenkiller Cleaver",
       "regions": [
         {
-          "name": "Mt. Gelmir",
-          "order": 10,
+          "name": "Altus Plateau + Leyndell",
+          "order": 42,
           "label": "Great Omenkiller Cleaver"
+        }
+      ],
+      "acquisition": [
+        {
+          "name": "Omenkiller & Miranda the Blighted Bloom",
+          "region": "Altus Plateau + Leyndell"
         }
       ],
       "calculatorName": "Great Omenkiller Cleaver"
@@ -3311,8 +3322,8 @@
       "name": "Family Heads",
       "regions": [
         {
-          "name": "Mt. Gelmir",
-          "order": 12,
+          "name": "Altus Plateau + Leyndell",
+          "order": 43,
           "label": "Family Heads"
         }
       ],
@@ -3330,7 +3341,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 13,
+          "order": 10,
           "label": "Ghiza's Wheel"
         }
       ],
@@ -3342,7 +3353,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 14,
+          "order": 11,
           "label": "Godskin Stitcher"
         }
       ],
@@ -3360,7 +3371,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 17,
+          "order": 14,
           "label": "Inquisitor's Girandole"
         }
       ],
@@ -3378,7 +3389,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 18,
+          "order": 15,
           "label": "Blasphemous Blade"
         }
       ],
@@ -3395,8 +3406,8 @@
       "name": "Pulley Bow",
       "regions": [
         {
-          "name": "Mt. Gelmir",
-          "order": 19,
+          "name": "Altus Plateau + Leyndell",
+          "order": 44,
           "label": "Pulley Bow"
         }
       ],
@@ -3408,7 +3419,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 20,
+          "order": 16,
           "label": "Magma Blade"
         }
       ],
@@ -3420,7 +3431,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 21,
+          "order": 17,
           "label": "Fallingstar Beast Jaw"
         }
       ],
@@ -3438,7 +3449,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 22,
+          "order": 18,
           "label": "Staff of the Guilty"
         }
       ],
@@ -3450,7 +3461,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 23,
+          "order": 19,
           "label": "Gelmir Glintstone Staff"
         }
       ],
@@ -3462,7 +3473,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 24,
+          "order": 20,
           "label": "Erdtree Seal"
         }
       ],
@@ -3474,7 +3485,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 25,
+          "order": 21,
           "label": "Magma Whip Candlestick"
         }
       ],
@@ -3486,7 +3497,7 @@
       "regions": [
         {
           "name": "Mt. Gelmir",
-          "order": 26,
+          "order": 22,
           "label": "Albinauric Staff"
         }
       ],
@@ -4241,7 +4252,7 @@
         },
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 29,
+          "order": 24,
           "label": "Messmer Soldier's Spear"
         }
       ],
@@ -4378,8 +4389,8 @@
       "name": "Serpent Flail",
       "regions": [
         {
-          "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 5,
+          "name": "Gravesite Plain · DLC",
+          "order": 21,
           "label": "Serpent Flail"
         }
       ],
@@ -4391,7 +4402,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 6,
+          "order": 5,
           "label": "Black Steel Twinblade"
         }
       ],
@@ -4403,7 +4414,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 7,
+          "order": 6,
           "label": "Dryleaf Arts"
         }
       ],
@@ -4421,7 +4432,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 8,
+          "order": 7,
           "label": "Messmer Soldier's Axe"
         }
       ],
@@ -4433,7 +4444,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 9,
+          "order": 8,
           "label": "Main-gauche"
         }
       ],
@@ -4445,7 +4456,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 10,
+          "order": 9,
           "label": "Fire Knight's Greatsword"
         }
       ],
@@ -4457,7 +4468,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 11,
+          "order": 10,
           "label": "Fire Knight's Shortsword"
         }
       ],
@@ -4468,8 +4479,8 @@
       "name": "Stone-Sheathed Sword",
       "regions": [
         {
-          "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 12,
+          "name": "Gravesite Plain · DLC",
+          "order": 22,
           "label": "Stone-Sheathed Sword"
         }
       ],
@@ -4480,8 +4491,8 @@
       "name": "Sword of Light",
       "regions": [
         {
-          "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 13,
+          "name": "Ancient Ruins of Rauh · DLC",
+          "order": 17,
           "label": "Sword of Light"
         }
       ],
@@ -4492,8 +4503,8 @@
       "name": "Sword of Darkness",
       "regions": [
         {
-          "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 14,
+          "name": "Gravesite Plain · DLC",
+          "order": 23,
           "label": "Sword of Darkness"
         }
       ],
@@ -4505,7 +4516,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 15,
+          "order": 11,
           "label": "Ansbach's Longbow"
         }
       ],
@@ -4517,7 +4528,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 16,
+          "order": 12,
           "label": "Bonny Butchering Knife"
         }
       ],
@@ -4529,7 +4540,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 17,
+          "order": 13,
           "label": "Tooth Whip"
         }
       ],
@@ -4541,7 +4552,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 18,
+          "order": 14,
           "label": "Rabbath's Cannon"
         }
       ],
@@ -4553,7 +4564,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 19,
+          "order": 15,
           "label": "Claws of Night"
         }
       ],
@@ -4609,7 +4620,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 20,
+          "order": 16,
           "label": "Queelign's Greatsword"
         }
       ],
@@ -4621,7 +4632,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 21,
+          "order": 17,
           "label": "Fire Knight's Seal"
         }
       ],
@@ -4632,8 +4643,8 @@
       "name": "Lightning Perfume Bottle",
       "regions": [
         {
-          "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 22,
+          "name": "Gravesite Plain · DLC",
+          "order": 24,
           "label": "Lightning Perfume Bottle"
         }
       ],
@@ -4645,7 +4656,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 23,
+          "order": 18,
           "label": "Dryleaf Seal"
         }
       ],
@@ -4657,7 +4668,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 24,
+          "order": 19,
           "label": "Rakshasa's Great Katana"
         }
       ],
@@ -4675,7 +4686,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 25,
+          "order": 20,
           "label": "Forked-Tongue Hatchet"
         }
       ],
@@ -4687,7 +4698,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 26,
+          "order": 21,
           "label": "Lizard Greatsword"
         }
       ],
@@ -4699,7 +4710,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 27,
+          "order": 22,
           "label": "Barbed Staff-Spear"
         }
       ],
@@ -4717,7 +4728,7 @@
       "regions": [
         {
           "name": "Scadu Altus + Shadow Keep · DLC",
-          "order": 28,
+          "order": 23,
           "label": "Carian Thrusting Shield"
         }
       ],
