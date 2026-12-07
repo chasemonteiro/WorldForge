@@ -44,7 +44,7 @@ newEncounter=function(state){
     if(keep&&old[slot]?.name){
       enc[slot]=structuredClone(old[slot]);
       enc.stint[slot]={n:fought?s.n+1:s.n,of:s.of};
-      if(enc.kit&&old.kit?.[slot])enc.kit[slot]=[...old.kit[slot]];
+      if(enc.kit&&old.kit?.[slot])enc.kit[slot]=structuredClone(old.kit[slot]);
     }else enc.stint[slot]={n:1,of:rule.length};
   }
   for(const slot of ['chase','morgan'])if(enc.stint[slot].n>1||!fought)tcStintDedupe(state,enc,slot);
@@ -84,7 +84,7 @@ startNextRegion=function(state,actor,region,severity){
   const c=next.current;let carried=false;
   for(const slot of ['chase','morgan']){
     const s=old.stint[slot];
-    if(rule.length!==0&&s&&s.n>1&&old[slot]?.name){c[slot]=structuredClone(old[slot]);c.stint[slot]={...s};if(c.kit&&old.kit?.[slot])c.kit[slot]=[...old.kit[slot]];carried=true;}
+    if(rule.length!==0&&s&&s.n>1&&old[slot]?.name){c[slot]=structuredClone(old[slot]);c.stint[slot]={...s};if(c.kit&&old.kit?.[slot])c.kit[slot]=structuredClone(old.kit[slot]);carried=true;}
     else c.stint[slot]={n:1,of:rule.length};
   }
   if(carried){for(const slot of ['chase','morgan'])if(c.stint[slot].n>1)tcStintDedupe(next,c,slot);
