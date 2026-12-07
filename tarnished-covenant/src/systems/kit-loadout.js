@@ -5,7 +5,7 @@
    - Left hand: a coin flip between a shield and a spell. A spell comes with the
      staff or seal to cast it, in the left hand; if the Covenant weapon is itself
      a staff or seal that casts it, the left hand gets a shield as well.
-   - An Ash of War that fits the Covenant weapon (none on somber weapons).
+   - An Ash of War that fits the Covenant weapon (none on weapons whose skill is fixed).
    - A Spirit Ash, solo runs only.
    Everything must fit the player's Build-tab stats with 5 points to spare;
    character runs also follow the character's spell and shield lines. Each
@@ -102,13 +102,20 @@ function tcKitAshFits(ash,cls){
   if(on.includes('*swords')&&TC_KIT_SWORDS.has(cls))return true;
   return false;
 }
+// Weapons that take no Ash of War (the game's own list: somber and fixed-skill weapons).
+let tcKitNoAshSet=null;
+function tcKitNoAsh(name){
+  if(!tcKitNoAshSet)tcKitNoAshSet=new Set((tcKitPool().noAsh||[]).map(tcWeaponKey));
+  const key=tcWeaponKey(name);
+  return tcKitNoAshSet.has(key)||TC_SOMBER_WEAPONS.has(key);
+}
 function tcKitWeaponCasts(weapon,school){
   const cls=tcWeaponClass(weapon?.name||'');
   return (school==='sorcery'&&cls==='Glintstone Staff')||(school==='incantation'&&cls==='Sacred Seal');
 }
 function tcKitDealAsh(state,slot,weapon,counts,avoid){
   if(!weapon?.name)return null;
-  if(TC_SOMBER_WEAPONS.has(tcWeaponKey(weapon.name)))return {none:'somber'};
+  if(tcKitNoAsh(weapon.name))return {none:'somber'};
   const cls=tcWeaponClass(weapon.name);
   const list=tcKitPool().ashes.filter(a=>tcKitHere(state,a)&&tcKitAshFits(a,cls));
   const pick=tcKitPick(list,counts,avoid);
@@ -169,7 +176,7 @@ function tcKitFixAshes(state,encounter){
   const kit=encounter?.kit;if(!tcKitIsV2(kit))return;
   for(const slot of ['chase','morgan']){
     const k=kit[slot],weapon=encounter[slot];if(!k||!weapon?.name)continue;
-    const somber=TC_SOMBER_WEAPONS.has(tcWeaponKey(weapon.name));
+    const somber=tcKitNoAsh(weapon.name);
     const ash=tcKitPool().ashes.find(a=>a.name===k.ash?.name);
     const ok=somber?k.ash?.none==='somber':(ash&&tcKitAshFits(ash,tcWeaponClass(weapon.name)));
     if(!ok)k.ash=tcKitDealAsh(state,slot,weapon,tcKitCounts(state,slot),new Set());
@@ -246,7 +253,7 @@ function tcKitV2Markup(state,slot){
   else if(!k.spell)rows.push(tcKitRow('Left hand','Empty',slot,'','Nothing here fits'));
   if(k.spell)rows.push(tcKitRow(k.spell.school==='sorcery'?'Sorcery':'Incantation',k.spell.name,slot,'spell',k.spell.withWeapon?'Cast with your Covenant weapon':''));
   if(k.ash?.name)rows.push(tcKitRow('Ash of War',k.ash.name.replace(/^Ash of War: /,''),slot,'ash','On your Covenant weapon'));
-  else if(k.ash?.none)rows.push(tcKitRow('Ash of War',k.ash.none==='somber'?'None':'None here',slot,'',k.ash.none==='somber'?'Somber weapons can’t take one':'Nothing here fits this weapon'));
+  else if(k.ash?.none)rows.push(tcKitRow('Ash of War',k.ash.none==='somber'?'None':'None here',slot,'',k.ash.none==='somber'?'This weapon’s skill can’t be changed':'Nothing here fits this weapon'));
   if(k.spirit?.name)rows.push(tcKitRow('Spirit Ash',k.spirit.name,slot,'spirit'));
   const hint=tcKitStats(state,slot)?'':'<p class="tc-kit2-hint">Fill in your Build tab stats and later kits will fit you.</p>';
   return `<div class="tc-kit tc-kit2"><span class="tc-kit-label">Kit</span>${rows.join('')}${hint}</div>`;

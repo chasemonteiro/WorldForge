@@ -711,7 +711,9 @@
   {
    "name": "Ancient Dragons' Lightning Spear",
    "school": "incantation",
-   "req": {},
+   "req": {
+    "fai": 32
+   },
    "tags": [
     "dragon",
     "light"
@@ -1103,7 +1105,7 @@
   },
   {
    "name": "Briars of Punishment",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 21
    },
@@ -1339,7 +1341,7 @@
   },
   {
    "name": "Death Lightning",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 47
    },
@@ -1677,6 +1679,19 @@
    }
   },
   {
+   "name": "Flame, Cleanse Me",
+   "school": "incantation",
+   "req": {
+    "fai": 12
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
    "name": "Flame, Fall Upon Them",
    "school": "incantation",
    "req": {
@@ -1687,6 +1702,19 @@
    ],
    "regions": [
     "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Flame, Grant Me Strength",
+   "school": "incantation",
+   "req": {
+    "fai": 15
+   },
+   "tags": [
+    "fire"
+   ],
+   "regions": [
+    "Caelid"
    ]
   },
   {
@@ -1848,7 +1876,7 @@
   },
   {
    "name": "Giant Golden Arc",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 34
    },
@@ -1910,7 +1938,10 @@
   {
    "name": "Glintstone Breath",
    "school": "incantation",
-   "req": {},
+   "req": {
+    "fai": 15,
+    "arc": 12
+   },
    "tags": [
     "dragon",
     "light"
@@ -2002,7 +2033,7 @@
   },
   {
    "name": "Golden Arcs",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 22
    },
@@ -2279,7 +2310,9 @@
   {
    "name": "Law of Causality",
    "school": "incantation",
-   "req": {},
+   "req": {
+    "int": 29
+   },
    "tags": [
     "golden"
    ],
@@ -2652,7 +2685,7 @@
   },
   {
    "name": "Night Maiden's Mist",
-   "school": "sorcery",
+   "school": "incantation",
    "req": {
     "int": 14
    },
@@ -2718,7 +2751,10 @@
   {
    "name": "Order Healing",
    "school": "incantation",
-   "req": {},
+   "req": {
+    "int": 11,
+    "fai": 11
+   },
    "tags": [
     "golden",
     "heal"
@@ -3186,7 +3222,7 @@
   },
   {
    "name": "Spira",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 48
    },
@@ -3442,7 +3478,9 @@
   {
    "name": "Vyke's Dragonbolt",
    "school": "incantation",
-   "req": {},
+   "req": {
+    "fai": 23
+   },
    "tags": [
     "dragon"
    ],
@@ -3452,7 +3490,7 @@
   },
   {
    "name": "Watchful Spirit",
-   "school": "incantation",
+   "school": "sorcery",
    "req": {
     "fai": 26
    },
@@ -3512,8 +3550,22 @@
    "name": "Ash of War: Aspects of the Crucible: Wings",
    "ash": "Aspects of the Crucible: Wings",
    "on": [
-    "*melee",
-    "-Whip"
+    "Colossal Sword",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Great Spear",
+    "Greatsword",
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Scadu Altus + Shadow Keep · DLC"
@@ -3523,8 +3575,13 @@
    "name": "Ash of War: Assassin's Gambit",
    "ash": "Assassin's Gambit",
    "on": [
+    "Dagger",
+    "Katana",
+    "Light Greatsword",
     "Straight Sword",
-    "Thrusting Sword"
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Mt. Gelmir"
@@ -3534,10 +3591,29 @@
    "name": "Ash of War: Barbaric Roar",
    "ash": "Barbaric Roar",
    "on": [
-    "*melee",
-    "-Dagger",
-    "-Thrusting Sword",
-    "-Whip"
+    "Axe",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Twinblade"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -3557,10 +3633,36 @@
    "name": "Ash of War: Beast's Roar",
    "ash": "Beast's Roar",
    "on": [
-    "*melee",
-    "-Dagger",
-    "-Thrusting Sword",
-    "-Whip"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Caelid"
@@ -3570,10 +3672,10 @@
    "name": "Ash of War: Black Flame Tornado",
    "ash": "Black Flame Tornado",
    "on": [
-    "Spear",
     "Great Spear",
     "Halberd",
     "Reaper",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -3584,8 +3686,35 @@
    "name": "Ash of War: Blinkbolt",
    "ash": "Blinkbolt",
    "on": [
-    "*melee",
-    "-Whip"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Gravesite Plain · DLC"
@@ -3595,13 +3724,15 @@
    "name": "Ash of War: Blood Blade",
    "ash": "Blood Blade",
    "on": [
-    "Dagger",
-    "Straight Sword",
+    "Backhand Blade",
     "Curved Sword",
+    "Dagger",
     "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
     "Thrusting Sword",
-    "Twinblade",
-    "Backhand Blade"
+    "Twinblade"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -3612,15 +3743,18 @@
    "ash": "Blood Tax",
    "on": [
     "Dagger",
-    "Straight Sword",
-    "Thrusting Sword",
-    "Heavy Thrusting Sword",
-    "Spear",
+    "Great Katana",
     "Great Spear",
-    "Halberd",
-    "Twinblade",
     "Greatsword",
-    "Katana"
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Mohgwyn Palace"
@@ -3630,7 +3764,36 @@
    "name": "Ash of War: Bloodhound's Step",
    "ash": "Bloodhound's Step",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Caelid"
@@ -3648,7 +3811,18 @@
    "name": "Ash of War: Bloody Slash",
    "ash": "Bloody Slash",
    "on": [
-    "*swords"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3658,7 +3832,18 @@
    "name": "Ash of War: Carian Grandeur",
    "ash": "Carian Grandeur",
    "on": [
-    "*swords"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -3668,7 +3853,18 @@
    "name": "Ash of War: Carian Greatsword",
    "ash": "Carian Greatsword",
    "on": [
-    "*swords"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3678,10 +3874,18 @@
    "name": "Ash of War: Carian Sovereignty",
    "ash": "Carian Sovereignty",
    "on": [
-    "*swords",
-    "Spear",
-    "Great Spear",
-    "Halberd"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Scadu Altus + Shadow Keep · DLC"
@@ -3691,9 +3895,10 @@
    "name": "Ash of War: Charge Forth",
    "ash": "Charge Forth",
    "on": [
-    "Spear",
     "Great Spear",
+    "Halberd",
     "Heavy Thrusting Sword",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -3704,12 +3909,28 @@
    "name": "Ash of War: Chilling Mist",
    "ash": "Chilling Mist",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -3719,8 +3940,32 @@
    "name": "Ash of War: Cragblade",
    "ash": "Cragblade",
    "on": [
-    "*melee",
-    "-Whip"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Caelid"
@@ -3730,7 +3975,33 @@
    "name": "Ash of War: Determination",
    "ash": "Determination",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3740,14 +4011,35 @@
    "name": "Ash of War: Divine Beast Frost Stomp",
    "ash": "Divine Beast Frost Stomp",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Gravesite Plain · DLC"
@@ -3765,11 +4057,18 @@
    "name": "Ash of War: Double Slash",
    "ash": "Double Slash",
    "on": [
-    "*swords",
-    "Axe",
-    "Greataxe",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
     "Halberd",
-    "Reaper"
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Straight Sword",
+    "Throwing Blade",
+    "Twinblade"
    ],
    "regions": [
     "Caelid"
@@ -3789,9 +4088,11 @@
    "name": "Ash of War: Earthshaker",
    "ash": "Earthshaker",
    "on": [
-    "Greataxe",
+    "Colossal Sword",
+    "Colossal Weapon",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Spear",
+    "Greataxe"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -3801,8 +4102,8 @@
    "name": "Ash of War: Enchanted Shot",
    "ash": "Enchanted Shot",
    "on": [
-    "Light Bow",
-    "Bow"
+    "Bow",
+    "Light Bow"
    ],
    "regions": [
     "Siofra River + Nokron"
@@ -3812,7 +4113,36 @@
    "name": "Ash of War: Endure",
    "ash": "Endure",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3822,14 +4152,14 @@
    "name": "Ash of War: Eruption",
    "ash": "Eruption",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Heavy Thrusting Sword"
    ],
    "regions": [
     "Mt. Gelmir"
@@ -3839,9 +4169,17 @@
    "name": "Ash of War: Flame Skewer",
    "ash": "Flame Skewer",
    "on": [
-    "Spear",
+    "Colossal Sword",
+    "Great Katana",
     "Great Spear",
+    "Greatsword",
+    "Halberd",
     "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
     "Twinblade"
    ],
    "regions": [
@@ -3852,9 +4190,18 @@
    "name": "Ash of War: Flame Spear",
    "ash": "Flame Spear",
    "on": [
-    "Spear",
+    "Colossal Sword",
+    "Dagger",
+    "Great Katana",
     "Great Spear",
+    "Greatsword",
+    "Halberd",
     "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
     "Twinblade"
    ],
    "regions": [
@@ -3865,12 +4212,35 @@
    "name": "Ash of War: Flame of the Redmanes",
    "ash": "Flame of the Redmanes",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Caelid"
@@ -3880,10 +4250,30 @@
    "name": "Ash of War: Flaming Strike",
    "ash": "Flaming Strike",
    "on": [
-    "*melee",
-    "-Colossal Sword",
-    "-Colossal Weapon",
-    "-Whip"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Caelid"
@@ -3893,8 +4283,19 @@
    "name": "Ash of War: Ghostflame Call",
    "ash": "Ghostflame Call",
    "on": [
-    "*melee",
-    "-Whip"
+    "Colossal Sword",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Great Katana",
+    "Great Spear",
+    "Greatsword",
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword"
    ],
    "regions": [
     "Cerulean Coast · DLC"
@@ -3912,13 +4313,14 @@
    "name": "Ash of War: Giant Hunt",
    "ash": "Giant Hunt",
    "on": [
-    "Greatsword",
     "Colossal Sword",
-    "Heavy Thrusting Sword",
+    "Great Katana",
     "Great Spear",
+    "Greatsword",
+    "Halberd",
+    "Heavy Thrusting Sword",
     "Spear",
-    "Twinblade",
-    "Colossal Weapon"
+    "Twinblade"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -3936,10 +4338,21 @@
    "name": "Ash of War: Glintstone Pebble",
    "ash": "Glintstone Pebble",
    "on": [
-    "*swords",
-    "Spear",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
     "Great Spear",
-    "Halberd"
+    "Greatsword",
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3949,12 +4362,11 @@
    "name": "Ash of War: Golden Land",
    "ash": "Golden Land",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Great Hammer",
+    "Great Spear",
+    "Greataxe"
    ],
    "regions": [
     "Deeproot Depths"
@@ -3964,9 +4376,35 @@
    "name": "Ash of War: Golden Slam",
    "ash": "Golden Slam",
    "on": [
-    "Greataxe",
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -3976,12 +4414,35 @@
    "name": "Ash of War: Golden Vow",
    "ash": "Golden Vow",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -3991,14 +4452,28 @@
    "name": "Ash of War: Gravitas",
    "ash": "Gravitas",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
+    "Axe",
+    "Backhand Blade",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4008,9 +4483,36 @@
    "name": "Ash of War: Ground Slam",
    "ash": "Ground Slam",
    "on": [
-    "Greataxe",
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4020,8 +4522,36 @@
    "name": "Ash of War: Hoarah Loux's Earthshaker",
    "ash": "Hoarah Loux's Earthshaker",
    "on": [
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
     "Fist",
-    "Claw"
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Leyndell, Ashen Capital"
@@ -4039,12 +4569,35 @@
    "name": "Ash of War: Hoarfrost Stomp",
    "ash": "Hoarfrost Stomp",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -4054,9 +4607,9 @@
    "name": "Ash of War: Ice Spear",
    "ash": "Ice Spear",
    "on": [
-    "Spear",
     "Great Spear",
-    "Heavy Thrusting Sword",
+    "Halberd",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -4075,16 +4628,20 @@
    "name": "Ash of War: Impaling Thrust",
    "ash": "Impaling Thrust",
    "on": [
+    "Claw",
     "Dagger",
-    "Straight Sword",
-    "Thrusting Sword",
-    "Heavy Thrusting Sword",
-    "Spear",
+    "Great Katana",
     "Great Spear",
-    "Halberd",
-    "Twinblade",
     "Greatsword",
-    "Katana"
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4094,7 +4651,36 @@
    "name": "Ash of War: Kick",
    "ash": "Kick",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4104,8 +4690,10 @@
    "name": "Ash of War: Lifesteal Fist",
    "ash": "Lifesteal Fist",
    "on": [
+    "Beast Claw",
+    "Claw",
     "Fist",
-    "Claw"
+    "Hand-to-Hand Art"
    ],
    "regions": [
     "Caelid"
@@ -4115,12 +4703,35 @@
    "name": "Ash of War: Lightning Ram",
    "ash": "Lightning Ram",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4130,14 +4741,24 @@
    "name": "Ash of War: Lightning Slash",
    "ash": "Lightning Slash",
    "on": [
-    "*swords",
-    "Colossal Sword",
     "Axe",
-    "Greataxe",
-    "Hammer",
-    "Great Hammer",
+    "Colossal Sword",
     "Colossal Weapon",
-    "Flail"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4147,16 +4768,21 @@
    "name": "Ash of War: Lion's Claw",
    "ash": "Lion's Claw",
    "on": [
-    "*swords",
-    "Colossal Sword",
     "Axe",
-    "Greataxe",
-    "Hammer",
-    "Great Hammer",
+    "Colossal Sword",
     "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
     "Flail",
-    "-Dagger",
-    "-Thrusting Sword"
+    "Great Hammer",
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Twinblade"
    ],
    "regions": [
     "Caelid"
@@ -4166,10 +4792,10 @@
    "name": "Ash of War: Loretta's Slash",
    "ash": "Loretta's Slash",
    "on": [
-    "Spear",
     "Great Spear",
     "Halberd",
     "Reaper",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -4180,8 +4806,8 @@
    "name": "Ash of War: Mighty Shot",
    "ash": "Mighty Shot",
    "on": [
-    "Light Bow",
-    "Bow"
+    "Bow",
+    "Light Bow"
    ],
    "regions": [
     "Weeping Peninsula"
@@ -4201,11 +4827,12 @@
    "name": "Ash of War: Parry",
    "ash": "Parry",
    "on": [
-    "Dagger",
+    "Claw",
     "Curved Sword",
-    "Thrusting Sword",
+    "Dagger",
     "Fist",
-    "Claw"
+    "Throwing Blade",
+    "Thrusting Sword"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4215,9 +4842,9 @@
    "name": "Ash of War: Phantom Slash",
    "ash": "Phantom Slash",
    "on": [
-    "Spear",
     "Halberd",
     "Reaper",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -4246,12 +4873,14 @@
    "name": "Ash of War: Poison Moth Flight",
    "ash": "Poison Moth Flight",
    "on": [
-    "Dagger",
-    "Straight Sword",
+    "Backhand Blade",
     "Curved Sword",
+    "Dagger",
     "Katana",
-    "Thrusting Sword",
-    "Backhand Blade"
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword"
    ],
    "regions": [
     "Caelid"
@@ -4269,12 +4898,28 @@
    "name": "Ash of War: Poisonous Mist",
    "ash": "Poisonous Mist",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Caelid"
@@ -4285,10 +4930,11 @@
    "ash": "Prayerful Strike",
    "on": [
     "Axe",
-    "Greataxe",
-    "Hammer",
+    "Colossal Weapon",
+    "Flail",
     "Great Hammer",
-    "Flail"
+    "Greataxe",
+    "Hammer"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4298,9 +4944,9 @@
    "name": "Ash of War: Prelate's Charge",
    "ash": "Prelate's Charge",
    "on": [
-    "Greataxe",
+    "Colossal Weapon",
     "Great Hammer",
-    "Colossal Weapon"
+    "Greataxe"
    ],
    "regions": [
     "Mountaintops of the Giants"
@@ -4310,7 +4956,36 @@
    "name": "Ash of War: Quickstep",
    "ash": "Quickstep",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4330,9 +5005,9 @@
    "name": "Ash of War: Rain of Arrows",
    "ash": "Rain of Arrows",
    "on": [
-    "Light Bow",
     "Bow",
-    "Greatbow"
+    "Greatbow",
+    "Light Bow"
    ],
    "regions": [
     "Caelid"
@@ -4342,7 +5017,36 @@
    "name": "Ash of War: Raptor of the Mists",
    "ash": "Raptor of the Mists",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -4353,15 +5057,18 @@
    "ash": "Repeating Thrust",
    "on": [
     "Dagger",
-    "Straight Sword",
-    "Thrusting Sword",
-    "Heavy Thrusting Sword",
-    "Spear",
+    "Great Katana",
     "Great Spear",
-    "Halberd",
-    "Twinblade",
     "Greatsword",
-    "Katana"
+    "Halberd",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4389,12 +5096,33 @@
    "name": "Ash of War: Royal Knight's Resolve",
    "ash": "Royal Knight's Resolve",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Mt. Gelmir"
@@ -4404,12 +5132,28 @@
    "name": "Ash of War: Sacred Blade",
    "ash": "Sacred Blade",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4419,12 +5163,33 @@
    "name": "Ash of War: Sacred Order",
    "ash": "Sacred Order",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4434,9 +5199,9 @@
    "name": "Ash of War: Sacred Ring of Light",
    "ash": "Sacred Ring of Light",
    "on": [
-    "Spear",
     "Halberd",
-    "Reaper"
+    "Reaper",
+    "Spear"
    ],
    "regions": [
     "Caelid"
@@ -4446,16 +5211,21 @@
    "name": "Ash of War: Savage Lion's Claw",
    "ash": "Savage Lion's Claw",
    "on": [
-    "*swords",
-    "Colossal Sword",
     "Axe",
-    "Greataxe",
-    "Hammer",
-    "Great Hammer",
+    "Colossal Sword",
     "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
     "Flail",
-    "-Dagger",
-    "-Thrusting Sword"
+    "Great Hammer",
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Twinblade"
    ],
    "regions": [
     "Gravesite Plain · DLC"
@@ -4475,11 +5245,19 @@
    "name": "Ash of War: Seppuku",
    "ash": "Seppuku",
    "on": [
-    "*swords",
-    "Spear",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Great Katana",
     "Great Spear",
+    "Greatsword",
     "Halberd",
-    "-Dagger"
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Mountaintops of the Giants"
@@ -4489,12 +5267,33 @@
    "name": "Ash of War: Shared Order",
    "ash": "Shared Order",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4512,12 +5311,35 @@
    "name": "Ash of War: Shriek of Sorrow",
    "ash": "Shriek of Sorrow",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Gravesite Plain · DLC"
@@ -4527,8 +5349,8 @@
    "name": "Ash of War: Sky Shot",
    "ash": "Sky Shot",
    "on": [
-    "Light Bow",
-    "Bow"
+    "Bow",
+    "Light Bow"
    ],
    "regions": [
     "Caelid"
@@ -4538,9 +5360,9 @@
    "name": "Ash of War: Spectral Lance",
    "ash": "Spectral Lance",
    "on": [
-    "Spear",
     "Great Spear",
-    "Halberd"
+    "Halberd",
+    "Spear"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -4550,13 +5372,23 @@
    "name": "Ash of War: Spinning Slash",
    "ash": "Spinning Slash",
    "on": [
-    "*swords",
     "Axe",
-    "Greataxe",
-    "Spear",
+    "Backhand Blade",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
     "Great Spear",
+    "Greataxe",
+    "Greatsword",
     "Halberd",
-    "Reaper"
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4566,18 +5398,22 @@
    "name": "Ash of War: Spinning Weapon",
    "ash": "Spinning Weapon",
    "on": [
-    "Dagger",
-    "Straight Sword",
-    "Curved Sword",
-    "Katana",
-    "Thrusting Sword",
-    "Twinblade",
     "Axe",
-    "Hammer",
-    "Spear",
+    "Backhand Blade",
+    "Curved Sword",
+    "Dagger",
+    "Flail",
+    "Great Katana",
     "Halberd",
+    "Hammer",
+    "Katana",
+    "Light Greatsword",
     "Reaper",
-    "Glintstone Staff"
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4597,14 +5433,17 @@
    "name": "Ash of War: Stamp (Sweep)",
    "ash": "Stamp (Sweep)",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
+    "Axe",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer",
+    "Heavy Thrusting Sword"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4614,14 +5453,17 @@
    "name": "Ash of War: Stamp (Upward Cut)",
    "ash": "Stamp (Upward Cut)",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
+    "Axe",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Flail",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer",
+    "Heavy Thrusting Sword"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4631,9 +5473,10 @@
    "name": "Ash of War: Storm Assault",
    "ash": "Storm Assault",
    "on": [
-    "Spear",
     "Great Spear",
+    "Halberd",
     "Heavy Thrusting Sword",
+    "Spear",
     "Twinblade"
    ],
    "regions": [
@@ -4644,7 +5487,17 @@
    "name": "Ash of War: Storm Blade",
    "ash": "Storm Blade",
    "on": [
-    "*swords"
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4654,8 +5507,36 @@
    "name": "Ash of War: Storm Stomp",
    "ash": "Storm Stomp",
    "on": [
-    "*melee",
-    "-Whip"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Perfume Bottle",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4665,13 +5546,23 @@
    "name": "Ash of War: Stormcaller",
    "ash": "Stormcaller",
    "on": [
-    "*swords",
     "Axe",
-    "Greataxe",
-    "Spear",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
     "Great Spear",
+    "Greataxe",
+    "Greatsword",
     "Halberd",
-    "Reaper"
+    "Hammer",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4691,11 +5582,22 @@
    "name": "Ash of War: Sword Dance",
    "ash": "Sword Dance",
    "on": [
-    "*swords",
     "Axe",
+    "Backhand Blade",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
     "Greataxe",
+    "Greatsword",
     "Halberd",
-    "Reaper"
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Twinblade"
    ],
    "regions": [
     "Liurnia of the Lakes"
@@ -4705,10 +5607,35 @@
    "name": "Ash of War: The Poison Flower Blooms Twice",
    "ash": "The Poison Flower Blooms Twice",
    "on": [
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
     "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
     "Straight Sword",
+    "Throwing Blade",
     "Thrusting Sword",
-    "Heavy Thrusting Sword"
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Ancient Ruins of Rauh · DLC"
@@ -4728,12 +5655,34 @@
    "name": "Ash of War: Thunderbolt",
    "ash": "Thunderbolt",
    "on": [
-    "*melee",
-    "-Whip",
-    "-Fist",
-    "-Claw",
-    "-Beast Claw",
-    "-Hand-to-Hand Art"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Altus Plateau + Leyndell"
@@ -4743,14 +5692,14 @@
    "name": "Ash of War: Troll's Roar",
    "ash": "Troll's Roar",
    "on": [
-    "Greatsword",
-    "Curved Greatsword",
     "Colossal Sword",
-    "Great Katana",
-    "Heavy Thrusting Sword",
-    "Greataxe",
+    "Colossal Weapon",
+    "Curved Greatsword",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Heavy Thrusting Sword"
    ],
    "regions": [
     "Mountaintops of the Giants"
@@ -4770,10 +5719,21 @@
    "name": "Ash of War: Vacuum Slice",
    "ash": "Vacuum Slice",
    "on": [
-    "*swords",
     "Axe",
+    "Colossal Sword",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Great Katana",
     "Greataxe",
-    "-Dagger"
+    "Greatsword",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade"
    ],
    "regions": [
     "Deeproot Depths"
@@ -4793,10 +5753,29 @@
    "name": "Ash of War: War Cry",
    "ash": "War Cry",
    "on": [
-    "*melee",
-    "-Dagger",
-    "-Thrusting Sword",
-    "-Whip"
+    "Axe",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Twinblade"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4806,9 +5785,11 @@
    "name": "Ash of War: Waves of Darkness",
    "ash": "Waves of Darkness",
    "on": [
-    "Greataxe",
+    "Colossal Sword",
+    "Colossal Weapon",
     "Great Hammer",
-    "Colossal Weapon"
+    "Great Spear",
+    "Greataxe"
    ],
    "regions": [
     "Lake of Rot + Grand Cloister"
@@ -4826,7 +5807,35 @@
    "name": "Ash of War: White Shadow's Lure",
    "ash": "White Shadow's Lure",
    "on": [
-    "*melee"
+    "Axe",
+    "Backhand Blade",
+    "Beast Claw",
+    "Claw",
+    "Colossal Sword",
+    "Colossal Weapon",
+    "Curved Greatsword",
+    "Curved Sword",
+    "Dagger",
+    "Fist",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Great Spear",
+    "Greataxe",
+    "Greatsword",
+    "Halberd",
+    "Hammer",
+    "Hand-to-Hand Art",
+    "Heavy Thrusting Sword",
+    "Katana",
+    "Light Greatsword",
+    "Reaper",
+    "Spear",
+    "Straight Sword",
+    "Throwing Blade",
+    "Thrusting Sword",
+    "Twinblade",
+    "Whip"
    ],
    "regions": [
     "Mountaintops of the Giants"
@@ -4837,13 +5846,14 @@
    "ash": "Wild Strikes",
    "on": [
     "Axe",
-    "Greataxe",
-    "Hammer",
-    "Great Hammer",
-    "Flail",
-    "Curved Sword",
     "Curved Greatsword",
-    "Greatsword"
+    "Curved Sword",
+    "Flail",
+    "Great Hammer",
+    "Great Katana",
+    "Greataxe",
+    "Greatsword",
+    "Hammer"
    ],
    "regions": [
     "Limgrave + Stormveil"
@@ -4874,6 +5884,26 @@
    ]
   },
   {
+   "name": "Ancient Dragon Florissax",
+   "regions": [
+    "Dragon’s Pit + Jagged Peak · DLC"
+   ]
+  },
+  {
+   "name": "Ancient Dragon Knight Kristoff",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Ancient Hero of Zamor",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
    "name": "Archer Ashes",
    "regions": [
     "Lake of Rot + Grand Cloister"
@@ -4884,6 +5914,26 @@
    "regions": [
     "Liurnia of the Lakes"
    ]
+  },
+  {
+   "name": "Azula Beastman Ashes",
+   "regions": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "name": "Banished Knight Engvall",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Grave Warden Duelist",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
   },
   {
    "name": "Banished Knight Oleg",
@@ -4900,35 +5950,15 @@
    }
   },
   {
-   "name": "Demi-Human Ashes",
+   "name": "Battlemage Hugues",
    "regions": [
-    "Weeping Peninsula"
-   ],
-   "gates": {
-    "Weeping Peninsula": [
-     {
-      "name": "Erdtree Burial Watchdog (Impaler's Catacombs)",
-      "region": "Weeping Peninsula"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Fanged Imp Ashes",
-   "regions": [
-    "Liurnia of the Lakes"
+    "Caelid"
    ]
   },
   {
-   "name": "Finger Maiden Therolina Puppet",
+   "name": "Bigmouth Imp Ashes",
    "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
-   "name": "Giant Rat Ashes",
-   "regions": [
-    "Altus Plateau + Leyndell"
+    "Scadu Altus + Shadow Keep · DLC"
    ]
   },
   {
@@ -4946,6 +5976,154 @@
    }
   },
   {
+   "name": "Black Knight Captain Huw",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Black Knight Commander Andreas",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Blackflame Monk Amon",
+   "regions": [
+    "Mountaintops of the Giants"
+   ],
+   "gates": {
+    "Mountaintops of the Giants": [
+     {
+      "name": "Stray Mimic Tear",
+      "region": "Mountaintops of the Giants"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bloodfiend Hexer's Ashes",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Bloodhound Knight Floh",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Clayman Ashes",
+   "regions": [
+    "Lake of Rot + Grand Cloister"
+   ]
+  },
+  {
+   "name": "Cleanrot Knight Finlay",
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Crystalian Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Curseblade Meera",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Demi-Human Ashes",
+   "regions": [
+    "Weeping Peninsula"
+   ],
+   "gates": {
+    "Weeping Peninsula": [
+     {
+      "name": "Erdtree Burial Watchdog (Impaler's Catacombs)",
+      "region": "Weeping Peninsula"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Demi-Human Swordsman Yosh",
+   "regions": [
+    "Gravesite Plain · DLC"
+   ]
+  },
+  {
+   "name": "Depraved Perfumer Carmaan",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
+   "name": "Divine Bird Warrior Ornis",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Dolores the Sleeping Arrow Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Dung Eater Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Fanged Imp Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Finger Maiden Therolina Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Fingercreeper Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire Knight Hilde",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire Knight Queelign",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Fire Monk Ashes",
+   "regions": [
+    "Mountaintops of the Giants"
+   ]
+  },
+  {
+   "name": "Giant Rat Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ]
+  },
+  {
    "name": "Glintstone Sorcerer Ashes",
    "regions": [
     "Liurnia of the Lakes"
@@ -4955,6 +6133,36 @@
    "name": "Godrick Soldier Ashes",
    "regions": [
     "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Gravebird Ashes",
+   "regions": [
+    "Cerulean Coast · DLC"
+   ]
+  },
+  {
+   "name": "Greatshield Soldier Ashes",
+   "regions": [
+    "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Haligtree Soldier Ashes",
+   "regions": [
+    "Miquella’s Haligtree"
+   ]
+  },
+  {
+   "name": "Horned Warrior Ashes",
+   "regions": [
+    "Enir-Ilim · DLC"
+   ]
+  },
+  {
+   "name": "Inquisitor Ashes",
+   "regions": [
+    "Enir-Ilim · DLC"
    ]
   },
   {
@@ -4978,9 +6186,35 @@
    }
   },
   {
-   "name": "Greatshield Soldier Ashes",
+   "name": "Kindred of Rot Ashes",
    "regions": [
-    "Siofra River + Nokron"
+    "Caelid"
+   ],
+   "gates": {
+    "Caelid": [
+     {
+      "name": "Cemetery Shade",
+      "region": "Caelid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Land Squirt Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Latenna the Albinauric",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Leyndell Soldier Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
    ]
   },
   {
@@ -4998,6 +6232,12 @@
    }
   },
   {
+   "name": "Lone Wolf Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
    "name": "Mad Pumpkin Head Ashes",
    "regions": [
     "Caelid"
@@ -5012,21 +6252,57 @@
    }
   },
   {
+   "name": "Man-Fly Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Man-Serpent Ashes",
+   "regions": [
+    "Mt. Gelmir"
+   ]
+  },
+  {
    "name": "Marionette Soldier Ashes",
    "regions": [
     "Liurnia of the Lakes"
    ]
   },
   {
-   "name": "Lone Wolf Ashes",
+   "name": "Mausoleum Soldier Ashes",
    "regions": [
-    "Limgrave + Stormveil"
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "name": "Messmer Soldier Ashes",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
    ]
   },
   {
    "name": "Mimic Tear Ashes",
    "regions": [
     "Siofra River + Nokron"
+   ]
+  },
+  {
+   "name": "Miranda Sprout Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Nepheli Loux Puppet",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Nightmaiden & Swordstress Puppets",
+   "regions": [
+    "Lake of Rot + Grand Cloister"
    ]
   },
   {
@@ -5056,9 +6332,9 @@
    ]
   },
   {
-   "name": "Raya Lucaria Soldier Ashes",
+   "name": "Oracle Envoy Ashes",
    "regions": [
-    "Liurnia of the Lakes"
+    "Miquella’s Haligtree"
    ]
   },
   {
@@ -5068,23 +6344,39 @@
    ]
   },
   {
-   "name": "Skeletal Militiaman Ashes",
+   "name": "Perfumer Tricia",
    "regions": [
-    "Limgrave + Stormveil"
-   ],
-   "gates": {
-    "Limgrave + Stormveil": [
-     {
-      "name": "Tibia Mariner",
-      "region": "Limgrave + Stormveil"
-     }
-    ]
-   }
+    "Altus Plateau + Leyndell"
+   ]
   },
   {
-   "name": "Spirit Jellyfish Ashes",
+   "name": "Putrid Corpse Ashes",
    "regions": [
-    "Limgrave + Stormveil"
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Radahn Soldier Ashes",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Raya Lucaria Soldier Ashes",
+   "regions": [
+    "Liurnia of the Lakes"
+   ]
+  },
+  {
+   "name": "Redmane Knight Ogha",
+   "regions": [
+    "Caelid"
+   ]
+  },
+  {
+   "name": "Rotten Stray Ashes",
+   "regions": [
+    "Caelid"
    ]
   },
   {
@@ -5102,9 +6394,61 @@
    }
   },
   {
+   "name": "Skeletal Militiaman Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ],
+   "gates": {
+    "Limgrave + Stormveil": [
+     {
+      "name": "Tibia Mariner",
+      "region": "Limgrave + Stormveil"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Soldjars of Fortune Ashes",
+   "regions": [
+    "Altus Plateau + Leyndell"
+   ],
+   "gates": {
+    "Altus Plateau + Leyndell": [
+     {
+      "name": "Grave Warden Duelist",
+      "region": "Altus Plateau + Leyndell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Spider Scorpion Ashes",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
+   ]
+  },
+  {
+   "name": "Spirit Jellyfish Ashes",
+   "regions": [
+    "Limgrave + Stormveil"
+   ]
+  },
+  {
    "name": "Stormhawk Deenh",
    "regions": [
     "Limgrave + Stormveil"
+   ]
+  },
+  {
+   "name": "Swordhand of Night Jolán",
+   "regions": [
+    "Scadu Altus + Shadow Keep · DLC"
+   ]
+  },
+  {
+   "name": "Taylew the Golem Smith",
+   "regions": [
+    "Ancient Ruins of Rauh · DLC"
    ]
   },
   {
@@ -5122,15 +6466,15 @@
    }
   },
   {
-   "name": "Wandering Noble Ashes",
+   "name": "Vulgar Militia Ashes",
    "regions": [
-    "Limgrave + Stormveil"
+    "Altus Plateau + Leyndell"
    ]
   },
   {
-   "name": "Rotten Stray Ashes",
+   "name": "Wandering Noble Ashes",
    "regions": [
-    "Caelid"
+    "Limgrave + Stormveil"
    ]
   },
   {
@@ -5140,339 +6484,333 @@
    ]
   },
   {
-   "name": "Latenna the Albinauric",
-   "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
    "name": "Winged Misbegotten Ashes",
    "regions": [
     "Altus Plateau + Leyndell"
    ]
-  },
-  {
-   "name": "Bloodhound Knight Floh",
-   "regions": [
-    "Mt. Gelmir"
-   ]
-  },
-  {
-   "name": "Perfumer Tricia",
-   "regions": [
-    "Altus Plateau + Leyndell"
-   ]
-  },
-  {
-   "name": "Leyndell Soldier Ashes",
-   "regions": [
-    "Altus Plateau + Leyndell"
-   ]
-  },
-  {
-   "name": "Miranda Sprout Ashes",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Vulgar Militia Ashes",
-   "regions": [
-    "Altus Plateau + Leyndell"
-   ]
-  },
-  {
-   "name": "Land Squirt Ashes",
-   "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
-   "name": "Kindred of Rot Ashes",
-   "regions": [
-    "Caelid"
-   ],
-   "gates": {
-    "Caelid": [
-     {
-      "name": "Cemetery Shade",
-      "region": "Caelid"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Ancient Dragon Knight Kristoff",
-   "regions": [
-    "Altus Plateau + Leyndell"
-   ],
-   "gates": {
-    "Altus Plateau + Leyndell": [
-     {
-      "name": "Ancient Hero of Zamor",
-      "region": "Altus Plateau + Leyndell"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Azula Beastman Ashes",
-   "regions": [
-    "Crumbling Farum Azula"
-   ]
-  },
-  {
-   "name": "Banished Knight Engvall",
-   "regions": [
-    "Limgrave + Stormveil"
-   ],
-   "gates": {
-    "Limgrave + Stormveil": [
-     {
-      "name": "Grave Warden Duelist",
-      "region": "Limgrave + Stormveil"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Battlemage Hugues",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Blackflame Monk Amon",
-   "regions": [
-    "Mountaintops of the Giants"
-   ],
-   "gates": {
-    "Mountaintops of the Giants": [
-     {
-      "name": "Stray Mimic Tear",
-      "region": "Mountaintops of the Giants"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Clayman Ashes",
-   "regions": [
-    "Lake of Rot + Grand Cloister"
-   ]
-  },
-  {
-   "name": "Crystalian Ashes",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Depraved Perfumer Carmaan",
-   "regions": [
-    "Mt. Gelmir"
-   ]
-  },
-  {
-   "name": "Cleanrot Knight Finlay",
-   "regions": [
-    "Miquella’s Haligtree"
-   ]
-  },
-  {
-   "name": "Dung Eater Puppet",
-   "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
-   "name": "Fire Monk Ashes",
-   "regions": [
-    "Mountaintops of the Giants"
-   ]
-  },
-  {
-   "name": "Dolores the Sleeping Arrow Puppet",
-   "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
-   "name": "Haligtree Soldier Ashes",
-   "regions": [
-    "Miquella’s Haligtree"
-   ]
-  },
-  {
-   "name": "Man-Serpent Ashes",
-   "regions": [
-    "Mt. Gelmir"
-   ]
-  },
-  {
-   "name": "Mausoleum Soldier Ashes",
-   "regions": [
-    "Deeproot Depths"
-   ]
-  },
-  {
-   "name": "Oracle Envoy Ashes",
-   "regions": [
-    "Miquella’s Haligtree"
-   ]
-  },
-  {
-   "name": "Putrid Corpse Ashes",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Radahn Soldier Ashes",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Redmane Knight Ogha",
-   "regions": [
-    "Caelid"
-   ]
-  },
-  {
-   "name": "Nepheli Loux Puppet",
-   "regions": [
-    "Liurnia of the Lakes"
-   ]
-  },
-  {
-   "name": "Soldjars of Fortune Ashes",
-   "regions": [
-    "Altus Plateau + Leyndell"
-   ],
-   "gates": {
-    "Altus Plateau + Leyndell": [
-     {
-      "name": "Grave Warden Duelist",
-      "region": "Altus Plateau + Leyndell"
-     }
-    ]
-   }
-  },
-  {
-   "name": "Ancient Dragon Florissax",
-   "regions": [
-    "Dragon’s Pit + Jagged Peak · DLC"
-   ]
-  },
-  {
-   "name": "Bigmouth Imp Ashes",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Black Knight Captain Huw",
-   "regions": [
-    "Ancient Ruins of Rauh · DLC"
-   ]
-  },
-  {
-   "name": "Black Knight Commander Andreas",
-   "regions": [
-    "Gravesite Plain · DLC"
-   ]
-  },
-  {
-   "name": "Bloodfiend Hexer's Ashes",
-   "regions": [
-    "Gravesite Plain · DLC"
-   ]
-  },
-  {
-   "name": "Curseblade Meera",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Divine Bird Warrior Ornis",
-   "regions": [
-    "Ancient Ruins of Rauh · DLC"
-   ]
-  },
-  {
-   "name": "Fingercreeper Ashes",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Fire Knight Hilde",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Fire Knight Queelign",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Gravebird Ashes",
-   "regions": [
-    "Cerulean Coast · DLC"
-   ]
-  },
-  {
-   "name": "Inquisitor Ashes",
-   "regions": [
-    "Enir-Ilim · DLC"
-   ]
-  },
-  {
-   "name": "Man-Fly Ashes",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Messmer Soldier Ashes",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Spider Scorpion Ashes",
-   "regions": [
-    "Ancient Ruins of Rauh · DLC"
-   ]
-  },
-  {
-   "name": "Taylew the Golem Smith",
-   "regions": [
-    "Ancient Ruins of Rauh · DLC"
-   ]
-  },
-  {
-   "name": "Demi-Human Swordsman Yosh",
-   "regions": [
-    "Gravesite Plain · DLC"
-   ]
-  },
-  {
-   "name": "Swordhand of Night Jolán",
-   "regions": [
-    "Scadu Altus + Shadow Keep · DLC"
-   ]
-  },
-  {
-   "name": "Horned Warrior Ashes",
-   "regions": [
-    "Enir-Ilim · DLC"
-   ]
   }
+ ],
+ "noAsh": [
+  "Alabaster Lord's Sword",
+  "Ancient Meteoric Ore Greatsword",
+  "Ansbach's Longbow",
+  "Ant's Skull Plate",
+  "Anvil Hammer",
+  "Arbalest",
+  "Arrow",
+  "Axe of Godfrey",
+  "Axe of Godrick",
+  "Azur's Glintstone Staff",
+  "Ballista Bolt",
+  "Barbed Staff-Spear",
+  "Bastard's Stars",
+  "Beastclaw Greathammer",
+  "Black Bow",
+  "Black Knife",
+  "Black-Key Bolt",
+  "Blade of Calling",
+  "Blasphemous Blade",
+  "Bloodbone Arrow",
+  "Bloodbone Arrow (Fletched)",
+  "Bloodbone Bolt",
+  "Bloodfiend's Sacred Spear",
+  "Bloodhound's Fang",
+  "Bloody Helice",
+  "Bolt",
+  "Bolt of Gransax",
+  "Bone Arrow",
+  "Bone Arrow (Fletched)",
+  "Bone Ballista Bolt",
+  "Bone Bolt",
+  "Bone Bow",
+  "Bone Great Arrow",
+  "Bone Great Arrow (Fletched)",
+  "Bonny Butchering Knife",
+  "Burred Bolt",
+  "Carian Knight's Sword",
+  "Carian Regal Scepter",
+  "Carian Sorcery Sword",
+  "Cinquedea",
+  "Cipher Pata",
+  "Clawmark Seal",
+  "Claws of Night",
+  "Cleanrot Spear",
+  "Clinging Bone",
+  "Coded Sword",
+  "Coil Shield",
+  "Coldbone Arrow",
+  "Coldbone Arrow (Fletched)",
+  "Coldbone Bolt",
+  "Commander's Standard",
+  "Cranial Vessel Candlestand",
+  "Crepus's Black-Key Crossbow",
+  "Crucible Hornshield",
+  "Crystal Knife",
+  "Crystal Spear",
+  "Crystal Staff",
+  "Crystal Sword",
+  "Curseblade's Cirque",
+  "Dancing Blade of Ranah",
+  "Dark Moon Greatsword",
+  "Deadly Poison Perfume Bottle",
+  "Death Knight's Longhaft Axe",
+  "Death Knight's Twin Axes",
+  "Death Ritual Spear",
+  "Death's Poker",
+  "Devonia's Hammer",
+  "Devourer's Scepter",
+  "Dragon Communion Seal",
+  "Dragon Greatclaw",
+  "Dragon Halberd",
+  "Dragon King's Cragblade",
+  "Dragon-Hunter's Great Katana",
+  "Dragonclaw Shield",
+  "Dragonscale Blade",
+  "Dryleaf Seal",
+  "Dwelling Arrow",
+  "Eclipse Shotel",
+  "Eleonora's Poleblade",
+  "Envoy's Greathorn",
+  "Envoy's Horn",
+  "Envoy's Long Horn",
+  "Erdtree Bow",
+  "Erdtree Greatbow",
+  "Erdtree Greatshield",
+  "Erdtree Seal",
+  "Euporia",
+  "Explosive Bolt",
+  "Explosive Greatbolt",
+  "Fallingstar Beast Jaw",
+  "Falx",
+  "Family Heads",
+  "Finger Seal",
+  "Fire Arrow",
+  "Fire Knight's Seal",
+  "Firebone Arrow",
+  "Firebone Arrow (Fletched)",
+  "Firebone Bolt",
+  "Flaming Bolt",
+  "Flowerstone Gavel",
+  "Forked-Tongue Hatchet",
+  "Frenzied Flame Seal",
+  "Frozen Needle",
+  "Full Moon Crossbow",
+  "Gargoyle's Black Axe",
+  "Gargoyle's Black Blades",
+  "Gargoyle's Black Halberd",
+  "Gargoyle's Blackblade",
+  "Gazing Finger",
+  "Ghiza's Wheel",
+  "Giant's Red Braid",
+  "Giant's Seal",
+  "Glintstone Kris",
+  "Godslayer's Greatsword",
+  "Godslayer's Seal",
+  "Golden Arrow",
+  "Golden Bolt",
+  "Golden Epitaph",
+  "Golden Great Arrow",
+  "Golden Halberd",
+  "Golden Lion Shield",
+  "Golden Order Greatsword",
+  "Golden Order Seal",
+  "Golem Greatbow",
+  "Golem's Great Arrow",
+  "Golem's Magic Arrow",
+  "Grafted Blade Greatsword",
+  "Grafted Dragon",
+  "Gravel Stone Seal",
+  "Great Arrow",
+  "Great Club",
+  "Greatsword of Damnation",
+  "Greatsword of Radahn (Light)",
+  "Greatsword of Radahn (Lord)",
+  "Greatsword of Solitude",
+  "Haligbone Arrow",
+  "Haligbone Arrow (Fletched)",
+  "Haligbone Bolt",
+  "Halo Scythe",
+  "Hand Ballista",
+  "Hand of Malenia",
+  "Harp Bow",
+  "Heavy Crossbow",
+  "Helphen's Steeple",
+  "Horned Warrior's Greatsword",
+  "Horned Warrior's Sword",
+  "Icerind Hatchet",
+  "Icon Shield",
+  "Igon's Harpoon",
+  "Inquisitor's Girandole",
+  "Inseparable Sword",
+  "Ivory Sickle",
+  "Jar Cannon",
+  "Jellyfish Shield",
+  "Lamenting Visage",
+  "Lazuli Glintstone Sword",
+  "Leda's Sword",
+  "Light Crossbow",
+  "Lightning Bolt",
+  "Lightning Greatbolt",
+  "Lightningbone Arrow",
+  "Lightningbone Arrow (Fletched)",
+  "Lightningbone Bolt",
+  "Lion Greatbow",
+  "Lordsworn's Bolt",
+  "Loretta's War Sickle",
+  "Lusat's Glintstone Staff",
+  "Madding Hand",
+  "Magicbone Arrow",
+  "Magicbone Arrow (Fletched)",
+  "Magicbone Bolt",
+  "Magma Blade",
+  "Magma Whip Candlestick",
+  "Magma Wyrm's Scalesword",
+  "Maliketh's Black Blade",
+  "Marais Executioner's Sword",
+  "Marika's Hammer",
+  "Meteor Bolt",
+  "Meteoric Ore Blade",
+  "Meteorite Staff",
+  "Miquellan Knight's Sword",
+  "Mohgwyn's Sacred Spear",
+  "Moonrithyll's Knight Sword",
+  "Moonveil",
+  "Morgott's Cursed Sword",
+  "Nanaya's Torch",
+  "Nox Flowing Hammer",
+  "Nox Flowing Sword",
+  "Obsidian Lamina",
+  "One-Eyed Shield",
+  "Onyx Lord's Greatsword",
+  "Ordovis's Greatsword",
+  "Ornamental Straight Sword",
+  "Perfumer's Bolt",
+  "Piquebone Arrow",
+  "Piquebone Arrow (Fletched)",
+  "Piquebone Bolt",
+  "Poisonbone Arrow",
+  "Poisonbone Arrow (Fletched)",
+  "Poisonbone Bolt",
+  "Poisoned Hand",
+  "Poleblade of the Bud",
+  "Pulley Bow",
+  "Pulley Crossbow",
+  "Putrescence Cleaver",
+  "Rabbath's Cannon",
+  "Rabbath's Greatbolt",
+  "Radahn's Spear",
+  "Rainbow Stone Arrow",
+  "Rainbow Stone Arrow (Fletched)",
+  "Rakshasa's Great Katana",
+  "Red Bear's Claw",
+  "Reduvia",
+  "Regalia of Eochaid",
+  "Rellana's Twin Blades",
+  "Repeating Crossbow",
+  "Ringed Finger",
+  "Ripple Blade",
+  "Ripple Crescent Halberd",
+  "Rivers of Blood",
+  "Rosus' Axe",
+  "Rotbone Arrow",
+  "Rotbone Arrow (Fletched)",
+  "Rotbone Bolt",
+  "Rotten Crystal Spear",
+  "Rotten Crystal Staff",
+  "Rotten Crystal Sword",
+  "Rotten Staff",
+  "Royal Greatsword",
+  "Ruins Greatsword",
+  "Sacred Relic Sword",
+  "Scepter of the All-Knowing",
+  "Scorpion's Stinger",
+  "Sentry's Torch",
+  "Serpent Arrow",
+  "Serpent Bow",
+  "Serpent Flail",
+  "Serpent-Hunter",
+  "Serpentbone Blade",
+  "Shadow Sunflower Blossom",
+  "Shattershard Arrow",
+  "Shattershard Arrow (Fletched)",
+  "Shield of Night",
+  "Siluria's Tree",
+  "Silver Mirrorshield",
+  "Sleepbone Arrow",
+  "Sleepbone Arrow (Fletched)",
+  "Sleepbone Bolt",
+  "Smithscript Shield",
+  "Smoldering Shield",
+  "Soldier's Crossbow",
+  "Spear of the Impaler",
+  "Spiraltree Seal",
+  "Spirit Glaive",
+  "Spirit Sword",
+  "Spiritflame Arrow",
+  "Spread Crossbow",
+  "St. Trina's Arrow",
+  "St. Trina's Torch",
+  "Staff of the Avatar",
+  "Staff of the Great Beyond",
+  "Star-Lined Sword",
+  "Starscourge Greatsword",
+  "Steel-Wire Torch",
+  "Stone-Sheathed Sword",
+  "Stormhawk Axe",
+  "Stormwing Bone Arrow",
+  "Sword of Darkness",
+  "Sword of Light",
+  "Sword of Milos",
+  "Sword of Night",
+  "Sword of Night and Flame",
+  "Sword of St. Trina",
+  "Thiollier's Hidden Needle",
+  "Tooth Whip",
+  "Torchpole",
+  "Treespear",
+  "Troll Knight's Sword",
+  "Troll's Hammer",
+  "Varre's Bouquet",
+  "Velvet Sword of St. Trina",
+  "Verdigris Greatshield",
+  "Veteran's Prosthesis",
+  "Visage Shield",
+  "Vyke's War Spear",
+  "Watchdog's Staff",
+  "Wing of Astel",
+  "Winged Greathorn",
+  "Winged Scythe",
+  "Zamor Curved Sword",
+  "[NPC] Ansbach's Longbow",
+  "[NPC] Bonny Butchering Knife",
+  "[NPC] Clawmark Seal",
+  "[NPC] Claws of Night",
+  "[NPC] Dancing Blade of Ranah",
+  "[NPC] Deadly Poison Perfume Bottle",
+  "[NPC] Dragon Communion Seal",
+  "[NPC] Dragon-Hunter's Great Katana",
+  "[NPC] Dryleaf Seal",
+  "[NPC] Erdtree Seal",
+  "[NPC] Falx",
+  "[NPC] Fire Knight's Seal",
+  "[NPC] Flowerstone Gavel",
+  "[NPC] Frenzied Flame Seal",
+  "[NPC] Golden Lion Shield",
+  "[NPC] Gravel Stone Seal",
+  "[NPC] Greatsword of Solitude",
+  "[NPC] Leda's Sword",
+  "[NPC] Madding Hand",
+  "[NPC] Moonrithyll's Knight Sword",
+  "[NPC] Obsidian Lamina",
+  "[NPC] Perfumer's Bolt",
+  "[NPC] Rakshasa's Great Katana",
+  "[NPC] Red Bear's Claw",
+  "[NPC] Reduvia",
+  "[NPC] Repeating Crossbow",
+  "[NPC] Shield of Night",
+  "[NPC] Sword of Night",
+  "[NPC] Thiollier's Hidden Neddle",
+  "[NPC] Verdigris Greatshield"
  ],
  "note": "Generated by tools/make-kit.py; do not edit by hand."
 }

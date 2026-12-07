@@ -4,10 +4,13 @@ War, Spirit Ashes), each item with the app regions it can be found in.
 Sources (not kept in this repo; pass their folders):
   --slots  thefifthmatt/SoulsRandomizers diste/Base (itemslots.txt, annotations.txt):
            every item placement with its map area, shop, or the enemy that drops it.
-  --fanapi deliton/eldenring-api api/public/data (sorceries/incantations/spirits/ashes
-           .json): base-game spell requirements and Ash of War weapon text.
+  --regulation  the game's own regulation.bin (Game folder of an Elden Ring install):
+           every spell and its stat requirements (Magic), every Ash of War and the
+           weapon types it mounts on (EquipParamGem), which weapons take an Ash at
+           all (EquipParamWeapon gemMountType), and the Spirit Ashes (EquipParamGoods).
+           Read with tools/er_params.py.
+  --paramdex soulsmods/Paramdex ER folder (Defs/*.xml layouts, Names/*.txt row names).
 Shield requirements come from the Build Lab's calculator data in this repo.
-Shadow of the Erdtree spell requirements are typed in below (Fextralife tables).
 
 Placement rules:
 - An area maps to an app region (AREA_REGION, by the area name's first word).
@@ -15,11 +18,11 @@ Placement rules:
   region that book is found in; a Remembrance trade belongs to its boss's region
   (and is gated on that boss); anything else sold there counts as Limgrave's.
 - An item dropped by a boss in that region's Covenant boss list is gated on it.
-Usage: python tools/make-kit.py --slots <dir> --fanapi <dir>"""
-import argparse, collections, gzip, json, re
+Usage: python tools/make-kit.py --slots <dir> --regulation <regulation.bin> --paramdex <Paramdex/ER>"""
+import argparse, collections, gzip, json, re, sys
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-ap = argparse.ArgumentParser(); ap.add_argument('--slots', required=True); ap.add_argument('--fanapi', required=True)
+ap = argparse.ArgumentParser(); ap.add_argument('--slots', required=True); ap.add_argument('--regulation', required=True); ap.add_argument('--paramdex', required=True)
 args = ap.parse_args()
 
 AREA_REGION = {
@@ -72,54 +75,6 @@ REMEMBRANCE = {
   'Rotten Butterflies': ('Romina, Saint of the Bud', 'Ancient Ruins of Rauh · DLC'),
   'Light of Miquella': ('Promised Consort Radahn', 'Enir-Ilim · DLC'),
 }
-DLC_SPELLS = """sorcery|Glintblade Trio|28|0|0
-sorcery|Rellana's Twin Moons|72|0|0
-sorcery|Miriam's Vanishing|26|0|0
-sorcery|Gravitational Missile|36|0|0
-sorcery|Blades of Stone|48|0|0
-sorcery|Glintstone Nail|18|0|0
-sorcery|Glintstone Nails|32|0|0
-sorcery|Fleeting Microcosm|42|0|0
-sorcery|Cherishing Fingers|36|0|0
-sorcery|Impenetrable Thorns|0|24|0
-sorcery|Mantle of Thorns|0|20|0
-sorcery|Mass of Putrescence|28|22|0
-sorcery|Rings of Spectral Light|24|18|0
-sorcery|Vortex of Putrescence|32|26|0
-incantation|Wrath from Afar|0|34|0
-incantation|Heal from Afar|0|18|0
-incantation|Minor Erdtree|0|70|0
-incantation|Aspects of the Crucible: Thorns|0|27|0
-incantation|Aspects of the Crucible: Bloom|0|27|0
-incantation|Land of Shadow|0|58|0
-incantation|Multilayered Ring of Light|0|36|0
-incantation|Light of Miquella|0|72|0
-incantation|Knight's Lightning Spear|0|36|0
-incantation|Electrocharge|0|30|0
-incantation|Dragonbolt of Florissax|0|52|0
-incantation|Golden Arcs|0|22|0
-incantation|Giant Golden Arc|0|34|0
-incantation|Spira|0|48|0
-incantation|Watchful Spirit|0|26|0
-incantation|Divine Bird Feathers|0|24|0
-incantation|Divine Beast Tornado|0|28|0
-incantation|Fire Serpent|0|16|0
-incantation|Rain of Fire|0|52|0
-incantation|Messmer's Orb|0|60|0
-incantation|Roar of Rugalea|0|14|0
-incantation|Furious Blade of Ansbach|0|19|27
-incantation|Pest-Thread Spears|0|26|0
-incantation|Rotten Butterflies|0|33|0
-incantation|Midra's Flame of Frenzy|0|41|0
-incantation|Ghostflame Breath|0|23|15
-incantation|Bayle's Tyranny|0|0|49
-incantation|Bayle's Flame Lightning|0|0|53
-incantation|Assassin's Approach|0|10|0
-incantation|Catch Flame|0|8|0
-incantation|Flame Sling|0|10|0"""
-FANAPI_ALIAS = {"ekzyke's decay": "Ekzykes's Decay", "ezykes's decay": "Ekzykes's Decay", 'aspect of the crucible: breath': 'Aspects of the Crucible: Breath',
-  'burn o flame!': 'Burn, O Flame!', 'terra magicus': 'Terra Magica', "gurrang's beast claw": "Gurranq's Beast Claw", 'oracle bubble': 'Oracle Bubbles',
-  'golden vow (spell)': 'Golden Vow'}
 # Spell families the characters ask for (by name).
 FAMILY = [
   ('fire', r"Flame|Fire|Fireball|Magma|Lava|Black Flame|Giantsflame|Burn|Catch Flame|Fell God|Rykard|Gelmir|Roiling|Dragonfire|Agheel|Smarag|Ekzykes|Greyoll|Placidusax|Messmer's Orb|Spira|Rain of Fire|Fire Serpent|Bayle's Flame"),
@@ -134,8 +89,10 @@ FAMILY = [
   ('light', r"Light|Star|Comet|Glintstone|Moon|Ring|Discus|Spectral|Lightning"),
 ]
 
-def nk(n): return re.sub(r'\s+', ' ', str(n)).replace('’', "'").strip().lower()
-B = Path(args.slots); FA = Path(args.fanapi)
+def nk(n): return re.sub(r'[^a-z0-9]', '', str(n).replace('’', "'").lower())  # loose: params and placements spell some names differently
+B = Path(args.slots)
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from er_params import Regulation
+REG = Regulation(args.regulation, args.paramdex)
 ann = (B/'annotations.txt').read_text()
 areas = {}
 for b in ann[ann.index('\nAreas:'):ann.index('\nNewItems:')].split('\n- Name: ')[1:]:
@@ -168,7 +125,7 @@ def quest_region(q):
 
 def placements(name):
   out = {}
-  rem = REMEMBRANCE.get(name)
+  rem = next((v for k, v in REMEMBRANCE.items() if nk(k) == nk(name)), None)
   for s in by_item.get(nk(name), []):
     if 'bosssoulshop' in s['tags']:
       if rem: out.setdefault(rem[1], {'gate': [{'name': rem[0], 'region': rem[1]}]})
@@ -193,7 +150,8 @@ def finish(name, extra):
   if '*' in pl:  # Roundtable Hold stock: the Hold opens from Limgrave
     pl.setdefault('Limgrave + Stormveil', {}); pl.pop('*')
   if not pl: return None
-  item = {'name': name, **extra, 'regions': sorted(pl)}
+  shown = by_item[nk(name)][0]['item'] if by_item.get(nk(name)) else name  # the in-game spelling
+  item = {'name': shown, **extra, 'regions': sorted(pl)}
   gates = {r: v['gate'] for r, v in pl.items() if v.get('gate')}
   if gates: item['gates'] = gates
   return item
@@ -209,99 +167,54 @@ for e in data['weapons']:
   seen.add(n); r = e.get('requirements') or {}
   it = finish(n, {'size': t, 'req': {k: r[k] for k in ('str', 'dex', 'int', 'fai', 'arc') if r.get(k)}})
   (kit['shields'].append(it) if it else kit['missing'].append(n))
-# Spells.
+# Spells: the game's own list and requirements (Arcane is "Luck" in the params).
 spells = {}
-for f, school in (('sorceries', 'sorcery'), ('incantations', 'incantation')):
-  for x in json.load(open(FA/f'{f}.json')):
-    n = FANAPI_ALIAS.get(x['name'].lower(), x['name']).replace(' Of ', ' of ')
-    match = next((s['item'] for s in slots if nk(s['item']) == nk(n)), n)
-    req = {q['name'][:3].lower().replace('fai', 'fai'): q['amount'] for q in x.get('requires') or [] if q.get('amount')}
-    req = {{'int': 'int', 'fai': 'fai', 'arc': 'arc'}[k]: v for k, v in req.items()}
-    spells[match] = (school, req)
-spells["Briars of Punishment"] = ('incantation', spells.get("Briars of Punishment", ('', {'fai': 21}))[1])
-for line in DLC_SPELLS.splitlines():
-  school, n, i, fa, ar = line.split('|')
-  spells[n] = (school, {k: int(v) for k, v in (('int', i), ('fai', fa), ('arc', ar)) if int(v)})
+goods = REG.rows('EquipParamGoods')
+goods_names = {g['ID']: g['Name'] for g in goods}
+for r in REG.rows('Magic', 'MagicParam'):
+  # Paramdex names the spell's goods row (same ID) in full; Magic rows are often shortened or blank.
+  m = re.match(r'\[(Sorcery|Incantation)\] (.+)', goods_names.get(r['ID']) or r['Name'])
+  if not m or m.group(2) in spells: continue
+  req = {k: r[f] for k, f in (('int', 'requirementIntellect'), ('fai', 'requirementFaith'), ('arc', 'requirementLuck')) if r.get(f)}
+  spells[{'Terra Magicus': 'Terra Magica'}.get(m.group(2), m.group(2))] = (m.group(1).lower(), req)
 for n, (school, req) in sorted(spells.items()):
   fam = [k for k, rx in FAMILY if re.search(rx, n)]
   it = finish(n, {'school': school, 'req': req, **({'tags': fam} if fam else {})})
-  (kit['spells'].append(it) if it else kit['missing'].append(n))
-# Ashes of War: which weapon classes each fits.
-G = {
-  'M': ['*melee'], 'M-wfc': ['*melee', '-Whip', '-Fist', '-Claw', '-Beast Claw', '-Hand-to-Hand Art'], 'M-dtw': ['*melee', '-Dagger', '-Thrusting Sword', '-Whip'],
-  'M-w': ['*melee', '-Whip'], 'M-cw': ['*melee', '-Colossal Sword', '-Colossal Weapon', '-Whip'],
-  'SW': ['*swords'], 'SWT': ['*swords', 'Spear', 'Great Spear', 'Halberd'], 'SWT-s': ['*swords', 'Spear', 'Great Spear', 'Halberd', '-Dagger'],
-  'SMS': ['Dagger', 'Straight Sword', 'Curved Sword', 'Katana', 'Thrusting Sword', 'Twinblade', 'Backhand Blade'],
-  'SMS-tw': ['Dagger', 'Straight Sword', 'Curved Sword', 'Katana', 'Thrusting Sword', 'Backhand Blade'],
-  'SAH': ['*swords', 'Colossal Sword', 'Axe', 'Greataxe', 'Hammer', 'Great Hammer', 'Colossal Weapon', 'Flail'],
-  'SAH-small': ['*swords', 'Colossal Sword', 'Axe', 'Greataxe', 'Hammer', 'Great Hammer', 'Colossal Weapon', 'Flail', '-Dagger', '-Thrusting Sword'],
-  'LSAH': ['Greatsword', 'Curved Greatsword', 'Colossal Sword', 'Great Katana', 'Heavy Thrusting Sword', 'Greataxe', 'Great Hammer', 'Colossal Weapon'],
-  'LAH': ['Greataxe', 'Great Hammer', 'Colossal Weapon'],
-  'AH': ['Axe', 'Greataxe', 'Hammer', 'Great Hammer', 'Flail'],
-  'WILD': ['Axe', 'Greataxe', 'Hammer', 'Great Hammer', 'Flail', 'Curved Sword', 'Curved Greatsword', 'Greatsword'],
-  'SAP': ['*swords', 'Axe', 'Greataxe', 'Spear', 'Great Spear', 'Halberd', 'Reaper'], 'SAPs': ['*swords', 'Axe', 'Greataxe', 'Halberd', 'Reaper'],
-  'SA': ['*swords', 'Axe', 'Greataxe', '-Dagger'],
-  'POL': ['Spear', 'Great Spear', 'Halberd', 'Reaper'], 'POL-gs': ['Spear', 'Halberd', 'Reaper'], 'POL-r': ['Spear', 'Great Spear', 'Halberd'],
-  'POLTW': ['Spear', 'Great Spear', 'Halberd', 'Reaper', 'Twinblade'], 'POLTW-gs': ['Spear', 'Halberd', 'Reaper', 'Twinblade'],
-  'PT': ['Spear', 'Great Spear', 'Heavy Thrusting Sword', 'Twinblade'],
-  'THR': ['Dagger', 'Straight Sword', 'Thrusting Sword', 'Heavy Thrusting Sword', 'Spear', 'Great Spear', 'Halberd', 'Twinblade', 'Greatsword', 'Katana'],
-  'THR-m': ['Straight Sword', 'Heavy Thrusting Sword', 'Spear', 'Great Spear', 'Halberd', 'Greatsword', 'Katana', 'Twinblade'],
-  'GIANT': ['Greatsword', 'Colossal Sword', 'Heavy Thrusting Sword', 'Great Spear', 'Spear', 'Twinblade', 'Colossal Weapon'],
-  'SPIN': ['Dagger', 'Straight Sword', 'Curved Sword', 'Katana', 'Thrusting Sword', 'Twinblade', 'Axe', 'Hammer', 'Spear', 'Halberd', 'Reaper', 'Glintstone Staff'],
-  'SS': ['Straight Sword'], 'SSTS': ['Straight Sword', 'Thrusting Sword'], 'KAT': ['Katana'], 'FIST': ['Fist', 'Claw'],
-  'PARRY': ['Dagger', 'Curved Sword', 'Thrusting Sword', 'Fist', 'Claw'],
-  'BOWL': ['Light Bow', 'Bow'], 'BOWLL': ['Light Bow'], 'BOW': ['Light Bow', 'Bow', 'Greatbow'], 'GBOW': ['Greatbow'],
-  'SHIELD': [], 'TORCH': ['Torch'], 'H2H': ['Hand-to-Hand Art'], 'THROW': ['Throwing Blade'], 'PERF': ['Perfume Bottle'],
-  'BCLAW': ['Beast Claw'], 'BACK': ['Backhand Blade'], 'GKAT': ['Great Katana'], 'LGS': ['Light Greatsword'], 'TSHIELD': ['Thrusting Shield'],
-  'POISON2': ['Dagger', 'Straight Sword', 'Thrusting Sword', 'Heavy Thrusting Sword'],
-}
-ASH = {
-  'Aspects of the Crucible: Wings': 'M-w', "Assassin's Gambit": 'SSTS', 'Barbaric Roar': 'M-dtw', 'Barrage': 'BOWLL', 'Barricade Shield': 'SHIELD',
-  "Beast's Roar": 'M-dtw', 'Black Flame Tornado': 'POLTW', 'Blinkbolt': 'M-w', 'Blood Blade': 'SMS', 'Blood Tax': 'THR', "Bloodhound's Step": 'M',
-  'Bloody Slash': 'SW', 'Carian Grandeur': 'SW', 'Carian Greatsword': 'SW', 'Carian Retaliation': 'SHIELD', 'Carian Sovereignty': 'SWT',
-  'Charge Forth': 'PT', 'Chilling Mist': 'M-wfc', 'Cragblade': 'M-w', 'Determination': 'M', 'Divine Beast Frost Stomp': 'LSAH', 'Double Slash': 'SAPs',
-  'Dryleaf Whirlwind': 'H2H', 'Earthshaker': 'LAH', 'Enchanted Shot': 'BOWL', 'Endure': 'M', 'Eruption': 'LSAH', 'Flame Skewer': 'PT', 'Flame Spear': 'PT',
-  'Flame of the Redmanes': 'M-wfc', 'Flaming Strike': 'M-cw', 'Ghostflame Call': 'M-w', 'Giant Hunt': 'GIANT', 'Glintstone Pebble': 'SWT',
-  'Golden Land': 'M-wfc', 'Golden Parry': 'SHIELD', 'Golden Slam': 'LAH', 'Ground Slam': 'LAH', "Hoarah Loux's Earthshaker": 'FIST', 'Hoarfrost Stomp': 'M-wfc',
-  'Holy Ground': 'SHIELD', 'Ice Spear': 'PT', 'Impaling Thrust': 'THR', 'Kick': 'M', 'Lifesteal Fist': 'FIST', 'Lightning Ram': 'M-wfc', 'Lightning Slash': 'SAH',
-  "Lion's Claw": 'SAH-small', "Loretta's Slash": 'POLTW', 'Mighty Shot': 'BOWL', 'No Skill': 'TORCH', 'Parry': 'PARRY', 'Phantom Slash': 'POLTW-gs',
-  'Piercing Throw': 'THROW', 'Poison Moth Flight': 'SMS-tw', 'Poisonous Mist': 'M-wfc', 'Prayerful Strike': 'AH', "Prelate's Charge": 'LAH',
-  'Quickstep': 'M', 'Raging Beast': 'BCLAW', 'Rain of Arrows': 'BOW', 'Raptor of the Mists': 'M', 'Repeating Thrust': 'THR', 'Rolling Sparks': 'PERF',
-  "Royal Knight's Resolve": 'M-wfc', 'Sacred Blade': 'M-wfc', 'Sacred Order': 'M-wfc', 'Sacred Ring of Light': 'POL-gs', "Savage Lion's Claw": 'SAH-small',
-  'Scattershot Throw': 'THROW', 'Seppuku': 'SWT-s', 'Shared Order': 'M-wfc', 'Shield Bash': 'SHIELD', 'Shield Crash': 'SHIELD', 'Shriek of Sorrow': 'M-wfc',
-  'Sky Shot': 'BOWL', 'Spectral Lance': 'POL-r', 'Spinning Slash': 'SAP', 'Spinning Weapon': 'SPIN', 'Square Off': 'SS', 'Stamp (Sweep)': 'LSAH',
-  'Stamp (Upward Cut)': 'LSAH', 'Storm Assault': 'PT', 'Storm Blade': 'SW', 'Storm Stomp': 'M-w', 'Storm Wall': 'SHIELD', 'Stormcaller': 'SAP',
-  'Swift Slash': 'BACK', 'Sword Dance': 'SAPs', 'The Poison Flower Blooms Twice': 'POISON2', "Thops's Barrier": 'SHIELD', 'Through and Through': 'GBOW',
-  'Thunderbolt': 'M-wfc', "Troll's Roar": 'LSAH', 'Unsheathe': 'KAT', 'Vacuum Slice': 'SA', 'Vow of the Indomitable': 'SHIELD', 'Wall of Sparks': 'PERF',
-  'War Cry': 'M-dtw', 'Waves of Darkness': 'LAH', "White Shadow's Lure": 'M', 'Wild Strikes': 'WILD', 'Wing Stance': 'LGS', 'Blind Spot': 'BACK',
-  'Savage Claws': 'BCLAW', 'Palm Blast': 'H2H', 'Overhead Stance': 'GKAT', 'Shield Strike': 'TSHIELD', "Igon's Drake Hunt": 'GBOW',
-  'Spinning Gravity Thrust': 'PT', 'Gravitas': 'LSAH', 'Golden Vow': 'M-wfc', 'Glintblade Phalanx': 'SWT', 'Sacred Phalanx': 'M-wfc',
-}
-for name in sorted(set(s['item'] for s in slots if s['item'].startswith('Ash of War: '))):
-  short = name[len('Ash of War: '):]
-  grp = ASH.get(short)
-  if grp is None: kit['missing'].append(name + ' (no weapon classes)'); continue
-  if grp in ('SHIELD', 'TSHIELD'): continue  # shields carry their own skills; the kit's Ash goes on the Covenant weapon
-  it = finish(name, {'ash': short, 'on': G[grp]})
-  (kit['ashes'].append(it) if it else kit['missing'].append(name))
-# Spirit Ashes.
-DLC_SPIRITS = ['Ancient Dragon Florissax', 'Bigmouth Imp Ashes', 'Black Knight Captain Huw', 'Black Knight Commander Andreas', "Bloodfiend Hexer's Ashes",
-  'Curseblade Meera', 'Divine Bird Warrior Ornis', 'Fingercreeper Ashes', 'Fire Knight Hilde', 'Fire Knight Queelign', 'Gravebird Ashes', 'Inquisitor Ashes',
-  'Man-Fly Ashes', 'Messmer Soldier Ashes', 'Spider Scorpion Ashes', 'Taylew the Golem Smith', 'Demi-Human Swordsman Yosh', 'Swordhand of Night Jolán',
-  'Jolán and Anna', 'Horned Warrior Ashes', 'Ancient Dragon Knight Kristoff', 'Jori, Elder Inquisitor', 'Lhutel the Headless', 'Dolores the Sleeping Arrow Puppet']
-names = [x['name'] for x in json.load(open(FA/'spirits.json'))] + DLC_SPIRITS
-slot_names = {nk(s['item']): s['item'] for s in slots}
-done = set()
-for n in names:
-  cands = [n, re.sub(r' Ashes$', '', n, flags=re.I), n + ' Ashes', n.replace('Demi-human', 'Demi-Human').replace('Man-serpent', 'Man-Serpent')]
-  real = next((slot_names[nk(c)] for c in cands if nk(c) in slot_names), None)
-  if not real: kit['missing'].append(n + ' (spirit)'); continue
-  if real in done: continue
-  done.add(real)
-  it = finish(real, {})
-  (kit['spirits'].append(it) if it else kit['missing'].append(real))
+  if it: kit['spells'].append(it)
+# Ashes of War: the weapon types each mounts on, from EquipParamGem.
+MOUNT = {'Dagger': 'Dagger', 'SwordNormal': 'Straight Sword', 'SwordLarge': 'Greatsword', 'SwordGigantic': 'Colossal Sword', 'SaberNormal': 'Curved Sword',
+  'SaberLarge': 'Curved Greatsword', 'katana': 'Katana', 'SwordDoubleEdge': 'Twinblade', 'SwordPierce': 'Thrusting Sword', 'RapierHeavy': 'Heavy Thrusting Sword',
+  'AxeNormal': 'Axe', 'AxeLarge': 'Greataxe', 'HammerNormal': 'Hammer', 'HammerLarge': 'Great Hammer', 'Flail': 'Flail', 'SpearNormal': 'Spear',
+  'SpearLarge': 'Great Spear', 'SpearHeavy': 'Great Spear', 'SpearAxe': 'Halberd', 'Sickle': 'Reaper', 'Knuckle': 'Fist', 'Claw': 'Claw', 'Whip': 'Whip',
+  'AxhammerLarge': 'Colossal Weapon', 'BowSmall': 'Light Bow', 'BowNormal': 'Bow', 'BowLarge': 'Greatbow', 'ClossBow': 'Crossbow', 'Ballista': 'Ballista',
+  'Sorcery': 'Glintstone Staff', 'Talisman': 'Sacred Seal', 'ShieldSmall': 'Small Shield', 'ShieldNormal': 'Medium Shield', 'ShieldLarge': 'Greatshield', 'Torch': 'Torch'}
+# Shadow of the Erdtree weapon types sit in bits Paramdex still calls reserved.
+RESERVED = ['Hand-to-Hand Art', 'Perfume Bottle', 'Thrusting Shield', 'Throwing Blade']
+RESERVED2 = ['Backhand Blade', 'Light Greatsword', 'Great Katana', 'Beast Claw']
+SHIELDS = {'Small Shield', 'Medium Shield', 'Greatshield', 'Thrusting Shield'}
+gems = {}
+for r in REG.rows('EquipParamGem'):
+  if r['ID'] < 10000 or not r['Name'].startswith('Ash of War: ') or r['Name'] in gems: continue
+  on = [MOUNT[k[12:]] for k in r if k.startswith('canMountWep_') and k[12:] in MOUNT and r[k]]
+  on += [c for i, c in enumerate(RESERVED) if (r.get('reserved_canMountWep', 0) >> i) & 1]
+  extra = r.get('reserved2_canMountWep') or b'\0'
+  on += [c for i, c in enumerate(RESERVED2) if (extra[0] >> i) & 1]
+  gems[r['Name']] = sorted(set(on))
+for name, on in sorted(gems.items()):
+  weapons = [c for c in on if c not in SHIELDS]
+  if not weapons: continue  # shield-only skills: the kit's Ash goes on the Covenant weapon
+  it = finish(name, {'on': weapons})
+  if it: it['ash'] = it['name'][len('Ash of War: '):]
+  if it: kit['ashes'].append({k: it[k] for k in ('name', 'ash', 'on', 'regions', 'gates') if k in it})
+# Weapons that can't take an Ash of War at all (somber and other fixed-skill weapons).
+kit['noAsh'] = sorted({r['Name'] for r in REG.rows('EquipParamWeapon') if r['ID'] % 10000 == 0 and r['Name'] and r.get('gemMountType') != 2 and r['ID'] >= 1000000})
+# Spirit Ashes: summon goods (types 7 and 8) that upgrade (+1 rows exist).
+upgradable = {re.sub(r' ?\+ ?\d+$', '', g['Name']) for g in goods if re.search(r' ?\+ ?1$', g['Name'])}
+spirit_names = sorted({g['Name'] for g in goods if g.get('goodsType') in (7, 8) and g['Name'] in upgradable})
+for n in spirit_names:
+  it = finish(n, {})
+  if it: kit['spirits'].append(it)
 out = {k: v for k, v in kit.items() if k != 'missing'}
 out['note'] = 'Generated by tools/make-kit.py; do not edit by hand.'
 (root/'data/kit.json').write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
 print({k: len(v) for k, v in kit.items()})
-print('missing:', kit['missing'])
