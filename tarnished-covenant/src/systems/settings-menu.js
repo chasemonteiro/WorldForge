@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.7';
+const TC_VERSION='2.7.1';
 const TC_WHATS_NEW=[
+  ['2.7.1: Weapons in the right places','Ten weapons were listed in the wrong region and now match where the game puts them: Pulley Bow, Pulley Crossbow, Family Heads and the Great Omenkiller Cleaver are in Altus, not Mt. Gelmir (the Cleaver now waits for Omenkiller & Miranda); the Stormhawk Axe is in Altus and the Mountaintops, not Liurnia; Serpent Flail, Stone-Sheathed Sword, Sword of Darkness and the Lightning Perfume Bottle are in Gravesite Plain, and the Sword of Light in Rauh, not Scadu Altus.'],
   ['2.7: Kit roll deals a loadout','The Kit roll twist no longer deals talismans. Each fight it deals each of you, from the region you’re in: a shield or (on a coin flip) a spell with the staff or seal to cast it in your left hand, an Ash of War that fits your weapon, and in solo a Spirit Ash. Everything fits your Build tab stats with 5 points to spare, and character runs follow their character. You get everything the region has once before repeats; “Don’t have it” re-deals one piece.'],
   ['2.6.1: Chaos timers','When a Chaos trigger or decree names 15 seconds or more (“30 seconds after the first player damages the boss”, “when the fight reaches three minutes”, “nobody may heal for 20 seconds”), its card now has a small timer. Tap Start; at zero the phone buzzes and the timer flashes. It runs on your phone only and saves nothing to the run.'],
   ['2.6: Character runs go on the road','In a character run, weapons now come from any region you could reach by now, not just this one, and each of you gets every weapon your character allows once before any repeats. When yours lies elsewhere, the Weapons tab says where and you fetch it alone: Trip failed or Fetched it. First-try fetches pay +1 Favor; three failed trips and the weapon can be Appealed free. The Dossier keeps count. Other runs are dealt as before.'],
@@ -156,7 +157,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Kit roll deals a loadout.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: weapons in the right places.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">

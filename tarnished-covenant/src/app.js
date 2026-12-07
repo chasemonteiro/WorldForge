@@ -100,8 +100,6 @@ const regions = {
     bosses: ['Full-Grown Fallingstar Beast','Godskin Noble','Demi-Human Queen Maggie','Abductor Virgins'],
     weapons: [
       W('Scavenger’s Curved Sword','Curved Sword','Smithing Stones','Spinning Slash'),
-      W('Pulley Bow','Bow','Smithing Stones','Mighty Shot'),
-      W('Pulley Crossbow','Crossbow','Smithing Stones','Kick'),
       W('Magma Blade','Curved Sword','Somber Smithing Stones','Magma Shower',false),
       W('Ghiza’s Wheel','Colossal Weapon','Somber Smithing Stones','Spinning Wheel',false),
       W('Bloodhound Claws','Claw','Smithing Stones','Bloodhound Step')
@@ -150,7 +148,8 @@ const regions = {
       W('Anvil Hammer','Colossal Weapon','Somber Smithing Stones','Smithing Art Spears',false),
       W('Milady','Light Greatsword','Smithing Stones','Impaling Thrust'),
       W('Bloodfiend’s Arm','Colossal Weapon','Smithing Stones','Endure'),
-      W('Curseblade’s Cirque','Backhand Blade','Somber Smithing Stones','Deadly Dance',false)
+      W('Curseblade’s Cirque','Backhand Blade','Somber Smithing Stones','Deadly Dance',false),
+      W('Serpent Flail','Flail','Somber Smithing Stones','Flare, O Serpent',false)
     ]
   },
   'Scadu Altus + Shadow Keep · DLC': {
@@ -162,8 +161,7 @@ const regions = {
       W('Dryleaf Arts','Hand-to-Hand Art','Smithing Stones','Palm Blast'),
       W('Carian Thrusting Shield','Thrusting Shield','Smithing Stones','Shield Strike'),
       W('Fire Knight’s Greatsword','Colossal Sword','Smithing Stones','Stamp (Upward Cut)'),
-      W('Messmer Soldier’s Spear','Great Spear','Smithing Stones','Charge Forth'),
-      W('Serpent Flail','Flail','Somber Smithing Stones','Flare, O Serpent',false)
+      W('Messmer Soldier’s Spear','Great Spear','Smithing Stones','Charge Forth')
     ]
   },
   'Cerulean Coast · DLC': {
@@ -5371,7 +5369,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261206-v2.7';
+const TC_BUILD_ID='20261207-v2.7.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

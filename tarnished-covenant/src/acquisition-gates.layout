@@ -103,5 +103,6 @@ const TC_WEAPON_ACQUISITION_GATES={
   "Freyja's Greatsword":{{gate:freyja-s-greatsword}},
   "Obsidian Lamina":{{gate:obsidian-lamina}},
   "Thiollier's Hidden Needle":{{gate:thiollier-s-hidden-needle}},
-  "Eclipse Shotel":{{gate:eclipse-shotel}}
+  "Eclipse Shotel":{{gate:eclipse-shotel}},
+  "Great Omenkiller Cleaver":{{gate:great-omenkiller-cleaver}}
 };

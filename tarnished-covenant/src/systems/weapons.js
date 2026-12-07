@@ -46,7 +46,7 @@ const TC_REGIONAL_WEAPON_RESTORES={
   'Lake of Rot + Grand Cloister':["Scorpion's Stinger",'Dragonscale Blade',"Bastard's Stars"],
   'Deeproot Depths':["Siluria's Tree","Prince of Death's Staff"],
   'Altus Plateau + Leyndell':["Great Stars","Guardian's Swordspear",'Raptor Talons',"Envoy's Horn",'Antspur Rapier','Battle Hammer',"Troll's Golden Sword",'Greatbow',"Sentry's Torch",'Golden Order Seal','Golden Epitaph','Hammer',"Gargoyle's Halberd",'Dragon Greatclaw',"Ordovis's Greatsword","Morgott's Cursed Sword"],
-  'Mt. Gelmir':['Pulley Bow','Magma Blade','Fallingstar Beast Jaw','Staff of the Guilty','Gelmir Glintstone Staff','Albinauric Staff','Erdtree Seal','Magma Whip Candlestick'],
+  'Mt. Gelmir':['Magma Blade','Fallingstar Beast Jaw','Staff of the Guilty','Gelmir Glintstone Staff','Albinauric Staff','Erdtree Seal','Magma Whip Candlestick'],
   'Mountaintops of the Giants':["Watchdog's Greatsword",'Thorned Whip',"Monk's Flameblade","Helphen's Steeple",'Death Ritual Spear','Rotten Battle Hammer','Golden Order Greatsword',"Gargoyle's Black Blades","Gargoyle's Black Axe","Giant's Red Braid",'Flowing Curved Sword','Albinauric Bow',"St. Trina's Torch"],
   'Mohgwyn Palace':["Mohgwyn's Sacred Spear",'Ripple Crescent Halberd','Curved Club','Curved Great Club'],
   'Miquella’s Haligtree':["Cleanrot Knight's Sword",'Cleanrot Spear','Halo Scythe',"Envoy's Horn","Envoy's Greathorn",'Greatbow','Partisan',"Knight's Greatsword",'Rotten Crystal Staff','Hand of Malenia'],
