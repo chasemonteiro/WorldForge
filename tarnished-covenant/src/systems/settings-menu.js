@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.7.1';
+const TC_VERSION='2.8';
 const TC_WHATS_NEW=[
+  ['2.8: Remembrance weapons, one each','Each of you now has your own list of remembrance weapons at Hewg’s Surplus: you can each buy each one once (still 8 Favor, for one fight), and you can both carry the same one in the same fight. Purchases made before this update count. Masterworks are now per player too, so you can each Masterwork your own copy of a weapon.'],
   ['2.7.1: Weapons in the right places','Ten weapons were listed in the wrong region and now match where the game puts them: Pulley Bow, Pulley Crossbow, Family Heads and the Great Omenkiller Cleaver are in Altus, not Mt. Gelmir (the Cleaver now waits for Omenkiller & Miranda); the Stormhawk Axe is in Altus and the Mountaintops, not Liurnia; Serpent Flail, Stone-Sheathed Sword, Sword of Darkness and the Lightning Perfume Bottle are in Gravesite Plain, and the Sword of Light in Rauh, not Scadu Altus.'],
   ['2.7: Kit roll deals a loadout','The Kit roll twist no longer deals talismans. Each fight it deals each of you, from the region you’re in: a shield or (on a coin flip) a spell with the staff or seal to cast it in your left hand, an Ash of War that fits your weapon, and in solo a Spirit Ash. Everything fits your Build tab stats with 5 points to spare, and character runs follow their character. You get everything the region has once before repeats; “Don’t have it” re-deals one piece.'],
   ['2.6.1: Chaos timers','When a Chaos trigger or decree names 15 seconds or more (“30 seconds after the first player damages the boss”, “when the fight reaches three minutes”, “nobody may heal for 20 seconds”), its card now has a small timer. Tap Start; at zero the phone buzzes and the timer flashes. It runs on your phone only and saves nothing to the run.'],
@@ -102,7 +103,8 @@ function tcRulesMarkup(){
     ['Chaos','If the trigger happens, the decree breaks loose. Endure it to earn its reward draws. A Chaos Refresh rewrites a decree before it breaks.'],
     ['Appeals','Changing an assigned weapon adds a random penalty, unless you spend an Appeal Waiver. A Joint Appeal rerolls both weapons with no penalty, and a Letter of Clemency strikes one penalty.'],
     ['Favor and the Forge','Every filed fight pays +1 Smithing Favor, and some reward draws pay more. Spend it on Bell Bearing contracts; each one also earns a Masterwork credit. With every bearing home, Hewg’s Surplus opens, and he buys back his own documents at half price.'],
-    ['Masterworks','Spend a credit to save a weapon. You can Recall it once later, with no Appeal penalty.'],
+    ['Masterworks','Spend a credit to save a weapon. You can Recall it once later, with no Appeal penalty. Masterworks are per player: you can each Masterwork your own copy.'],
+    ['Remembrance weapons','Once a remembrance boss falls, Hewg’s Surplus sells its weapons for one fight (8 Favor). Each of you can buy each one once, and you can both carry the same one.'],
     ['Rewards and taxes','Reward draws come from the Covenant treasury. A tax is a chore to pay in the game before the next fight.'],
     ['Skipping bosses','A Covenant Veto sends back a boss that isn’t required (2 Favor and a Refresh). A Sanctioned Boss Kill marks an optional boss as done. Skipping never re-rolls your weapons.'],
     ['Regions','Claim a region’s remembrances to move on. The final seal opens when every remembrance is claimed.'],
@@ -157,7 +159,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: weapons in the right places.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: remembrance weapons, one each.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">

@@ -39,7 +39,7 @@ function tcDecorateEncounterStyle(){
       if(card.dataset.tcStyled)return;card.dataset.tcStyled='1';
       const slot=i===0?'chase':'morgan',name=c[slot]?.name||'';
       const marks=[];
-      if(sm.masterworks.includes(name))marks.push('<span class="tc-prov mw">⚒ Masterwork</span>');
+      if(tcMasterworkedBy(sm,slot,name))marks.push('<span class="tc-prov mw">⚒ Masterwork</span>');
       if(swaps.some(s=>s.slot===slot&&s.weapon===name))marks.push('<span class="tc-prov shop">From Hewg’s shop</span>');
       if(marks.length)card.querySelector('.tc-loadout-name')?.insertAdjacentHTML('afterend',`<div class="tc-prov-row">${marks.join('')}</div>`);
     });

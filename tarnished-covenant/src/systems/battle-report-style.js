@@ -19,7 +19,7 @@ function tcStableChaosName(text){
 function tcReportWeaponCards(state){
   const sm=smithingData(state),c=state.current,credits=Number(sm.masterworkCredits||0);
   const cards=['chase','morgan'].map(slot=>{
-    const name=c?.[slot]?.name||'',done=sm.masterworks.includes(name);
+    const name=c?.[slot]?.name||'',done=tcMasterworkedBy(sm,slot,name);
     const why=done?'Already a Masterwork':credits<1?'No credits left':'';
     return `<div class="tc-report-weapon"><span>${h(playerLabel(slot,state))}</span><strong>${h(name||'—')}</strong><em>${h(c?.[slot]?.role||'')}</em><button type="button" class="tc-satchel-act" data-report-mw="${slot}" ${why?'disabled':''}>${done?'⚒ Masterwork':'Masterwork this'}</button>${why&&!done?`<small>${h(why)}</small>`:''}</div>`;
   }).join('');
