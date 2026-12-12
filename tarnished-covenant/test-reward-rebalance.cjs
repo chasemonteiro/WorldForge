@@ -39,6 +39,7 @@ for(const script of html.matchAll(/<script(?:\\s[^>]*)?>([^]*?)<\/script>/g)){
  if(script[1].trim()) new vm.Script(script[1]);
 }
 console.log('PASS: exact reward frequencies, selected-refresh spending, stale-state rejection, progression locks, and inline JavaScript syntax.');
+vm.runInContext(html.match(/function tcMasterworkedBy\([^]*?\n\}/)[0],ctx);
 vm.runInContext(html.match(/masterworkCurrent=function\(state,slot\)\{[^]*?\n\};/)[0],ctx);
 ctx.tcMasterworkRecallId=()=>String(Math.random());
 ctx.playerLabel=s=>s;ctx.setToast=()=>{};ctx.tcBothWorldsCleared=c=>c.worldClears.length===2;

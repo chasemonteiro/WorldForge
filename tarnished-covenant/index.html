@@ -8574,7 +8574,7 @@ postBattleChoice=async function(kind,value){
 function tcPostBattleMasterworkMarkup(state){
   const sm=smithingData(state),c=state.current,credits=Number(sm.masterworkCredits||0);
   if(credits<1)return '';
-  const available=['chase','morgan'].filter(slot=>c?.[slot]?.name&&!sm.masterworks.includes(c[slot].name));
+  const available=['chase','morgan'].filter(slot=>c?.[slot]?.name&&!tcMasterworkedBy(sm,slot,c[slot].name));
   return `<div class="tc-panel soft" style="border:1px solid var(--gold,#c8a85b);margin:20px 0;padding:18px"><div class="tc-kicker gold">Hewg’s Workbench · ${credits} Masterwork credit${credits===1?'':'s'}</div><h2>Worth keeping?</h2><p>Masterwork a weapon from this victory to save its exact build for one future, penalty-free Recall by its owner. Each weapon costs 1 credit.</p><div class="tc-strategy-actions">${['chase','morgan'].map(slot=>`<button type="button" class="btn ghost" data-report-masterwork="${slot}" ${credits<1||!available.includes(slot)?'disabled':''}>Masterwork ${h(playerLabel(slot,state))}’s ${h(c?.[slot]?.name||'weapon')}${available.includes(slot)?' · 1 credit':' · Already Masterworked'}</button>`).join('')}${available.length===2&&c.chase.name!==c.morgan.name?`<button type="button" class="btn gold" data-report-masterwork="both" ${credits<2?'disabled':''}>Masterwork Both · 2 credits</button>`:''}</div><p class="tc-muted">${credits<1?'No credits available. Claim a Bell Bearing to earn a Masterwork credit.':'Not this time? Continue below to keep your credits.'}</p></div>`;
 }
 function tcBuildPostBattleMasterwork(latest,encounterId,slots,names){
@@ -8718,7 +8718,7 @@ function tcStableChaosName(text){
 function tcReportWeaponCards(state){
   const sm=smithingData(state),c=state.current,credits=Number(sm.masterworkCredits||0);
   const cards=['chase','morgan'].map(slot=>{
-    const name=c?.[slot]?.name||'',done=sm.masterworks.includes(name);
+    const name=c?.[slot]?.name||'',done=tcMasterworkedBy(sm,slot,name);
     const why=done?'Already a Masterwork':credits<1?'No credits left':'';
     return `<div class="tc-report-weapon"><span>${h(playerLabel(slot,state))}</span><strong>${h(name||'—')}</strong><em>${h(c?.[slot]?.role||'')}</em><button type="button" class="tc-satchel-act" data-report-mw="${slot}" ${why?'disabled':''}>${done?'⚒ Masterwork':'Masterwork this'}</button>${why&&!done?`<small>${h(why)}</small>`:''}</div>`;
   }).join('');
@@ -8780,6 +8780,14 @@ smithingData=function(state){
   })).filter(x=>x.id&&x.weapon&&x.owner&&x.build)};
 };
 
+// Masterworks belong to a player: each of you can Masterwork your own copy of a
+// weapon. Old name-only Masterworks (no Recall record) still count for both.
+function tcMasterworkedBy(sm,slot,weapon){
+  if(!weapon)return false;
+  const recalls=Array.isArray(sm?.masterworkRecalls)?sm.masterworkRecalls:[];
+  if(recalls.some(r=>r?.owner===slot&&r?.weapon===weapon))return true;
+  return (sm?.masterworks||[]).includes(weapon)&&!recalls.some(r=>r?.weapon===weapon);
+}
 function tcMasterworkSlotForIdentity(identity=playerName()){
   const key=String(identity||'').trim().toLowerCase();
   if(key==='chase')return 'chase';
@@ -8797,11 +8805,11 @@ masterworkCurrent=function(state,slot){
   if(next.smithing.masterworkCredits<1||!next.current)return null;
   const build=next.current?.[slot]?structuredClone(next.current[slot]):null,weapon=build?.name;
   if(!weapon)return null;
-  if(next.smithing.masterworks.includes(weapon)){
-    setToast(`${weapon} is already Masterworked.`);
+  if(tcMasterworkedBy(next.smithing,slot,weapon)){
+    setToast(`${playerLabel(slot,next)}’s ${weapon} is already Masterworked.`);
     return null;
   }
-  next.smithing.masterworks.push(weapon);
+  if(!next.smithing.masterworks.includes(weapon))next.smithing.masterworks.push(weapon);
   next.smithing.masterworkRecalls.push({
     id:tcMasterworkRecallId(),weapon,owner:slot,build,used:false,
     masterworkedAt:new Date().toISOString(),recalledAt:null,recalledEncounterId:null
@@ -8891,10 +8899,10 @@ function tcPastMasterworkWeapons(state,slot){
 function tcBuildPastMasterwork(latest,slot,weapon,actor){
   if(slot!==tcMasterworkSlotForIdentity(actor))return null;
   const sm=smithingData(latest);
-  if(Number(sm.masterworkCredits||0)<1||sm.masterworks.includes(weapon)||!tcPastMasterworkWeapons(latest,slot).some(item=>item.weapon===weapon))return null;
+  if(Number(sm.masterworkCredits||0)<1||tcMasterworkedBy(sm,slot,weapon)||!tcPastMasterworkWeapons(latest,slot).some(item=>item.weapon===weapon))return null;
   const next=smithingCopy(latest);
   next.smithing.masterworkCredits-=1;
-  next.smithing.masterworks.push(weapon);
+  if(!next.smithing.masterworks.includes(weapon))next.smithing.masterworks.push(weapon);
   next.smithing.masterworkRecalls.push({id:tcMasterworkRecallId(),weapon,owner:slot,build:{name:weapon},used:false,masterworkedAt:new Date().toISOString(),recalledAt:null,recalledEncounterId:null});
   next.lastAction=`${actor} Masterworked ${weapon} from a past encounter. One penalty-free Recall is available.`;
   next.updatedAt=new Date().toISOString();
@@ -8903,7 +8911,7 @@ function tcBuildPastMasterwork(latest,slot,weapon,actor){
 function tcOpenPastMasterwork(){
   const state=run?.state,slot=tcMasterworkSlotForIdentity();if(!state||!slot)return;
   const sm=smithingData(state),items=tcPastMasterworkWeapons(state,slot);
-  const el=tcStrategicOverlay('Masterwork a Past Weapon',`<p>Choose a weapon you used in a completed encounter. Costs 1 Masterwork credit and grants you one future penalty-free Recall.</p><p><strong>${Number(sm.masterworkCredits||0)} credits available</strong></p><div class="tc-strategy-list">${items.length?items.map((item,i)=>`<div class="tc-panel soft"><strong>${h(item.weapon)}</strong><div class="tc-muted">Used against ${h(item.boss)}</div><button type="button" class="btn ghost" data-past-masterwork="${i}" ${sm.masterworkCredits<1||sm.masterworks.includes(item.weapon)?'disabled':''}>${sm.masterworks.includes(item.weapon)?'Already Masterworked':sm.masterworkCredits<1?'No credits available':'Masterwork · 1 credit'}</button></div>`).join(''):'<p>Your weapons will appear here after you complete an encounter.</p>'}</div>`);
+  const el=tcStrategicOverlay('Masterwork a Past Weapon',`<p>Choose a weapon you used in a completed encounter. Costs 1 Masterwork credit and grants you one future penalty-free Recall.</p><p><strong>${Number(sm.masterworkCredits||0)} credits available</strong></p><div class="tc-strategy-list">${items.length?items.map((item,i)=>`<div class="tc-panel soft"><strong>${h(item.weapon)}</strong><div class="tc-muted">Used against ${h(item.boss)}</div><button type="button" class="btn ghost" data-past-masterwork="${i}" ${sm.masterworkCredits<1||tcMasterworkedBy(sm,slot,item.weapon)?'disabled':''}>${tcMasterworkedBy(sm,slot,item.weapon)?'Already Masterworked':sm.masterworkCredits<1?'No credits available':'Masterwork · 1 credit'}</button></div>`).join(''):'<p>Your weapons will appear here after you complete an encounter.</p>'}</div>`);
   let busy=false;
   el.querySelectorAll('[data-past-masterwork]').forEach(btn=>btn.addEventListener('click',async()=>{
     if(busy||pending)return;
@@ -9382,12 +9390,13 @@ renderRun=function(){
    Persisted additions (all optional, additive):
      smithing.shopLog            [{id,item,cost,by,at,detail}] newest last, capped
      current.remembranceSwaps    [{slot,weapon,boss,replaced,cost,by,at}]
+     smithing.remembranceBought  {chase:[weapon…],morgan:[…]} each player buys each remembrance weapon once
    Every purchase is a pure builder over the latest state so a save race retries
    cleanly, and a purchase id makes a retried save impossible to double-charge. */
 const TC_SHOP_LOG_LIMIT=40;
 const TC_SHOP_ITEMS=[
   {id:'masterwork',label:'Masterwork Token',cost:12,glyph:'⚒',detail:'+1 Masterwork credit for Hewg’s Workbench.',grant:sm=>{sm.masterworkCredits=Number(sm.masterworkCredits||0)+1;}},
-  {id:'remembrance',label:'Remembrance Weapon',cost:8,glyph:'❂',detail:'Turn a felled remembrance boss into its weapon for one Tarnished, for this fight. No Appeal penalty.'},
+  {id:'remembrance',label:'Remembrance Weapon',cost:8,glyph:'❂',detail:'Carry a felled remembrance boss’s weapon for this fight. Each of you can buy each one once. No Appeal penalty.'},
   {id:'appeal',label:'Appeal Waiver',cost:4,glyph:'⚖',detail:'Make one Weapon Appeal penalty-free.',grant:sm=>{sm.appealWaivers=Number(sm.appealWaivers||0)+1;}},
   {id:'chaos',label:'Chaos Refresh',cost:3,glyph:'◉',detail:'Amend one Chaos decree.',grant:sm=>{sm.chaosRefreshes=Number(sm.chaosRefreshes||0)+1;}},
   {id:'rite',label:'Rite Refresh',cost:3,glyph:'✧',detail:'Amend one Odd Rite.',grant:sm=>{sm.riteRefreshes=Number(sm.riteRefreshes||0)+1;}},
@@ -9466,6 +9475,33 @@ function tcRemembranceWeaponChoices(state){
   }
   return out;
 }
+// Each player's own remembrance purchases (once each, ever). Older purchases
+// that predate the per-player list are read back from the shop log.
+const tcSmithingDataBeforeRemembranceBought=smithingData;
+smithingData=function(state){
+  const base=tcSmithingDataBeforeRemembranceBought(state),raw=state?.smithing?.remembranceBought;
+  const clean=list=>Array.isArray(list)?[...new Set(list.filter(x=>typeof x==='string'&&x))]:[];
+  return {...base,remembranceBought:{chase:clean(raw?.chase),morgan:clean(raw?.morgan)}};
+};
+function tcRemembranceBought(state,slot){
+  const sm=smithingData(state),out=new Set(sm.remembranceBought?.[slot]||[]);
+  for(const entry of tcShopLog(state)){
+    if(entry?.item!=='remembrance'||entry.sold)continue;
+    let owner=entry.slot;
+    if(owner!=='chase'&&owner!=='morgan'){
+      const label=String(entry.detail||'').split(':')[0].trim();
+      owner=['chase','morgan'].find(s=>label&&label===playerLabel(s,state))||null;
+    }
+    const weapon=String(entry.detail||'').split('→').pop().trim();
+    if(owner===slot&&weapon)out.add(weapon);
+  }
+  for(const swap of (Array.isArray(state?.current?.remembranceSwaps)?state.current.remembranceSwaps:[]))if(swap?.slot===slot&&swap.weapon)out.add(swap.weapon);
+  return out;
+}
+function tcRemembranceLeft(state,slot){
+  const bought=tcRemembranceBought(state,slot);
+  return tcRemembranceWeaponChoices(state).filter(x=>!bought.has(x.weapon));
+}
 function tcRemembranceSwapBlocked(state){
   const c=state?.current;
   if(!c||state.runComplete||state.regionComplete)return 'There is no fight to arm right now.';
@@ -9489,13 +9525,16 @@ function tcBuildShopPurchase(latest,purchaseId,itemId,actor,options={}){
     if(tcRemembranceSwapBlocked(latest))return null;
     const slot=options.slot;if(slot!=='chase'&&slot!=='morgan')return null;
     const choice=tcRemembranceWeaponChoices(latest).find(x=>x.weapon===options.weapon);if(!choice)return null;
-    const c=next.current,other=slot==='chase'?'morgan':'chase';
-    if(tcShopName(c?.[other]?.name)===tcShopName(choice.weapon)||tcShopName(c?.[slot]?.name)===tcShopName(choice.weapon))return null;
+    const c=next.current;
+    if(tcRemembranceBought(latest,slot).has(choice.weapon))return null;
+    if(tcShopName(c?.[slot]?.name)===tcShopName(choice.weapon))return null;
     const build=tcRemembranceWeaponBuild(choice.weapon);
     if(weaponBlockedByTarget(build,c.target))return null;
     const replaced=c[slot]?.name||'';
     c[slot]=build;
     c.remembranceSwaps=[...(Array.isArray(c.remembranceSwaps)?c.remembranceSwaps:[]),{slot,weapon:choice.weapon,boss:choice.boss,replaced,cost:item.cost,by:actor,at:now}];
+    next.smithing.remembranceBought={...next.smithing.remembranceBought,[slot]:[...new Set([...(next.smithing.remembranceBought?.[slot]||[]),choice.weapon])]};
+    entry.slot=slot;
     entry.detail=`${playerLabel(slot,next)}: ${replaced} → ${choice.weapon}`;
     next.lastAction=`${actor} bought ${choice.weapon} from Hewg’s Surplus for ${playerLabel(slot,next)} (${item.cost} Favor). ${replaced} is set aside for this fight.`;
   }else if(item.id==='draw'){
@@ -9545,6 +9584,7 @@ function tcShopMarkup(state,options={}){
     else if(sm.favor<item.cost)why=options.bare?'':`Needs ${item.cost} Favor · you hold ${sm.favor}`;
     else if(item.id==='remembrance'&&swapBlock)why=swapBlock;
     else if(item.id==='remembrance'&&!choices.length)why='No remembrance weapons earned yet.';
+    else if(item.id==='remembrance'&&!tcRemembranceLeft(state,'chase').length&&!tcRemembranceLeft(state,'morgan').length)why='You’ve each bought every remembrance weapon earned so far.';
     return `<button type="button" class="tc-shop-item" data-shop-item="${item.id}" ${why||sm.favor<item.cost?'disabled':''}>
       <span class="tc-shop-glyph" aria-hidden="true">${item.glyph}</span>
       <span class="tc-shop-text"><strong>${h(item.label)}</strong><small>${h(item.detail)}</small>${why?`<em>${h(why)}</em>`:''}</span>
@@ -9606,15 +9646,15 @@ function tcOpenShopConfirm(item){
 }
 function tcOpenRemembranceShop(slot){
   const state=run.state,c=state.current,choices=tcRemembranceWeaponChoices(state);
-  const chosen=slot||'';
+  const chosen=slot||'',boughtHere=chosen?tcRemembranceBought(state,chosen):new Set();
   const players=['chase','morgan'].map(s=>`<button type="button" class="btn ${s===chosen?'gold':'ghost'}" data-shop-slot="${s}">${h(playerLabel(s,state))}<small style="display:block;opacity:.75">${h(c?.[s]?.name||'')}</small></button>`).join('');
   const list=chosen?choices.map(x=>{
-    const other=chosen==='chase'?'morgan':'chase',same=tcShopName(c?.[chosen]?.name)===tcShopName(x.weapon),taken=tcShopName(c?.[other]?.name)===tcShopName(x.weapon);
+    const same=tcShopName(c?.[chosen]?.name)===tcShopName(x.weapon),bought=boughtHere.has(x.weapon);
     const blocked=weaponBlockedByTarget(tcRemembranceWeaponBuild(x.weapon),c.target);
-    const why=same?'Already wielded':taken?`${playerLabel(other,state)} has it`:blocked?`Not against ${c.target.name}`:'';
+    const why=bought?'Already bought':same?'Already wielded':blocked?`Not against ${c.target.name}`:'';
     return `<button type="button" class="tc-strategy-item" data-shop-weapon="${h(x.weapon)}" ${why?'disabled':''}><strong>${h(x.weapon)}</strong><span>${h(x.boss)}${why?` · ${h(why)}`:''}</span></button>`;
   }).join(''):'';
-  const el=tcStrategicOverlay('Remembrance Weapon',`<p>Choose who carries it. Their current weapon is set aside for this fight only; the next encounter draws normally. 8 Favor, no Appeal penalty.</p><div class="tc-strategy-actions">${players}</div>${chosen?`<div class="tc-strategy-list">${list}</div>`:''}`);
+  const el=tcStrategicOverlay('Remembrance Weapon',`<p>Choose who carries it. Their current weapon is set aside for this fight only; the next encounter draws normally. Each of you can buy each weapon once. 8 Favor, no Appeal penalty.</p><div class="tc-strategy-actions">${players}</div>${chosen?`<div class="tc-strategy-list">${list}</div>`:''}`);
   el.querySelector('.tc-kicker').textContent='Hewg’s Surplus';
   el.querySelectorAll('[data-shop-slot]').forEach(btn=>btn.addEventListener('click',()=>tcOpenRemembranceShop(btn.dataset.shopSlot)));
   el.querySelectorAll('[data-shop-weapon]').forEach(btn=>btn.addEventListener('click',async()=>{
@@ -9704,6 +9744,7 @@ function tcForgeWhy(state,item){
   if(item.id==='remembrance'){
     const block=tcRemembranceSwapBlocked(state);if(block)return block;
     if(!tcRemembranceWeaponChoices(state).length)return 'No remembrance weapons earned yet.';
+    if(!tcRemembranceLeft(state,'chase').length&&!tcRemembranceLeft(state,'morgan').length)return 'You’ve each bought every one earned so far.';
   }
   if(sm.favor<item.cost)return `${item.cost-sm.favor} more Favor`;
   return '';
@@ -10352,7 +10393,7 @@ function tcDecorateEncounterStyle(){
       if(card.dataset.tcStyled)return;card.dataset.tcStyled='1';
       const slot=i===0?'chase':'morgan',name=c[slot]?.name||'';
       const marks=[];
-      if(sm.masterworks.includes(name))marks.push('<span class="tc-prov mw">⚒ Masterwork</span>');
+      if(tcMasterworkedBy(sm,slot,name))marks.push('<span class="tc-prov mw">⚒ Masterwork</span>');
       if(swaps.some(s=>s.slot===slot&&s.weapon===name))marks.push('<span class="tc-prov shop">From Hewg’s shop</span>');
       if(marks.length)card.querySelector('.tc-loadout-name')?.insertAdjacentHTML('afterend',`<div class="tc-prov-row">${marks.join('')}</div>`);
     });
@@ -10753,8 +10794,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.7.1';
+const TC_VERSION='2.8';
 const TC_WHATS_NEW=[
+  ['2.8: Remembrance weapons, one each','Each of you now has your own list of remembrance weapons at Hewg’s Surplus: you can each buy each one once (still 8 Favor, for one fight), and you can both carry the same one in the same fight. Purchases made before this update count. Masterworks are now per player too, so you can each Masterwork your own copy of a weapon.'],
   ['2.7.1: Weapons in the right places','Ten weapons were listed in the wrong region and now match where the game puts them: Pulley Bow, Pulley Crossbow, Family Heads and the Great Omenkiller Cleaver are in Altus, not Mt. Gelmir (the Cleaver now waits for Omenkiller & Miranda); the Stormhawk Axe is in Altus and the Mountaintops, not Liurnia; Serpent Flail, Stone-Sheathed Sword, Sword of Darkness and the Lightning Perfume Bottle are in Gravesite Plain, and the Sword of Light in Rauh, not Scadu Altus.'],
   ['2.7: Kit roll deals a loadout','The Kit roll twist no longer deals talismans. Each fight it deals each of you, from the region you’re in: a shield or (on a coin flip) a spell with the staff or seal to cast it in your left hand, an Ash of War that fits your weapon, and in solo a Spirit Ash. Everything fits your Build tab stats with 5 points to spare, and character runs follow their character. You get everything the region has once before repeats; “Don’t have it” re-deals one piece.'],
   ['2.6.1: Chaos timers','When a Chaos trigger or decree names 15 seconds or more (“30 seconds after the first player damages the boss”, “when the fight reaches three minutes”, “nobody may heal for 20 seconds”), its card now has a small timer. Tap Start; at zero the phone buzzes and the timer flashes. It runs on your phone only and saves nothing to the run.'],
@@ -10785,7 +10827,8 @@ function tcRulesMarkup(){
     ['Chaos','If the trigger happens, the decree breaks loose. Endure it to earn its reward draws. A Chaos Refresh rewrites a decree before it breaks.'],
     ['Appeals','Changing an assigned weapon adds a random penalty, unless you spend an Appeal Waiver. A Joint Appeal rerolls both weapons with no penalty, and a Letter of Clemency strikes one penalty.'],
     ['Favor and the Forge','Every filed fight pays +1 Smithing Favor, and some reward draws pay more. Spend it on Bell Bearing contracts; each one also earns a Masterwork credit. With every bearing home, Hewg’s Surplus opens, and he buys back his own documents at half price.'],
-    ['Masterworks','Spend a credit to save a weapon. You can Recall it once later, with no Appeal penalty.'],
+    ['Masterworks','Spend a credit to save a weapon. You can Recall it once later, with no Appeal penalty. Masterworks are per player: you can each Masterwork your own copy.'],
+    ['Remembrance weapons','Once a remembrance boss falls, Hewg’s Surplus sells its weapons for one fight (8 Favor). Each of you can buy each one once, and you can both carry the same one.'],
     ['Rewards and taxes','Reward draws come from the Covenant treasury. A tax is a chore to pay in the game before the next fight.'],
     ['Skipping bosses','A Covenant Veto sends back a boss that isn’t required (2 Favor and a Refresh). A Sanctioned Boss Kill marks an optional boss as done. Skipping never re-rolls your weapons.'],
     ['Regions','Claim a region’s remembrances to move on. The final seal opens when every remembrance is claimed.'],
@@ -10840,7 +10883,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: weapons in the right places.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: remembrance weapons, one each.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -14023,7 +14066,7 @@ async function tcUndoNow(){
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261207-v2.7.1';
+const TC_BUILD_ID='20261212-v2.8';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

@@ -16,6 +16,14 @@ smithingData=function(state){
   })).filter(x=>x.id&&x.weapon&&x.owner&&x.build)};
 };
 
+// Masterworks belong to a player: each of you can Masterwork your own copy of a
+// weapon. Old name-only Masterworks (no Recall record) still count for both.
+function tcMasterworkedBy(sm,slot,weapon){
+  if(!weapon)return false;
+  const recalls=Array.isArray(sm?.masterworkRecalls)?sm.masterworkRecalls:[];
+  if(recalls.some(r=>r?.owner===slot&&r?.weapon===weapon))return true;
+  return (sm?.masterworks||[]).includes(weapon)&&!recalls.some(r=>r?.weapon===weapon);
+}
 function tcMasterworkSlotForIdentity(identity=playerName()){
   const key=String(identity||'').trim().toLowerCase();
   if(key==='chase')return 'chase';
@@ -33,11 +41,11 @@ masterworkCurrent=function(state,slot){
   if(next.smithing.masterworkCredits<1||!next.current)return null;
   const build=next.current?.[slot]?structuredClone(next.current[slot]):null,weapon=build?.name;
   if(!weapon)return null;
-  if(next.smithing.masterworks.includes(weapon)){
-    setToast(`${weapon} is already Masterworked.`);
+  if(tcMasterworkedBy(next.smithing,slot,weapon)){
+    setToast(`${playerLabel(slot,next)}’s ${weapon} is already Masterworked.`);
     return null;
   }
-  next.smithing.masterworks.push(weapon);
+  if(!next.smithing.masterworks.includes(weapon))next.smithing.masterworks.push(weapon);
   next.smithing.masterworkRecalls.push({
     id:tcMasterworkRecallId(),weapon,owner:slot,build,used:false,
     masterworkedAt:new Date().toISOString(),recalledAt:null,recalledEncounterId:null
@@ -127,10 +135,10 @@ function tcPastMasterworkWeapons(state,slot){
 function tcBuildPastMasterwork(latest,slot,weapon,actor){
   if(slot!==tcMasterworkSlotForIdentity(actor))return null;
   const sm=smithingData(latest);
-  if(Number(sm.masterworkCredits||0)<1||sm.masterworks.includes(weapon)||!tcPastMasterworkWeapons(latest,slot).some(item=>item.weapon===weapon))return null;
+  if(Number(sm.masterworkCredits||0)<1||tcMasterworkedBy(sm,slot,weapon)||!tcPastMasterworkWeapons(latest,slot).some(item=>item.weapon===weapon))return null;
   const next=smithingCopy(latest);
   next.smithing.masterworkCredits-=1;
-  next.smithing.masterworks.push(weapon);
+  if(!next.smithing.masterworks.includes(weapon))next.smithing.masterworks.push(weapon);
   next.smithing.masterworkRecalls.push({id:tcMasterworkRecallId(),weapon,owner:slot,build:{name:weapon},used:false,masterworkedAt:new Date().toISOString(),recalledAt:null,recalledEncounterId:null});
   next.lastAction=`${actor} Masterworked ${weapon} from a past encounter. One penalty-free Recall is available.`;
   next.updatedAt=new Date().toISOString();
@@ -139,7 +147,7 @@ function tcBuildPastMasterwork(latest,slot,weapon,actor){
 function tcOpenPastMasterwork(){
   const state=run?.state,slot=tcMasterworkSlotForIdentity();if(!state||!slot)return;
   const sm=smithingData(state),items=tcPastMasterworkWeapons(state,slot);
-  const el=tcStrategicOverlay('Masterwork a Past Weapon',`<p>Choose a weapon you used in a completed encounter. Costs 1 Masterwork credit and grants you one future penalty-free Recall.</p><p><strong>${Number(sm.masterworkCredits||0)} credits available</strong></p><div class="tc-strategy-list">${items.length?items.map((item,i)=>`<div class="tc-panel soft"><strong>${h(item.weapon)}</strong><div class="tc-muted">Used against ${h(item.boss)}</div><button type="button" class="btn ghost" data-past-masterwork="${i}" ${sm.masterworkCredits<1||sm.masterworks.includes(item.weapon)?'disabled':''}>${sm.masterworks.includes(item.weapon)?'Already Masterworked':sm.masterworkCredits<1?'No credits available':'Masterwork · 1 credit'}</button></div>`).join(''):'<p>Your weapons will appear here after you complete an encounter.</p>'}</div>`);
+  const el=tcStrategicOverlay('Masterwork a Past Weapon',`<p>Choose a weapon you used in a completed encounter. Costs 1 Masterwork credit and grants you one future penalty-free Recall.</p><p><strong>${Number(sm.masterworkCredits||0)} credits available</strong></p><div class="tc-strategy-list">${items.length?items.map((item,i)=>`<div class="tc-panel soft"><strong>${h(item.weapon)}</strong><div class="tc-muted">Used against ${h(item.boss)}</div><button type="button" class="btn ghost" data-past-masterwork="${i}" ${sm.masterworkCredits<1||tcMasterworkedBy(sm,slot,item.weapon)?'disabled':''}>${tcMasterworkedBy(sm,slot,item.weapon)?'Already Masterworked':sm.masterworkCredits<1?'No credits available':'Masterwork · 1 credit'}</button></div>`).join(''):'<p>Your weapons will appear here after you complete an encounter.</p>'}</div>`);
   let busy=false;
   el.querySelectorAll('[data-past-masterwork]').forEach(btn=>btn.addEventListener('click',async()=>{
     if(busy||pending)return;

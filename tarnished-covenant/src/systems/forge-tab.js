@@ -69,6 +69,7 @@ function tcForgeWhy(state,item){
   if(item.id==='remembrance'){
     const block=tcRemembranceSwapBlocked(state);if(block)return block;
     if(!tcRemembranceWeaponChoices(state).length)return 'No remembrance weapons earned yet.';
+    if(!tcRemembranceLeft(state,'chase').length&&!tcRemembranceLeft(state,'morgan').length)return 'You’ve each bought every one earned so far.';
   }
   if(sm.favor<item.cost)return `${item.cost-sm.favor} more Favor`;
   return '';
