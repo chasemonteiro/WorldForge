@@ -51,7 +51,10 @@ function tcDecorateEncounterStyle(){
     if(recall&&!recall.dataset.tcStyled){recall.dataset.tcStyled='1';const n=Number((recall.textContent.match(/(\d+)\s*$/)||[])[1]||0);recall.textContent='Masterwork Recall';recall.insertAdjacentHTML('afterend',`<p class="tc-enc-hold">${n?`${n} of your Masterworks ${n===1?'is':'are'} ready to recall.`:'No Masterworks ready to recall.'}</p>`);if(!n)recall.disabled=true;}
   }
   // Chaos and Rite: reserve becomes a Satchel card, plus a line from the record.
-  [['chaos','Chaos Refresh','chaosRefreshes','Rewrite the Chaos decree. Costs 1 Refresh.'],['rite','Rite Refresh','riteRefreshes','Rewrite the Odd Rite. Costs 1 Refresh.']].forEach(([kind,label,key,line])=>{
+  [['chaos','Chaos Refresh','chaosRefreshes','Rewrite the Chaos decree.'],['rite','Rite Refresh','riteRefreshes','Rewrite the Odd Rite.']].forEach(([kind,label,key,lead])=>{
+    // The price climbs with each amend in one fight (1, then 2, then 3...).
+    const cost=typeof tcRefreshCost==='function'?tcRefreshCost(state.current,kind):1;
+    const line=`${lead} ${cost===1?'Costs 1 Refresh.':`This one costs ${cost} Refreshes; each amend in a fight costs one more.`}`;
     const panel=screen.querySelector(`.tc-encounter-panel[data-panel="${kind}"]`);if(!panel)return;
     panel.classList.add('tc-enc-feature');
     const reserve=panel.querySelector('.tc-panel-refresh');
