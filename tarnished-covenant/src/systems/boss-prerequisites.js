@@ -105,8 +105,19 @@ function tcNextUnmetPrerequisite(state,targetName,seen=new Set()){
   const nested=tcNextUnmetPrerequisite(state,direct,seen);
   return nested||tcPoolBossName(state?.region,direct);
 }
-function tcBossRandomAccessible(state,name){
+// The app files Charo's Hidden Grave under Cerulean Coast, but the only way in
+// is past the Ancient Dragon-Man at the bottom of Dragon's Pit (which lives in
+// the Jagged Peak region). Its three fights stay undealt until he is beaten.
+const TC_CHARO_BOSSES=['Death Rite Bird','Lamenter','Tibia Mariner'];
+function tcIsCharoBoss(region,name){
+  if(region!=='Cerulean Coast · DLC')return false;
+  const key=tcBossKey(name);
+  return TC_CHARO_BOSSES.some(x=>tcBossKey(x)===key);
+}
+function tcCharoAccessible(state){return tcBossActuallyDefeated(state,'Ancient Dragon-Man');}
+function tcBossRandomAccessible(state,name,region=state?.region){
   if(tcIsMoonlightAltarBoss(name)&&!tcMoonlightAltarAccessible(state))return false;
+  if(tcIsCharoBoss(region,name)&&!tcCharoAccessible(state))return false;
   const direct=tcDirectBossPrerequisite(state,name);
   return !direct||tcBossActuallyDefeated(state,direct);
 }
