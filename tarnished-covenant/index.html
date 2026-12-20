@@ -4213,18 +4213,38 @@ function tcPickEscalatingChaos(state,minTier=2){
   }
   return first;
 }
+// An amend must always change something: the pickers only steer away from
+// past fights, so a small pool could hand back the very card being amended.
+// Redraw until the result is new to this fight, then fall back to any
+// eligible card that is.
+function tcAmendDraw(draw,keyOf,avoid,fallback){
+  let got=null;
+  for(let i=0;i<40;i++){got=draw();if(!avoid.has(keyOf(got)))return got;}
+  const rest=(fallback||[]).filter(x=>!avoid.has(keyOf(x)));
+  return rest.length?pick(rest):got;
+}
 function rerollChaos(state,actor){
   const next=smithingCopy(state),c=next.current;if(!c)return next;
-  if(!c.chaosTriggered){c.chaosTrigger=tcPickChaosTrigger(next);next.lastAction=`${actor} amended the Chaos trigger.`;return next;}
-  const oldTier=tcChaosTier(c.chaosConsequence||'');
-  c.chaosConsequence=tcPickEscalatingChaos(next,oldTier);
+  if(!c.chaosTriggered){
+    const old=String(c.chaosTrigger||''),avoid=new Set([old,...(c.amendedChaos||[])].filter(Boolean));
+    c.chaosTrigger=tcAmendDraw(()=>tcPickChaosTrigger(next),x=>String(x||''),avoid,chaosTriggers);
+    if(old)c.amendedChaos=[...(c.amendedChaos||[]),old];
+    next.lastAction=`${actor} amended the Chaos trigger.`;return next;
+  }
+  const old=String(c.chaosConsequence||''),oldTier=tcChaosTier(old),avoid=new Set([old,...(c.amendedChaos||[])].filter(Boolean));
+  c.chaosConsequence=tcAmendDraw(()=>tcPickEscalatingChaos(next,oldTier),x=>String(x||''),avoid,[...TC_CHAOS_MID,...TC_CHAOS_LATE].filter(x=>tcChaosTier(x)>=oldTier));
+  if(old)c.amendedChaos=[...(c.amendedChaos||[]),old];
   c.chaosForfeited=false;c.smithingChaosFavor=false;
   next.lastAction=`${actor} amended an active Chaos decree. It did not get nicer.`;return next;
 }
 function rerollWeirdness(state,actor){
   const next=smithingCopy(state),c=next.current;if(!c)return next;
-  const min=tcTierRank(c.weirdness?.tier||'True');const w=tcPickRite(next,min);const meta=riteMeta(w);
+  const old=String(c.weirdness?.name||''),min=tcTierRank(c.weirdness?.tier||'True');
+  const avoid=new Set([old,...(c.amendedRites||[])].filter(Boolean));
+  const w=tcAmendDraw(()=>tcPickRite(next,min),x=>String(x?.[0]||''),avoid,weirdness.filter(x=>tcTierRank(riteMeta(x).tier||'True')>=min));
+  const meta=riteMeta(w);
   c.weirdness={name:w[0],text:w[1],...meta};c.riteForfeited=false;c.smithingRiteFavor=false;
+  if(old)c.amendedRites=[...(c.amendedRites||[]),old];
   next.lastAction=`${actor} amended the Rite. The replacement is no easier.`;return next;
 }
 function tcRefreshCost(c,kind){return Number(c?.[kind+'RefreshUses']||0)+1;}
@@ -10405,7 +10425,10 @@ function tcDecorateEncounterStyle(){
     if(recall&&!recall.dataset.tcStyled){recall.dataset.tcStyled='1';const n=Number((recall.textContent.match(/(\d+)\s*$/)||[])[1]||0);recall.textContent='Masterwork Recall';recall.insertAdjacentHTML('afterend',`<p class="tc-enc-hold">${n?`${n} of your Masterworks ${n===1?'is':'are'} ready to recall.`:'No Masterworks ready to recall.'}</p>`);if(!n)recall.disabled=true;}
   }
   // Chaos and Rite: reserve becomes a Satchel card, plus a line from the record.
-  [['chaos','Chaos Refresh','chaosRefreshes','Rewrite the Chaos decree. Costs 1 Refresh.'],['rite','Rite Refresh','riteRefreshes','Rewrite the Odd Rite. Costs 1 Refresh.']].forEach(([kind,label,key,line])=>{
+  [['chaos','Chaos Refresh','chaosRefreshes','Rewrite the Chaos decree.'],['rite','Rite Refresh','riteRefreshes','Rewrite the Odd Rite.']].forEach(([kind,label,key,lead])=>{
+    // The price climbs with each amend in one fight (1, then 2, then 3...).
+    const cost=typeof tcRefreshCost==='function'?tcRefreshCost(state.current,kind):1;
+    const line=`${lead} ${cost===1?'Costs 1 Refresh.':`This one costs ${cost} Refreshes; each amend in a fight costs one more.`}`;
     const panel=screen.querySelector(`.tc-encounter-panel[data-panel="${kind}"]`);if(!panel)return;
     panel.classList.add('tc-enc-feature');
     const reserve=panel.querySelector('.tc-panel-refresh');
@@ -10794,8 +10817,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.8';
+const TC_VERSION='2.8.1';
 const TC_WHATS_NEW=[
+  ['2.8.1: Amends always change','Amending a Rite or a Chaos decree now always draws a different one, and never one you already amended away this fight. Late in a run the pool could get small enough to hand back the same card.'],
   ['2.8: Remembrance weapons, one each','Each of you now has your own list of remembrance weapons at Hewg’s Surplus: you can each buy each one once (still 8 Favor, for one fight), and you can both carry the same one in the same fight. Purchases made before this update count. Masterworks are now per player too, so you can each Masterwork your own copy of a weapon.'],
   ['2.7.1: Weapons in the right places','Ten weapons were listed in the wrong region and now match where the game puts them: Pulley Bow, Pulley Crossbow, Family Heads and the Great Omenkiller Cleaver are in Altus, not Mt. Gelmir (the Cleaver now waits for Omenkiller & Miranda); the Stormhawk Axe is in Altus and the Mountaintops, not Liurnia; Serpent Flail, Stone-Sheathed Sword, Sword of Darkness and the Lightning Perfume Bottle are in Gravesite Plain, and the Sword of Light in Rauh, not Scadu Altus.'],
   ['2.7: Kit roll deals a loadout','The Kit roll twist no longer deals talismans. Each fight it deals each of you, from the region you’re in: a shield or (on a coin flip) a spell with the staff or seal to cast it in your left hand, an Ash of War that fits your weapon, and in solo a Spirit Ash. Everything fits your Build tab stats with 5 points to spare, and character runs follow their character. You get everything the region has once before repeats; “Don’t have it” re-deals one piece.'],
@@ -10883,7 +10907,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: remembrance weapons, one each.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: amends always change.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -14066,7 +14090,7 @@ async function tcUndoNow(){
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261212-v2.8';
+const TC_BUILD_ID='20261220-v2.8.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

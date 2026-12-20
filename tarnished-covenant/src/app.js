@@ -2301,18 +2301,38 @@ function tcPickEscalatingChaos(state,minTier=2){
   }
   return first;
 }
+// An amend must always change something: the pickers only steer away from
+// past fights, so a small pool could hand back the very card being amended.
+// Redraw until the result is new to this fight, then fall back to any
+// eligible card that is.
+function tcAmendDraw(draw,keyOf,avoid,fallback){
+  let got=null;
+  for(let i=0;i<40;i++){got=draw();if(!avoid.has(keyOf(got)))return got;}
+  const rest=(fallback||[]).filter(x=>!avoid.has(keyOf(x)));
+  return rest.length?pick(rest):got;
+}
 function rerollChaos(state,actor){
   const next=smithingCopy(state),c=next.current;if(!c)return next;
-  if(!c.chaosTriggered){c.chaosTrigger=tcPickChaosTrigger(next);next.lastAction=`${actor} amended the Chaos trigger.`;return next;}
-  const oldTier=tcChaosTier(c.chaosConsequence||'');
-  c.chaosConsequence=tcPickEscalatingChaos(next,oldTier);
+  if(!c.chaosTriggered){
+    const old=String(c.chaosTrigger||''),avoid=new Set([old,...(c.amendedChaos||[])].filter(Boolean));
+    c.chaosTrigger=tcAmendDraw(()=>tcPickChaosTrigger(next),x=>String(x||''),avoid,chaosTriggers);
+    if(old)c.amendedChaos=[...(c.amendedChaos||[]),old];
+    next.lastAction=`${actor} amended the Chaos trigger.`;return next;
+  }
+  const old=String(c.chaosConsequence||''),oldTier=tcChaosTier(old),avoid=new Set([old,...(c.amendedChaos||[])].filter(Boolean));
+  c.chaosConsequence=tcAmendDraw(()=>tcPickEscalatingChaos(next,oldTier),x=>String(x||''),avoid,[...TC_CHAOS_MID,...TC_CHAOS_LATE].filter(x=>tcChaosTier(x)>=oldTier));
+  if(old)c.amendedChaos=[...(c.amendedChaos||[]),old];
   c.chaosForfeited=false;c.smithingChaosFavor=false;
   next.lastAction=`${actor} amended an active Chaos decree. It did not get nicer.`;return next;
 }
 function rerollWeirdness(state,actor){
   const next=smithingCopy(state),c=next.current;if(!c)return next;
-  const min=tcTierRank(c.weirdness?.tier||'True');const w=tcPickRite(next,min);const meta=riteMeta(w);
+  const old=String(c.weirdness?.name||''),min=tcTierRank(c.weirdness?.tier||'True');
+  const avoid=new Set([old,...(c.amendedRites||[])].filter(Boolean));
+  const w=tcAmendDraw(()=>tcPickRite(next,min),x=>String(x?.[0]||''),avoid,weirdness.filter(x=>tcTierRank(riteMeta(x).tier||'True')>=min));
+  const meta=riteMeta(w);
   c.weirdness={name:w[0],text:w[1],...meta};c.riteForfeited=false;c.smithingRiteFavor=false;
+  if(old)c.amendedRites=[...(c.amendedRites||[]),old];
   next.lastAction=`${actor} amended the Rite. The replacement is no easier.`;return next;
 }
 function tcRefreshCost(c,kind){return Number(c?.[kind+'RefreshUses']||0)+1;}
@@ -5369,7 +5389,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261212-v2.8';
+const TC_BUILD_ID='20261220-v2.8.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
