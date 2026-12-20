@@ -41,7 +41,7 @@ for needle in [
     "tcBossActuallyDefeated(state,'Royal Knight Loretta')&&tcBossActuallyDefeated(state,'Astel, Naturalborn of the Void')",
     "'count ymir mother of fingers':'Metyr, Mother of Fingers'",
     "tcIsRequiredRemembranceBoss(state,name))continue;",
-    "!tcBossRandomAccessible(state,name))continue;",
+    "!tcBossRandomAccessible(state,name,region))continue;",
 ]: require(needle)
 
 # A first host-world victory freezes encounter-mutating actions until 2/2, while

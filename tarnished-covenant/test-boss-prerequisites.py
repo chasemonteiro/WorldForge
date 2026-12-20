@@ -94,7 +94,7 @@ for needle in [
     'function tcIsRequiredRemembranceBoss(state,name)',
     "if(typeof tcIsProgressionGateBoss==='function'&&tcIsProgressionGateBoss(name))continue;",
     "if(typeof tcIsRequiredRemembranceBoss==='function'&&tcIsRequiredRemembranceBoss(state,name))continue;",
-    "if(typeof tcBossRandomAccessible==='function'&&!tcBossRandomAccessible(state,name))continue;",
+    "if(typeof tcBossRandomAccessible==='function'&&!tcBossRandomAccessible(state,name,region))continue;",
 ]: require(needle)
 
 start=html.find('function tcBossActuallyDefeated(state,name)')

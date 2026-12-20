@@ -4979,7 +4979,7 @@ function tcEligibleFreeBossChoices(state){
       if(region===activeRegion&&name===activeName)continue;
       if(typeof tcIsProgressionGateBoss==='function'&&tcIsProgressionGateBoss(name))continue;
       if(typeof tcIsRequiredRemembranceBoss==='function'&&tcIsRequiredRemembranceBoss(state,name))continue;
-      if(typeof tcBossRandomAccessible==='function'&&!tcBossRandomAccessible(state,name))continue;
+      if(typeof tcBossRandomAccessible==='function'&&!tcBossRandomAccessible(state,name,region))continue;
       out.push({region,name});
     }
   }
@@ -5389,7 +5389,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261220-v2.8.1';
+const TC_BUILD_ID='20261220-v2.8.2';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
