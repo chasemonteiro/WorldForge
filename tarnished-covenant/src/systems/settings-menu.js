@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.8.2';
+const TC_VERSION='2.9';
 const TC_WHATS_NEW=[
+  ['2.9: It moves with your finger','Swipe between Grace and Encounter pages and the page follows your finger; a quick flick turns it, a slow nudge springs back. Pull a sliding sheet down to close it. On iPhone, a light tick when you record a world clear, break the reward seal or trigger Chaos. Small grey text is easier to read, closing things is quicker, and Reduce motion keeps short fades instead of cutting everything.'],
   ['2.8.2: Charo’s Hidden Grave waits for the Dragon-Man','Death Rite Bird, Lamenter and Tibia Mariner in Cerulean Coast live in Charo’s Hidden Grave, which you can only reach past the Ancient Dragon-Man in Dragon’s Pit. They are no longer dealt until he is beaten. The rest of Cerulean Coast deals as before.'],
   ['2.8.1: Amends always change','Amending a Rite or a Chaos decree now always draws a different one, and never one you already amended away this fight. Late in a run the pool could get small enough to hand back the same card.'],
   ['2.8: Remembrance weapons, one each','Each of you now has your own list of remembrance weapons at Hewg’s Surplus: you can each buy each one once (still 8 Favor, for one fight), and you can both carry the same one in the same fight. Purchases made before this update count. Masterworks are now per player too, so you can each Masterwork your own copy of a weapon.'],
@@ -161,7 +162,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Charo’s Hidden Grave waits for the Dragon-Man.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: it moves with your finger.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
