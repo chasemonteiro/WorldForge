@@ -5389,7 +5389,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/undo.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261220-v2.8.2';
+const TC_BUILD_ID='20261221-v2.9';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -5419,3 +5419,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 /* --- End Home Screen freshness guard --- */
 
 {{src/systems/restyle.js}}
+{{src/systems/feel.js}}

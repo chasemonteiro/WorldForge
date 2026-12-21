@@ -123,30 +123,7 @@ function tcAnimateTrackTo(track,index){
 }
 if(!window.__tcSwipePagingBound){
   window.__tcSwipePagingBound=true;
-  let tcSwipe=null;
-  const trackOf=el=>el?.closest?.('.tc-encounter-track,.tc-sanctuary-track');
-  const turn=(track,dir)=>{
-    const buttons=[...(tcPagingTabs(track)?.querySelectorAll('button')||[])];
-    if(!buttons.length)return;
-    const current=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
-    const next=Math.max(0,Math.min(buttons.length-1,current+dir));
-    if(next!==current)buttons[next].click();
-  };
-  const decide=(touch,final)=>{
-    const s=tcSwipe;if(!s||s.done||!touch)return;
-    if(!document.contains(s.track)){tcSwipe=null;return;}
-    const dx=touch.clientX-s.x,dy=touch.clientY-s.y;
-    if(!final&&Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)){s.done=true;return;}
-    if(Math.abs(dx)>=(final?40:56)&&Math.abs(dx)>Math.abs(dy)*1.25){s.done=true;turn(s.track,dx<0?1:-1);}
-  };
-  document.addEventListener('touchstart',event=>{
-    const track=trackOf(event.target);
-    if(!track||event.touches.length!==1||event.target.closest('input,select,textarea,[data-no-swipe]')){tcSwipe=null;return;}
-    const t=event.touches[0];tcSwipe={track,x:t.clientX,y:t.clientY,done:false};
-  },{passive:true,capture:true});
-  document.addEventListener('touchmove',event=>decide(event.touches[0],false),{passive:true,capture:true});
-  document.addEventListener('touchend',event=>{decide(event.changedTouches[0],true);tcSwipe=null;},{passive:true,capture:true});
-  document.addEventListener('touchcancel',event=>{decide(event.changedTouches?.[0],true);tcSwipe=null;},{passive:true,capture:true});
+  // Finger tracking for these tracks lives in feel.js.
   /* Every page change (tab tap or swipe) gets the frame-by-frame turn. Runs
      after the app's own tab handler, which has already set the index. */
   document.addEventListener('click',event=>{
@@ -333,7 +310,7 @@ if(!window.__tcSheetsBound){
       // the replacement appears in place instead of sliding in again.
       const twin=added.find(a=>a.className===n.className&&a.isConnected);
       if(twin){twin.classList.add('tc-sheet-instant');continue;}
-      if(!n.isConnected)tcSheetGhost(n);
+      if(!n.isConnected&&!n.classList.contains('tc-sheet-dismissed'))tcSheetGhost(n);
     }
   },{subtree:false});
   if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
@@ -349,7 +326,7 @@ setToast=function(message){
   toastTimer=setTimeout(()=>{
     if(tcReducedMotion()){el.remove();return;}
     el.classList.add('tc-toast-out');
-    toastTimer=setTimeout(()=>el.remove(),260);
+    toastTimer=setTimeout(()=>el.remove(),200);
   },2800);
 };
 // 3. Numbers count up when they rise (Favor, remembrances, boon counts). The
