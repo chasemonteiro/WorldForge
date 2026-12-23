@@ -10838,8 +10838,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.10.1';
+const TC_VERSION='2.11';
 const TC_WHATS_NEW=[
+  ['2.11: The quest deck','Side quests are now a tarot deck. Your three offers are dealt as a spread: tap a card, or the names under it, to turn it face up. The card you hold stands on its own, and Fulfilled and Cast aside both ask for a second tap. An Ordeal turns three boons; tap one to read it, then take it. The Ledger’s quest log is now the reading so far: every card drawn this run, upright if kept, reversed if cast aside, burnt if you left it behind.'],
   ['2.10.1: Jagged Peak opens','Choosing Dragon’s Pit + Jagged Peak from the crossroads no longer fails with “Could not open that path.” A new region’s first fight is now dealt knowing everything you’ve already beaten.'],
   ['2.10: Side quests','Grace has a new Quests tab. Each of you picks one side quest from three offers for the region you’re in: Errands pay 1 Favor, Labors 3, and an Ordeal lets you pick one of three Covenant rewards. Offers change after every boss, and you get one free reroll per region. Leaving a region ends open quests; the Region Complete screen lets you finish them first. Finished quests are logged in the Ledger’s Dossiers.'],
   ['2.9.2: Swipes are iPhone swipes','Grace and Encounter pages now scroll the way the rest of your phone does: iPhone itself moves them, with its own momentum and bounce, at your screen’s full speed. Still one page per swipe; a small nudge settles back. Swiping across the Progress road turns the page too.'],
@@ -10935,7 +10936,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Jagged Peak opens.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: the quest deck.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -14275,7 +14276,34 @@ startNextRegion=function(state,actor,region,...rest){
   return next;
 };
 
-/* Markup */
+/* Markup: the tarot look (v2.11). Each tier is an arcana with its own line
+   drawing; offers are dealt as a spread, the held quest stands as one card,
+   an Ordeal's rewards are turned as three boons, and the Ledger lays out
+   every card drawn this run (upright kept, reversed dropped, burnt left). */
+const TC_QUEST_ARCANA={
+  errand:{num:'I',name:'The Lamplighter',art:'<path d="M50 30 h20 l-4 10 h-12 z M53 40 v34 h14 v-34 M44 74 h32"/><circle cx="60" cy="52" r="6" class="glow"/><path d="M60 14 v-8 M84 26 l6 -6 M36 26 l-6 -6 M92 50 h8 M28 50 h-8" class="ray"/><circle cx="60" cy="52" r="36" class="halo"/>'},
+  labor:{num:'II',name:'The Anvil',art:'<path d="M30 60 h60 l-8 10 h-44 z M44 70 l-4 14 h40 l-4 -14"/><path d="M66 24 l18 18 M58 32 l14 -14 l8 8 l-14 14 z" class="ember-line"/><path d="M40 46 l-6 -6 M48 42 l-2 -8 M32 54 l-8 -2" class="ray"/><circle cx="60" cy="52" r="36" class="halo"/>'},
+  ordeal:{num:'III',name:'The Crown',art:'<path d="M34 66 l-4 -30 l16 14 l14 -22 l14 22 l16 -14 l-4 30 z M34 74 h52"/><circle cx="60" cy="24" r="3" class="glow"/><path d="M46 66 c-2 -6 2 -10 0 -16 M60 66 c-2 -8 3 -12 0 -20 M74 66 c-2 -6 2 -10 0 -16" class="flame"/><circle cx="60" cy="52" r="36" class="halo"/>'}
+};
+const TC_QUEST_BOON_ART={
+  favor:'<circle cx="24" cy="24" r="14"/><path d="M24 14 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z"/>',
+  windfall:'<ellipse cx="24" cy="32" rx="14" ry="5"/><ellipse cx="24" cy="24" rx="14" ry="5"/><ellipse cx="24" cy="16" rx="14" ry="5"/>',
+  chaos:'<path d="M24 24 m0 0 c0 -4 6 -4 6 0 c0 7 -12 7 -12 0 c0 -10 18 -10 18 0 c0 13 -24 13 -24 0"/>',
+  rite:'<path d="M18 42 h12 v-18 h-12 z M24 24 v-4"/><path d="M24 20 c-5 -5 -3 -10 0 -14 c3 4 5 9 0 14z" class="flame"/>',
+  appeal:'<path d="M24 8 v32 M14 40 h20 M10 16 h28 M10 16 l-5 12 h10 z M38 16 l-5 12 h10 z"/>',
+  aviary:'<path d="M8 30 c10 -2 16 -12 16 -20 c2 8 8 16 18 18 c-10 0 -16 6 -18 12 c-2 -6 -8 -10 -16 -10z"/>',
+  tax:'<path d="M12 8 h24 v32 h-24 z M18 16 h12 M18 22 h12"/><circle cx="30" cy="34" r="5" class="seal"/>',
+  freeboss:'<path d="M12 38 L34 12 M30 8 L40 18 M14 32 L20 38 M8 42 l4 -2 l-2 4 z"/>',
+  veto:'<path d="M24 6 L38 12 V24 C38 34 30 40 24 42 C18 40 10 34 10 24 V12 Z"/><path d="M17 17 L31 31 M31 17 L17 31" class="ember-line"/>',
+  clemency:'<path d="M10 8 h28 v32 h-28 z M16 16 h16 M16 22 h16 M16 28 h10"/><circle cx="32" cy="36" r="6" class="seal"/>',
+  discount:'<path d="M8 16 h32 v6 a3 3 0 0 0 0 6 v6 h-32 v-6 a3 3 0 0 0 0 -6 z M20 16 v18" stroke-dasharray="2 3"/>',
+  blank:'<path d="M12 8 h20 l6 6 v26 h-26 z M32 8 v6 h6"/>',
+  joint:'<circle cx="18" cy="24" r="10"/><circle cx="30" cy="24" r="10"/>'
+};
+function tcQuestArt(tier,cls=''){
+  const a=TC_QUEST_ARCANA[tier]||TC_QUEST_ARCANA.errand;
+  return `<svg class="tc-tarot-art ${cls}" viewBox="0 0 120 92" aria-hidden="true">${a.art}</svg>`;
+}
 function tcQuestTierBadge(tier){
   const t=TC_QUEST_TIERS[tier]||TC_QUEST_TIERS.errand;
   return `<span class="tc-quest-tier ${tier}"><i>${t.glyph}</i>${t.label} · ${h(t.pay)}</span>`;
@@ -14286,57 +14314,94 @@ function tcQuestBody(quest){
   const unsure=quest.unconfirmed?`<p class="tc-quest-unsure"><b>Unconfirmed</b> ${h(quest.unconfirmed)}</p>`:'';
   return `<p class="tc-quest-task">${h(quest.task)}</p>${steps}${fail}${unsure}`;
 }
-let tcQuestDropArmed=null;
+// One face-up card: numerals, tier, the arcana's drawing, its name, the quest.
+function tcQuestCardFace(quest){
+  const t=TC_QUEST_TIERS[quest.tier]||TC_QUEST_TIERS.errand,a=TC_QUEST_ARCANA[quest.tier]||TC_QUEST_ARCANA.errand;
+  return `<div class="tc-tarot-top"><span>${a.num}</span><em class="${h(quest.tier)}">${t.label} · ${h(quest.tier==='ordeal'?'Pick a reward':t.pay)}</em><span>${a.num}</span></div>
+    ${tcQuestArt(quest.tier)}
+    <div class="tc-tarot-name">${a.name}</div>
+    <h4>${h(quest.title)}</h4>
+    <div class="tc-tarot-rule" aria-hidden="true"></div>
+    <div class="tc-tarot-body">${tcQuestBody(quest)}</div>`;
+}
+// The small card used for partner tags, side cards and the Ledger.
+function tcQuestMiniCard(tier,cls=''){
+  const a=TC_QUEST_ARCANA[tier]||TC_QUEST_ARCANA.errand;
+  return `<span class="tc-tarot-mini ${h(tier)} ${cls}" aria-hidden="true"><b>${a.num}</b>${tcQuestArt(tier)}<i>${(TC_QUEST_TIERS[tier]||TC_QUEST_TIERS.errand).label}</i></span>`;
+}
+let tcQuestDropArmed=null,tcQuestDoneArmed=null,tcQuestFocus=null,tcQuestBoon=null;
+function tcQuestTagMarkup(state,slot){
+  const held=tcQuestData(state).active[slot],quest=held&&TC_QUEST_BY_ID.get(held.id);
+  if(!quest)return '';
+  const a=TC_QUEST_ARCANA[quest.tier]||TC_QUEST_ARCANA.errand,t=TC_QUEST_TIERS[quest.tier];
+  return `<article class="tc-tarot-tag ${h(quest.tier)}">${tcQuestMiniCard(quest.tier)}<div><small>${h(playerLabel(slot,state))} holds · ${a.name}</small><strong>${h(quest.title)}</strong><em>${held.claim?'Fulfilled · choosing a reward':`${t.label} · ${h(t.pay)}`}</em></div></article>`;
+}
+function tcQuestBoonsMarkup(state,slot,held,quest){
+  const sel=tcQuestBoon?.id===held.id?tcQuestBoon.i:null;
+  const cands=held.claim.candidates,chosen=sel!=null?cands[sel]?.reward:null;
+  const nums=['I','II','III'];
+  return `<section class="tc-tarot-boons">
+    <div class="tc-tarot-fulfilled"><span class="tc-tarot-fcard">${tcQuestMiniCard(quest.tier)}<span class="tc-tarot-stamp">Fulfilled</span></span><div><small>${TC_QUEST_ARCANA[quest.tier].name}</small><strong>${h(quest.title)}</strong><em>${h(playerLabel(slot,state))} kept it.</em></div></div>
+    <h3 class="tc-tarot-title">Three Boons Turned</h3>
+    <p class="tc-tarot-sub">Take one. The others go back to the deck.</p>
+    <div class="tc-tarot-boon-row" role="radiogroup" aria-label="Choose your reward">${cands.map((c,i)=>`<button type="button" role="radio" aria-checked="${sel===i}" class="tc-tarot-boon${sel===i?' chosen':''}" data-quest-boon="${i}"><span class="n">${nums[i]||i+1}</span><svg viewBox="0 0 48 48" aria-hidden="true">${TC_QUEST_BOON_ART[c.reward?.kind]||TC_QUEST_BOON_ART.favor}</svg><strong>${h(c.reward?.label||'Reward')}</strong></button>`).join('')}</div>
+    <p class="tc-tarot-meaning">${chosen?h(chosen.detail||chosen.label):'Tap a boon to read it.'}</p>
+    <button type="button" class="tc-tarot-gold" data-quest-pick="${sel??''}"${sel==null?' disabled':''}>${chosen?`Take ${h(chosen.label)}`:'Choose a boon'}</button>
+  </section>`;
+}
 function tcQuestHeldMarkup(state,slot,mine){
   const held=tcQuestData(state).active[slot],quest=held&&TC_QUEST_BY_ID.get(held.id);
   if(!quest)return '';
+  if(!mine)return tcQuestTagMarkup(state,slot);
+  if(held.claim?.candidates?.length)return tcQuestBoonsMarkup(state,slot,held,quest);
   const tier=TC_QUEST_TIERS[quest.tier];
-  let actions='';
-  if(mine&&held.claim?.candidates?.length){
-    actions=`<div class="tc-quest-claim"><div class="tc-kicker gold">Choose your reward</div>${held.claim.candidates.map((c,i)=>`<button type="button" class="tc-quest-reward" data-quest-pick="${i}"><strong>${h(c.reward.label)}</strong><small>${h(c.reward.detail||'')}</small></button>`).join('')}</div>`;
-  }else if(mine){
-    const armed=tcQuestDropArmed===held.id;
-    actions=`<div class="tc-quest-actions"><button type="button" class="btn gold tc-quest-done" data-quest-done>${quest.tier==='ordeal'?'Done · draw 3 rewards':`Done · +${tier.favor} Favor`}</button><button type="button" class="tc-quest-drop ${armed?'armed':''}" data-quest-drop>${armed?'Tap again to drop it':'Drop it'}</button></div>`;
-  }
-  return `<article class="tc-quest-writ ${quest.tier}${mine?'':' theirs'}">
-    <div class="tc-quest-seal" aria-hidden="true">${tier.glyph}</div>
-    <div class="tc-quest-who">${h(playerLabel(slot,state))}${mine?'':' is on'}</div>
-    ${tcQuestTierBadge(quest.tier)}
-    <h4>${h(quest.title)}</h4>
-    ${mine?tcQuestBody(quest):`<p class="tc-quest-task short">${h(quest.task)}</p>`}
-    ${actions}
-  </article>`;
+  const doneArmed=tcQuestDoneArmed===held.id,dropArmed=tcQuestDropArmed===held.id;
+  const pays=quest.tier==='ordeal'?'Fulfilling turns three boons':`Fulfilling pays ${tier.favor} Favor`;
+  return `<div class="tc-tarot-held">
+    <span class="tc-tarot-deck" aria-hidden="true"></span>
+    <article class="tc-tarot-card big ${h(quest.tier)}">${tcQuestCardFace(quest)}
+      <div class="tc-tarot-foot"><small>${pays}</small><div class="tc-tarot-actions">
+        <button type="button" class="tc-tarot-gold tc-quest-done${doneArmed?' armed':''}" data-quest-done>${doneArmed?'Tap again':'Fulfilled'}</button>
+        <button type="button" class="tc-tarot-ghost tc-quest-drop${dropArmed?' armed':''}" data-quest-drop>${dropArmed?'Tap again':'Cast aside'}</button>
+      </div></div>
+    </article>
+  </div>`;
 }
 function tcQuestOffersMarkup(state,slot){
   const offers=tcQuestOffers(state,slot);
   const all=tcQuestsForRegion(state?.region);
-  if(!all.length)return `<div class="tc-quest-none"><div class="tc-quest-seal" aria-hidden="true">✦</div><p>No side quests are written for ${h(String(state?.region||'this region').replace(/ · DLC$/,''))} yet.</p></div>`;
-  if(!offers.length)return `<div class="tc-quest-none"><div class="tc-quest-seal" aria-hidden="true">✦</div><p>You’ve finished every side quest here. The Covenant is almost impressed.</p></div>`;
-  const left=Math.max(0,1-tcQuestRerollsUsed(state,slot));
-  return `<div class="tc-quest-offers">${offers.map(q=>`<article class="tc-quest-note ${q.tier}">
-      ${tcQuestTierBadge(q.tier)}
-      <h4>${h(q.title)}</h4>
-      ${tcQuestBody(q)}
-      <button type="button" class="btn ghost tc-quest-take" data-quest-take="${h(q.id)}">Take this quest</button>
-    </article>`).join('')}</div>
-    ${left?`<button type="button" class="tc-quest-reroll" data-quest-reroll>Different offers <small>${left} left in this region</small></button>`:`<p class="tc-quest-reroll used">New offers after the next boss.</p>`}`;
+  const back=`<span class="tc-tarot-back" aria-hidden="true"></span>`;
+  if(!all.length)return `<div class="tc-quest-none">${back}<p>No side quests are written for ${h(String(state?.region||'this region').replace(/ · DLC$/,''))} yet.</p></div>`;
+  if(!offers.length)return `<div class="tc-quest-none">${back}<p>You’ve drawn every card this region holds. The Covenant is almost impressed.</p></div>`;
+  let at=offers.findIndex(q=>q.id===tcQuestFocus);
+  if(at<0)at=Math.floor((offers.length-1)/2);
+  const focus=offers[at],left=offers.slice(0,at),right=offers.slice(at+1);
+  const side=(q,pos)=>`<button type="button" class="tc-tarot-side ${pos} ${h(q.tier)}" data-quest-focus="${h(q.id)}" aria-label="Turn over ${h(TC_QUEST_ARCANA[q.tier].name)}: ${h(q.title)}"><b>${TC_QUEST_ARCANA[q.tier].num}</b>${tcQuestArt(q.tier)}<i>${TC_QUEST_ARCANA[q.tier].name}</i></button>`;
+  const rerolls=Math.max(0,1-tcQuestRerollsUsed(state,slot));
+  return `<div class="tc-tarot-spread n${offers.length}">
+      ${left.map(q=>side(q,'left')).join('')}${right.map(q=>side(q,'right')).join('')}
+      <article class="tc-tarot-card ${h(focus.tier)}" data-quest-card="${h(focus.id)}">${tcQuestCardFace(focus)}
+        <div class="tc-tarot-foot"><button type="button" class="tc-tarot-gold tc-quest-take" data-quest-take="${h(focus.id)}">${focus.tier==='ordeal'?'Accept the Ordeal':'Take this card'}</button></div>
+      </article>
+    </div>
+    ${offers.length>1?`<div class="tc-tarot-picks n${offers.length}" role="group" aria-label="Cards dealt">${offers.map(q=>`<button type="button" class="${h(q.tier)}" data-quest-focus="${h(q.id)}" aria-pressed="${q===focus}"><small>${TC_QUEST_TIERS[q.tier].label} · ${TC_QUEST_TIERS[q.tier].glyph}</small><span>${h(q.title)}</span></button>`).join('')}</div>`:''}
+    ${rerolls?`<button type="button" class="tc-quest-reroll" data-quest-reroll>Reshuffle the deck <small>${rerolls} left in this region</small></button>`:`<p class="tc-quest-reroll used">The deck reshuffles after the next boss.</p>`}`;
 }
 function tcQuestBoardMarkup(state){
-  const me=tcMyQuestSlot(state),qd=tcQuestData(state);
+  const me=tcMyQuestSlot(state),qd=tcQuestData(state),held=qd.active[me];
   const other=tcQuestSlots(state).find(s=>s!==me);
-  const mine=qd.active[me]?tcQuestHeldMarkup(state,me,true):tcQuestOffersMarkup(state,me);
-  const theirs=other?(qd.active[other]?tcQuestHeldMarkup(state,other,false):`<p class="tc-quest-partner">${h(playerLabel(other,state))} is between quests.</p>`):'';
   const region=String(state?.region||'').replace(/ · DLC$/,'');
-  return `<div class="tc-quests">
-    <header class="tc-quest-head">
-      <svg class="tc-quest-crest" viewBox="0 0 120 64" aria-hidden="true"><path d="M60 4 L70 24 L92 26 L76 40 L80 60 L60 50 L40 60 L44 40 L28 26 L50 24 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="33" r="7" fill="currentColor" opacity=".55"/><path d="M6 33 H30 M90 33 H114" stroke="currentColor" stroke-width="1" opacity=".6"/></svg>
-      <div class="tc-kicker gold">Writs of Errantry</div>
-      <h3>${h(region||'This region')}</h3>
-      <p>For the wandering between bosses. Errands pay 1 Favor, Labors 3, Ordeals a pick of three rewards.</p>
-    </header>
+  const claiming=held?.claim?.candidates?.length;
+  const head=claiming?'':held
+    ?`<h3 class="tc-tarot-title">Your Card</h3><p class="tc-tarot-sub">Drawn by ${h(playerLabel(me,state))}. Hold it until it’s fulfilled or cast aside.</p>`
+    :`<h3 class="tc-tarot-title">Draw a Writ</h3><p class="tc-tarot-sub">Three are dealt. Each of you may hold one.</p>`;
+  const mine=held?tcQuestHeldMarkup(state,me,true):tcQuestOffersMarkup(state,me);
+  const theirs=other?(qd.active[other]?tcQuestTagMarkup(state,other):`<p class="tc-quest-partner">${h(playerLabel(other,state))} holds no card.</p>`):'';
+  return `<div class="tc-quests tc-tarot">
+    <header class="tc-quest-head"><div class="tc-tarot-kicker">${h(region||'This region')}</div>${head}</header>
     ${mine}
     ${theirs}
-    <p class="tc-quest-foot">New offers after every boss. Leaving the region ends open quests. Never kill a boss the Covenant could deal you.</p>
+    <p class="tc-quest-foot">Errands pay 1 Favor, Labors 3, Ordeals a pick of three rewards. New cards after every boss; leaving the region ends open quests. Never kill a boss the Covenant could deal you.</p>
   </div>`;
 }
 function tcQuestStripMarkup(state){
@@ -14346,11 +14411,21 @@ function tcQuestStripMarkup(state){
   }).filter(Boolean);
   return rows.length?`<button type="button" class="tc-quest-strip" data-quest-open><em>Side quests</em>${rows.join('')}</button>`:'';
 }
+// Ledger: every card drawn this run, newest region first.
 function tcQuestLedgerMarkup(state){
-  const log=tcQuestData(state).log.filter(e=>e?.outcome==='done');
+  const log=tcQuestData(state).log.filter(e=>e&&['done','dropped','left'].includes(e.outcome));
   if(!log.length)return '';
-  const rows=[...log].reverse().map(e=>`<li class="${h(e.tier)}"><i>${TC_QUEST_TIERS[e.tier]?.glyph||'✦'}</i><span><strong>${h(e.title)}</strong><small>${h(e.player)} · ${h(String(e.region||'').replace(/ · DLC$/,''))}</small></span><em>${h(e.reward||'')}</em></li>`).join('');
-  return `<details class="tc-quest-log"><summary class="tc-chapter-head"><strong>Side quests</strong><span>${log.length} finished</span></summary><ol>${rows}</ol></details>`;
+  const kept=log.filter(e=>e.outcome==='done').length,dropped=log.filter(e=>e.outcome==='dropped').length,left=log.filter(e=>e.outcome==='left').length;
+  const favor=log.filter(e=>e.outcome==='done').reduce((n,e)=>n+(Number(String(e.reward||'').match(/^\+(\d+) (?:Smithing )?Favor/)?.[1])||0),0);
+  const regions=[];
+  for(const e of [...log].reverse()){const r=String(e.region||'');if(!regions.includes(r))regions.push(r);}
+  const word={done:'kept',dropped:'cast aside',left:'burnt on leaving'},pose={done:'',dropped:'reversed',left:'burnt'};
+  const groups=regions.map(r=>`<section class="tc-tarot-region"><h5>${h(r.replace(/ · DLC$/,'')||'Unknown region')}</h5><ol>${[...log].reverse().filter(e=>String(e.region||'')===r).map(e=>`<li class="${h(e.outcome)}">${tcQuestMiniCard(e.tier,pose[e.outcome])}<span><strong>${h(e.title)}</strong><small>${h(e.player)} · ${word[e.outcome]}</small>${e.outcome==='done'&&e.reward?`<em>${h(e.reward)}</em>`:''}</span></li>`).join('')}</ol></section>`).join('');
+  return `<details class="tc-quest-log tc-tarot-log"><summary class="tc-chapter-head"><strong>Side quests</strong><span>The reading so far · ${log.length}</span></summary>
+    <dl class="tc-tarot-tally"><div><dt>Kept</dt><dd>${kept}</dd></div><div><dt>Reversed</dt><dd>${dropped}</dd></div><div><dt>Burnt</dt><dd>${left}</dd></div><div><dt>Favor</dt><dd>+${favor}</dd></div></dl>
+    ${groups}
+    <p class="tc-tarot-legend">Upright kept · reversed cast aside · burnt left behind when you traveled</p>
+  </details>`;
 }
 
 /* Screens */
@@ -14400,6 +14475,21 @@ compendiumLedgerMarkup=function(state){
 };
 
 /* Actions (delegated; the panels are rebuilt on every render) */
+// Two-tap buttons: the first tap arms it for four seconds.
+function tcQuestArm(btn,label,still,reset){
+  // Disarm the sibling button if it was armed.
+  btn.closest('.tc-tarot-actions')?.querySelectorAll('.armed').forEach(b=>{if(b!==btn){b.classList.remove('armed');b.textContent=b.matches('[data-quest-done]')?'Fulfilled':'Cast aside';}});
+  btn.classList.add('armed');btn.textContent='Tap again';
+  setTimeout(()=>{if(still()){reset();btn.classList.remove('armed');btn.textContent=label;}},4000);
+}
+// Redraw just the Quests panel (keeps its scroll position and the page track).
+function tcQuestRepaint(mode=''){
+  const box=app.querySelector('.tc-sanctuary-panel[data-panel="quests"] .tc-quests');
+  if(!box||!run?.state)return renderRun();
+  const wrap=document.createElement('div');wrap.innerHTML=tcQuestBoardMarkup(run.state);
+  const next=wrap.firstElementChild;if(mode)next.classList.add('tc-tarot-'+mode);
+  box.replaceWith(next);
+}
 async function tcQuestCommit(build,toast){
   if(pending||!run?.state)return;
   const staged=build(run.state);
@@ -14407,31 +14497,35 @@ async function tcQuestCommit(build,toast){
   await commit(staged,{retryBuilder:build,successToast:toast});
 }
 app.addEventListener('click',event=>{
-  const t=event.target.closest?.('[data-quest-take],[data-quest-done],[data-quest-drop],[data-quest-reroll],[data-quest-pick],[data-quest-open]');
+  const t=event.target.closest?.('[data-quest-take],[data-quest-done],[data-quest-drop],[data-quest-reroll],[data-quest-pick],[data-quest-open],[data-quest-focus],[data-quest-boon]');
   if(!t||!app.contains(t))return;
   const slot=tcMyQuestSlot(),actor=playerName();
   if(t.matches('[data-quest-open]')){uiScreen='sanctuary';tcSanctuaryPanelIndex=3;return renderRun();}
+  if(t.matches('[data-quest-focus]')){if(tcQuestFocus===t.dataset.questFocus)return;tcQuestFocus=t.dataset.questFocus;return tcQuestRepaint('turned');}
+  if(t.matches('[data-quest-boon]')){const held=tcQuestData(run.state).active[slot];if(!held)return renderRun();tcQuestBoon={id:held.id,i:Number(t.dataset.questBoon)};return tcQuestRepaint();}
   if(t.matches('[data-quest-take]')){const id=t.dataset.questTake;return tcQuestCommit(s=>tcBuildTakeQuest(s,slot,id,actor),`Quest taken: ${TC_QUEST_BY_ID.get(id)?.title||''}`);}
   if(t.matches('[data-quest-reroll]'))return tcQuestCommit(s=>tcBuildRerollQuests(s,slot,actor),'New side quests offered.');
   if(t.matches('[data-quest-drop]')){
     const held=tcQuestData(run.state).active[slot];
-    if(tcQuestDropArmed!==held?.id){tcQuestDropArmed=held?.id||null;t.classList.add('armed');t.textContent='Tap again to drop it';setTimeout(()=>{if(tcQuestDropArmed===held?.id){tcQuestDropArmed=null;t.classList.remove('armed');t.textContent='Drop it';}},4000);return;}
+    if(tcQuestDropArmed!==held?.id){tcQuestDropArmed=held?.id||null;tcQuestDoneArmed=null;tcQuestArm(t,'Cast aside',()=>tcQuestDropArmed===held?.id,()=>{tcQuestDropArmed=null;});return;}
     tcQuestDropArmed=null;return tcQuestCommit(s=>tcBuildDropQuest(s,slot,actor),'Quest dropped.');
   }
   if(t.matches('[data-quest-done]')){
     const held=tcQuestData(run.state).active[slot],quest=held&&TC_QUEST_BY_ID.get(held.id);
     if(!quest)return renderRun();
+    if(tcQuestDoneArmed!==held.id){tcQuestDoneArmed=held.id;tcQuestDropArmed=null;tcQuestArm(t,'Fulfilled',()=>tcQuestDoneArmed===held.id,()=>{tcQuestDoneArmed=null;});return;}
+    tcQuestDoneArmed=null;
     if(quest.tier!=='ordeal')return tcQuestCommit(s=>tcBuildFinishQuest(s,slot,actor),`${quest.title} done · +${TC_QUEST_TIERS[quest.tier].favor} Favor`);
     const candidates=tcOrdealCandidates(run.state);
     return tcQuestCommit(s=>tcBuildClaimOrdeal(s,slot,actor,candidates),'Ordeal done. Choose your reward.');
   }
-  if(t.matches('[data-quest-pick]')){const i=Number(t.dataset.questPick);return tcQuestCommit(s=>tcBuildPickOrdeal(s,slot,actor,i),'Reward taken.');}
+  if(t.matches('[data-quest-pick]')){if(t.disabled||t.dataset.questPick==='')return;const i=Number(t.dataset.questPick);tcQuestBoon=null;return tcQuestCommit(s=>tcBuildPickOrdeal(s,slot,actor,i),'Reward taken.');}
 });
 /* --- End side quests --- */
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261223-v2.10.1';
+const TC_BUILD_ID='20261223-v2.11';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -15113,7 +15207,7 @@ const tcHaptic=(()=>{
     }catch(_){}
   };
 })();
-const TC_HAPTIC_TAPS='.tc-world-clear-btn,#triggerChaos,#tcOpenLot';
+const TC_HAPTIC_TAPS='.tc-world-clear-btn,#triggerChaos,#tcOpenLot,[data-quest-focus],[data-quest-boon]';
 document.addEventListener('click',event=>{
   if(!event.isTrusted)return;
   const btn=event.target.closest?.(TC_HAPTIC_TAPS);
@@ -15177,6 +15271,7 @@ document.addEventListener('visibilitychange',()=>tcFps.sync());
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:500;font-display:swap;src:url(./assets/fonts/cinzel-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:600;font-display:swap;src:url(./assets/fonts/cinzel-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url(./assets/fonts/cinzel-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cinzel Decorative';font-style:normal;font-weight:700;font-display:swap;src:url(./assets/fonts/cinzel-decorative-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --serif:'EB Garamond',Garamond,'Iowan Old Style',Georgia,'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;
   --display:'Cinzel','Trajan Pro','EB Garamond',Georgia,'Apple Symbols','Segoe UI Symbol',serif;
@@ -17160,80 +17255,173 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 #tcFps{position:fixed;z-index:3000;top:calc(env(safe-area-inset-top,0px) + 4px);right:8px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.72);color:#e8dcc0;font:600 11px/1.25 system-ui,-apple-system,sans-serif;letter-spacing:0;pointer-events:none;font-variant-numeric:tabular-nums}
 /* --- End feel and readability --- */
 
-/* --- Side quests (v2.10, side-quests.js) --- */
-:is(#app,html) .tc-quests{display:grid;gap:14px;padding:4px 2px 12px}
-:is(#app,html) .tc-quest-head{position:relative;text-align:center;padding:6px 10px 2px}
-:is(#app,html) .tc-quest-crest{width:120px;height:52px;color:var(--gold);display:block;margin:0 auto 2px;filter:drop-shadow(0 0 10px rgba(224,193,123,.25))}
-:is(#app,html) .tc-quest-head h3{font-family:var(--display)!important;font-size:19px!important;letter-spacing:.06em!important;color:var(--gold-bright)!important;margin:4px 0 4px!important;text-transform:none}
-:is(#app,html) .tc-quest-head p{font-family:var(--serif)!important;font-style:italic;font-size:15px!important;color:#b9ab92!important;margin:0!important;text-transform:none;line-height:1.35}
-:is(#app,html) .tc-quest-offers{display:grid;gap:12px}
-/* Writs: parchment notes pinned to the board, tier colour on the seal edge. */
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ){--tier:var(--gold);position:relative;border-radius:4px 4px 10px 10px;padding:14px 16px 14px;background:linear-gradient(180deg,#e9dcc0 0%,#dccaa6 100%);color:#2b2216;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(80,58,28,.25),inset 0 0 40px rgba(120,86,40,.18);font-family:var(--serif)}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ).labor{--tier:#b0602c}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ).ordeal{--tier:#7d2430}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ):before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4dc9a,#8a6424);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ) h4{font-family:var(--display)!important;font-size:17px!important;letter-spacing:.03em!important;color:#22190e!important;margin:6px 0 6px!important;text-transform:none;line-height:1.2}
-:is(#app,html) .tc-quest-tier{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tier)}
-:is(#app,html) .tc-quest-tier i{font-style:normal;font-size:13px}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ) p{font-family:var(--serif)!important;text-transform:none;font-size:15.5px!important;line-height:1.38!important;color:#2f2518!important;margin:0 0 6px!important}
-:is(#app,html) .tc-quest-steps{margin:2px 0 8px 18px;padding:0;font-size:15px;line-height:1.35;color:#2f2518}
-:is(#app,html) .tc-quest-steps li{margin:2px 0}
-:is(#app,html) .tc-quest-fail b,:is(#app,html) .tc-quest-unsure b{font-family:var(--display);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px;color:#7d2430}
-:is(#app,html) .tc-quest-unsure b{color:#6b5a2e}
-:is(#app,html) .tc-quest-unsure{font-style:italic}
-:is(#app,html) .tc-quest-task.short{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-:is(#app,html) .tc-quest-take{width:100%;margin-top:6px;color:#2b2216!important;border-color:rgba(60,42,18,.45)!important;background:rgba(255,255,255,.18)!important}
-/* The quest you hold: a sealed writ, bigger and darker-edged. */
-:is(#app,html) .tc-quest-writ{padding-top:22px;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 2px var(--tier),inset 0 0 50px rgba(120,86,40,.22)}
-:is(#app,html) .tc-quest-writ .tc-quest-seal{position:absolute;right:12px;top:-14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#f3e2b5;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tier) 70%,#fff 30%),var(--tier) 60%,#2a0d10);box-shadow:0 3px 8px rgba(0,0,0,.6)}
-:is(#app,html) .tc-quest-writ:before{display:none}
-:is(#app,html) .tc-quest-who{font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5a2e;margin-bottom:2px}
-:is(#app,html) .tc-quest-writ.theirs{opacity:.92;transform:scale(.97);transform-origin:top center}
-:is(#app,html) .tc-quest-actions{display:flex;gap:10px;align-items:center;margin-top:10px}
-:is(#app,html) .tc-quest-done{flex:1}
-:is(#app,html) .tc-quest-drop{background:none;border:0;color:#6b4a2a;font-family:var(--serif);font-style:italic;font-size:15px;padding:10px 6px;text-decoration:underline;text-underline-offset:3px}
-:is(#app,html) .tc-quest-drop.armed{color:#7d2430;font-weight:600}
-:is(#app,html) .tc-quest-claim{display:grid;gap:8px;margin-top:10px}
-:is(#app,html) .tc-quest-claim .tc-kicker{color:#7d2430!important}
-:is(#app,html) .tc-quest-reward{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid rgba(60,42,18,.4);background:rgba(255,255,255,.22);color:#22190e;font-family:var(--serif)}
-:is(#app,html) .tc-quest-reward strong{font-family:var(--display);font-size:14px;letter-spacing:.03em}
-:is(#app,html) .tc-quest-reward small{font-size:13.5px;line-height:1.3;color:#4a3a22}
-:is(#app,html) .tc-quest-reroll{justify-self:center;background:none;border:0;color:var(--gold-bright);font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px}
-:is(#app,html) .tc-quest-reroll small{display:block;font-family:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:13.5px;color:#a3957d}
-:is(#app,html) .tc-quest-reroll.used{font-family:var(--serif)!important;font-style:italic;letter-spacing:0;text-transform:none;font-size:14px!important;color:#a3957d!important;text-align:center;margin:0!important}
-:is(#app,html) .tc-quest-partner,:is(#app,html) .tc-quest-foot{font-family:var(--serif)!important;font-style:italic;text-align:center;color:#a3957d!important;font-size:14.5px!important;margin:0!important;text-transform:none}
-:is(#app,html) .tc-quest-none{text-align:center;padding:18px 12px;border:1px dashed rgba(201,163,84,.35);border-radius:10px}
-:is(#app,html) .tc-quest-none .tc-quest-seal{font-size:22px;color:var(--gold)}
-:is(#app,html) .tc-quest-none p{font-family:var(--serif)!important;font-style:italic;color:#b9ab92!important;font-size:15px!important;margin:6px 0 0!important;text-transform:none}
+/* --- Side quests (v2.10, side-quests.js; tarot look v2.11) --- */
+:is(#app,html) .tc-quests{--arc:#e2c070;display:grid;gap:14px;position:relative;margin:2px 0 12px;padding:20px 0 16px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 38%,#2a1418 0%,#140a0e 48%,#08060a 100%);box-shadow:inset 0 0 0 1px rgba(201,163,84,.18)}
+:is(#app,html) .tc-quests:before{content:"";position:absolute;left:50%;top:200px;width:380px;height:380px;margin-left:-190px;border-radius:50%;border:1px solid rgba(201,163,84,.14);pointer-events:none}
+:is(#app,html) .tc-quests>*{position:relative}
+:is(#app,html) .tc-quest-head{text-align:center;padding:0 16px;display:grid;gap:4px;justify-items:center}
+:is(#app,html) .tc-tarot-kicker{--tc-ff:var(--display);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#c8a466}
+:is(#app,html) .tc-tarot-title{--tc-ff:'Cinzel Decorative',var(--display);font-weight:700!important;font-size:25px!important;line-height:1.1!important;letter-spacing:.03em!important;color:#f1dca6!important;margin:0!important;text-transform:none!important;text-shadow:0 0 18px rgba(233,205,140,.35);text-align:center}
+:is(#app,html) .tc-tarot-sub{font-style:italic;font-size:15px!important;line-height:1.35!important;color:#b8a68a!important;margin:0!important;text-transform:none;text-align:center}
+
+/* A card: tier accent in --arc, double gilt frame. */
+:is(#app,html) .tc-tarot-card{--arc:#e2c070;position:relative;z-index:2;box-sizing:border-box;width:min(266px,calc(100% - 92px));margin:0 auto;padding:20px 20px 18px;border-radius:14px;
+  background:linear-gradient(180deg,#2a1a14 0%,#1a110d 100%);border:1px solid #c9a354;color:#efe4cc;text-align:center;
+  box-shadow:0 0 0 1px #3a2514,0 0 40px color-mix(in srgb,var(--arc) 22%,transparent),0 24px 46px rgba(0,0,0,.75)}
+:is(#app,html) .tc-tarot-card:before,:is(#app,html) .tc-tarot-card:after{content:"";position:absolute;inset:7px;border:1px solid rgba(233,205,140,.5);border-radius:9px;pointer-events:none}
+:is(#app,html) .tc-tarot-card:after{inset:11px;border-color:rgba(233,205,140,.16);border-radius:7px}
+:is(#app,html) :is(.tc-tarot-card,.tc-tarot-side,.tc-tarot-mini,.tc-tarot-tag,.tc-tarot-picks button).labor{--arc:#e8a070}
+:is(#app,html) :is(.tc-tarot-card,.tc-tarot-side,.tc-tarot-mini,.tc-tarot-tag,.tc-tarot-picks button).ordeal{--arc:#f0a0a8}
+:is(#app,html) .tc-tarot-top{--tc-ff:var(--display);display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.18em;color:#e9cd8c;text-transform:uppercase}
+:is(#app,html) .tc-tarot-top em{font-style:normal;color:var(--arc)}
+:is(#app,html) .tc-tarot-art{display:block;width:150px;height:115px;margin:6px auto 0;fill:none;stroke:#e9cd8c;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--arc) 45%,transparent))}
+:is(#app,html) .tc-tarot-art .halo{opacity:.28}
+:is(#app,html) .tc-tarot-art .ray{opacity:.55}
+:is(#app,html) .tc-tarot-art .glow{fill:#e9cd8c;stroke:none}
+:is(#app,html) :is(.tc-tarot-art,.tc-tarot-boon svg) :is(.flame,.ember-line){stroke:var(--arc)}
+:is(#app,html) .tc-tarot-name{--tc-ff:var(--display);margin-top:6px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#c9a354}
+:is(#app,html) .tc-tarot-card h4{--tc-ff:var(--display);font-weight:600!important;font-size:20px!important;line-height:1.2!important;letter-spacing:.05em!important;color:#f5e3b4!important;margin:4px 0 0!important;text-transform:none!important}
+:is(#app,html) .tc-tarot-rule{width:120px;height:1px;margin:8px auto 8px;background:linear-gradient(90deg,transparent,#c9a354,transparent)}
+:is(#app,html) .tc-tarot-body p{font-size:15.5px!important;line-height:1.36!important;color:#e2d4ba!important;margin:0 0 6px!important;text-transform:none}
+:is(#app,html) .tc-tarot-body .tc-quest-steps{margin:2px 0 8px;padding:0 0 0 16px;text-align:left;font-size:14.5px;line-height:1.32;font-style:italic;color:#c9b998}
+:is(#app,html) .tc-tarot-body .tc-quest-steps li{margin:3px 0}
+:is(#app,html) .tc-tarot-body .tc-quest-fail{color:#f0a0a8!important;font-style:italic}
+:is(#app,html) .tc-tarot-body .tc-quest-unsure{color:#cdbb92!important;font-style:italic;font-size:14px!important}
+:is(#app,html) .tc-tarot-body :is(.tc-quest-fail,.tc-quest-unsure) b{--tc-ff:var(--display);font-style:normal;font-weight:400;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-right:6px}
+:is(#app,html) .tc-tarot-foot{margin-top:14px;display:grid;gap:8px}
+:is(#app,html) .tc-tarot-foot small{--tc-ff:var(--display);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9a354}
+:is(#app,html) .tc-tarot-actions{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+
+/* Buttons on the cards. */
+:is(#app,html) :is(.tc-tarot-gold,.tc-tarot-ghost){--tc-ff:var(--display);width:100%;min-height:48px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .16s var(--tc-ease-out),background-color .2s,border-color .2s,color .2s}
+:is(#app,html) .tc-tarot-gold{border:1px solid #e9cd8c;background:linear-gradient(180deg,#d8b866,#b08a3e);color:#1a110b;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.4)}
+:is(#app,html) .tc-tarot-ghost{border:1px solid rgba(201,163,84,.45);background:rgba(10,7,6,.5);color:#d8c9ab;font-weight:500}
+:is(#app,html) :is(.tc-tarot-gold,.tc-tarot-ghost):active{transform:scale(.97)}
+:is(#app,html) .tc-tarot-gold.armed{background:linear-gradient(180deg,#f3dc95,#d0a751);box-shadow:0 0 0 2px #f6e6b8,0 0 22px rgba(233,205,140,.55)}
+:is(#app,html) .tc-tarot-ghost.armed{border-color:#e05a68;color:#f6a3ad;background:rgba(80,14,24,.55)}
+:is(#app,html) .tc-tarot-gold:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* The spread: the focused card face up, the others peeking behind it. */
+:is(#app,html) .tc-tarot-spread{position:relative;padding:4px 0 6px}
+:is(#app,html) .tc-tarot-side{--arc:#e2c070;position:absolute;top:56px;z-index:1;width:136px;height:236px;padding:16px 0 0;border-radius:10px;border:1px solid #6a5226;background:#1b1410;color:#d7b774;box-shadow:0 14px 30px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:transform .28s var(--tc-ease-out)}
+:is(#app,html) .tc-tarot-side:before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,163,84,.45);border-radius:6px;pointer-events:none}
+:is(#app,html) .tc-tarot-side.left{left:calc(50% - 212px);transform:rotate(-8deg)}
+:is(#app,html) .tc-tarot-side.right{right:calc(50% - 212px);transform:rotate(8deg)}
+:is(#app,html) .tc-tarot-side.left:has(~.tc-tarot-side.left){left:calc(50% - 236px);top:76px;transform:rotate(-13deg)}
+:is(#app,html) .tc-tarot-side.right~.tc-tarot-side.right{right:calc(50% - 236px);top:76px;transform:rotate(13deg);z-index:0}
+:is(#app,html) .tc-tarot-side b{--tc-ff:var(--display);font-weight:400;font-size:11px;letter-spacing:.2em;color:#c9a354}
+:is(#app,html) .tc-tarot-side .tc-tarot-art{width:52px;height:40px;margin:14px 0 0;stroke-width:2}
+:is(#app,html) .tc-tarot-side .tc-tarot-art .halo{display:none}
+:is(#app,html) .tc-tarot-side i{display:none}
+:is(#app,html) .tc-tarot-side.left{padding-right:22px}
+:is(#app,html) .tc-tarot-side.right{padding-left:22px}
+:is(#app,html) .tc-tarot-turned .tc-tarot-card{animation:tcTarotTurn .34s var(--tc-ease-out) both}
+@keyframes tcTarotTurn{from{opacity:.2;transform:perspective(700px) rotateY(-14deg) translateY(8px)}to{opacity:1;transform:none}}
+:is(#app,html) .tc-tarot-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px}
+:is(#app,html) .tc-tarot-picks.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#app,html) .tc-tarot-picks button{--arc:#e2c070;min-height:58px;padding:6px 4px;border-radius:8px;border:1px solid rgba(201,163,84,.25);background:rgba(20,14,11,.6);color:#d8c9ab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:border-color .2s,background-color .2s}
+:is(#app,html) .tc-tarot-picks button small{--tc-ff:var(--display);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--arc)}
+:is(#app,html) .tc-tarot-picks button span{font-size:14px;line-height:1.12}
+:is(#app,html) .tc-tarot-picks button[aria-pressed="true"]{border-color:#c9a354;background:color-mix(in srgb,var(--arc) 18%,rgba(20,14,11,.7));color:#f5e3b4}
+
+/* The card you hold, with the deck face down behind it. */
+:is(#app,html) .tc-tarot-held{position:relative;padding:4px 0}
+:is(#app,html) .tc-tarot-card.big{width:min(276px,calc(100% - 64px))}
+:is(#app,html) :is(.tc-tarot-deck,.tc-tarot-back){display:block;border-radius:8px;border:1px solid #6a5226;
+  background:radial-gradient(circle at 50% 50%,#c9a354 0 7px,transparent 8px),repeating-linear-gradient(45deg,transparent 0 10px,rgba(168,132,62,.45) 10px 11px),repeating-linear-gradient(-45deg,transparent 0 10px,rgba(168,132,62,.45) 10px 11px),#1d1210;
+  box-shadow:3px 3px 0 #120b09,6px 6px 0 #0d0807,0 18px 30px rgba(0,0,0,.6)}
+:is(#app,html) .tc-tarot-deck{position:absolute;z-index:1;left:calc(50% - 176px);top:34px;width:96px;height:160px;transform:rotate(-14deg)}
+:is(#app,html) .tc-tarot-back{width:64px;height:104px;margin:0 auto 10px;transform:rotate(-6deg)}
+
+/* Small cards: partner tags and the Ledger. */
+:is(#app,html) .tc-tarot-mini{--arc:#e2c070;flex:0 0 auto;position:relative;width:44px;height:68px;box-sizing:border-box;border-radius:6px;border:1px solid #a8843e;background:#1b1410;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 8px 16px rgba(0,0,0,.55)}
+:is(#app,html) .tc-tarot-mini .tc-tarot-art{width:38px;height:30px;margin:0;filter:none;stroke-width:2.4}
+:is(#app,html) .tc-tarot-mini .tc-tarot-art .halo{display:none}
+:is(#app,html) .tc-tarot-mini :is(b,i){display:none}
+:is(#app,html) .tc-tarot-tag{--arc:#e2c070;display:flex;align-items:center;gap:14px;margin:0 16px;padding:12px 14px;border-radius:10px;background:rgba(20,14,11,.62);border:1px solid rgba(201,163,84,.22)}
+:is(#app,html) .tc-tarot-tag>div{display:grid;gap:1px;line-height:1.25;min-width:0}
+:is(#app,html) .tc-tarot-tag small{--tc-ff:var(--display);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:#d1b064}
+:is(#app,html) .tc-tarot-tag strong{font-weight:400;font-size:16px;color:#efe4cc}
+:is(#app,html) .tc-tarot-tag em{font-size:13.5px;color:#a99a80}
+
+/* An Ordeal's reward: three boons turned, pick one. */
+:is(#app,html) .tc-tarot-boons{display:grid;gap:10px;padding:0 16px}
+:is(#app,html) .tc-tarot-fulfilled{display:flex;align-items:center;gap:16px;margin-bottom:6px;text-align:left}
+:is(#app,html) .tc-tarot-fulfilled .tc-tarot-mini{width:58px;height:90px;border-color:#c9a354}
+:is(#app,html) .tc-tarot-fulfilled .tc-tarot-mini .tc-tarot-art{width:48px;height:38px}
+:is(#app,html) .tc-tarot-fcard{position:relative;flex:0 0 auto;display:block;padding:4px 2px}
+:is(#app,html) .tc-tarot-stamp{--tc-ff:var(--display);position:absolute;left:-4px;top:40px;width:70px;transform:rotate(-20deg);padding:2px 0;text-align:center;border:1.5px solid #e05a68;color:#f08a96;background:rgba(30,10,14,.88);font-weight:600;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+:is(#app,html) .tc-tarot-fulfilled{position:relative}
+:is(#app,html) .tc-tarot-fulfilled>div{display:grid;gap:2px;line-height:1.25}
+:is(#app,html) .tc-tarot-fulfilled small{--tc-ff:var(--display);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e58c97}
+:is(#app,html) .tc-tarot-fulfilled strong{--tc-ff:var(--display);font-weight:600;font-size:18px;color:#f5e3b4}
+:is(#app,html) .tc-tarot-fulfilled em{font-size:14px;color:#b8a68a}
+:is(#app,html) .tc-tarot-boon-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:12px 0 4px}
+:is(#app,html) .tc-tarot-boon{--arc:#f0a0a8;position:relative;height:178px;padding:14px 6px 12px;border-radius:10px;border:1px solid #8a6a2c;background:linear-gradient(180deg,#24161c,#140c10);color:#e2d4ba;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;box-shadow:0 14px 26px rgba(0,0,0,.6);transition:transform .28s var(--tc-ease-out),border-color .2s,box-shadow .28s}
+:is(#app,html) .tc-tarot-boon:before{content:"";position:absolute;inset:5px;border:1px solid rgba(233,205,140,.32);border-radius:7px;pointer-events:none}
+:is(#app,html) .tc-tarot-boon:nth-child(1){transform:rotate(-3deg) translateY(4px)}
+:is(#app,html) .tc-tarot-boon:nth-child(3){transform:rotate(3deg) translateY(4px)}
+:is(#app,html) .tc-tarot-boon .n{--tc-ff:var(--display);font-size:10px;letter-spacing:.18em;color:#c9a354}
+:is(#app,html) .tc-tarot-boon svg{width:48px;height:48px;fill:none;stroke:#e9cd8c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,html) .tc-tarot-boon svg .seal{fill:#8e2330}
+:is(#app,html) .tc-tarot-boon strong{--tc-ff:var(--display);font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.04em;color:#f5e3b4}
+:is(#app,html) .tc-tarot-boon.chosen{transform:translateY(-10px);border-color:#e9cd8c;background:linear-gradient(180deg,#2c1b14,#1a110d);box-shadow:0 0 0 1px #3a2514,0 0 32px rgba(233,205,140,.35),0 20px 34px rgba(0,0,0,.7)}
+:is(#app,html) .tc-tarot-meaning{min-height:62px;margin:4px 0 0!important;font-style:italic;font-size:15px!important;line-height:1.38!important;color:#d8c9ab!important;text-align:center;text-transform:none}
+
+/* Offers, partner line, reroll, footer. */
+:is(#app,html) .tc-quest-reroll{justify-self:center;background:none;border:0;color:var(--gold-bright);--tc-ff:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px;min-height:44px;cursor:pointer}
+:is(#app,html) .tc-quest-reroll small{display:block;--tc-ff:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:13.5px;color:#a99a80}
+:is(#app,html) .tc-quest-reroll.used{--tc-ff:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:14px!important;color:#a99a80!important;text-align:center;margin:0!important}
+:is(#app,html) :is(.tc-quest-partner,.tc-quest-foot){font-style:italic;text-align:center;color:#a99a80!important;font-size:14.5px!important;line-height:1.35!important;margin:0!important;padding:0 18px;text-transform:none}
+:is(#app,html) .tc-quest-foot{font-size:13.5px!important;color:#8f8370!important}
+:is(#app,html) .tc-quest-none{text-align:center;margin:0 16px;padding:18px 12px;border:1px dashed rgba(201,163,84,.35);border-radius:12px}
+:is(#app,html) .tc-quest-none p{font-style:italic;color:#b9ab92!important;font-size:15px!important;margin:0!important;text-transform:none}
+
 /* Encounter: who's on what. */
-:is(#app,html) .tc-quest-strip{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;width:100%;margin:10px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid rgba(201,163,84,.3);background:rgba(20,16,10,.7);text-align:left;color:var(--ink);font-family:var(--serif);font-size:14.5px}
-:is(#app,html) .tc-quest-strip em{font-family:var(--display);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);width:100%}
+:is(#app,html) .tc-quest-strip{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;width:100%;margin:10px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid rgba(201,163,84,.3);background:linear-gradient(90deg,rgba(42,20,24,.8),rgba(20,16,10,.7));text-align:left;color:var(--ink);font-size:14.5px}
+:is(#app,html) .tc-quest-strip em{--tc-ff:var(--display);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);width:100%}
 :is(#app,html) .tc-quest-strip b{color:var(--gold-bright);font-weight:600}
 /* Region complete: open quests before the crossroads. */
-:is(#app,html) .tc-quest-exit{display:grid;gap:12px;margin:6px 0 14px;padding:12px;border-radius:12px;border:1px solid rgba(201,163,84,.3);background:rgba(15,12,8,.6)}
-:is(#app,html) .tc-quest-exit>p{font-family:var(--serif)!important;font-style:italic;color:#b9ab92!important;font-size:15px!important;margin:0!important;text-transform:none}
-/* Ledger: finished quests (Dossiers, above the chapters; hidden while a filter is on). */
-:is(#app,html) .tc-quest-log{margin:0 0 10px;border:1px solid rgba(201,163,84,.3);border-radius:10px;background:rgba(15,12,8,.6);overflow:hidden}
+:is(#app,html) .tc-quest-exit{display:grid;gap:14px;margin:6px 0 14px;padding:14px 0;border-radius:14px;border:1px solid rgba(201,163,84,.3);background:radial-gradient(120% 80% at 50% 40%,#2a1418,#0e080b)}
+:is(#app,html) .tc-quest-exit>:is(p,.tc-kicker){padding:0 14px}
+:is(#app,html) .tc-quest-exit>p{font-style:italic;color:#b9ab92!important;font-size:15px!important;margin:0!important;text-transform:none}
+:is(#app,html) .tc-quest-exit .tc-tarot-deck{display:none}
+
+/* Ledger: the reading so far (Dossiers, above the chapters; hidden while a filter is on). */
+:is(#app,html) .tc-quest-log{margin:0 0 10px;border:1px solid rgba(201,163,84,.3);border-radius:12px;background:radial-gradient(120% 70% at 50% 0%,#231217,#0d090b);overflow:hidden}
 :is(#app,html) .tc-dossiers:not([data-filter="all"]) .tc-quest-log{display:none}
-:is(#app,html) .tc-quest-log>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px}
+:is(#app,html) .tc-quest-log>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;min-height:44px;box-sizing:border-box}
 :is(#app,html) .tc-quest-log>summary::-webkit-details-marker{display:none}
-:is(#app,html) .tc-quest-log>summary strong{font-family:var(--display);font-size:16px;letter-spacing:.05em;color:var(--gold-bright);font-weight:400}
-:is(#app,html) .tc-quest-log>summary span{font-family:var(--serif);font-style:italic;color:#a3957d;font-size:14px}
-:is(#app,html) .tc-quest-log ol{padding:0 14px 12px!important}
-:is(#app,html) .tc-quest-log ol{list-style:none;margin:0;padding:6px 4px 4px;display:grid;gap:8px}
-:is(#app,html) .tc-quest-log li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-family:var(--serif)}
-:is(#app,html) .tc-quest-log li i{font-style:normal;color:var(--gold);text-align:center}
-:is(#app,html) .tc-quest-log li.labor i{color:var(--ember)}
-:is(#app,html) .tc-quest-log li.ordeal i{color:#c0505e}
-:is(#app,html) .tc-quest-log li strong{display:block;font-size:15px;color:var(--ink)}
-:is(#app,html) .tc-quest-log li small{display:block;font-size:13px;color:#a3957d;font-style:italic}
-:is(#app,html) .tc-quest-log li em{font-style:normal;font-family:var(--display);font-size:11px;letter-spacing:.08em;color:var(--gold-bright);text-align:right}
+:is(#app,html) .tc-quest-log>summary strong{--tc-ff:var(--display);font-size:16px;letter-spacing:.05em;color:var(--gold-bright);font-weight:400}
+:is(#app,html) .tc-quest-log>summary span{font-style:italic;color:#a99a80;font-size:14px}
+:is(#app,html) .tc-tarot-tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 14px;text-align:center}
+:is(#app,html) .tc-tarot-tally div{padding:6px 0;border-top:1px solid rgba(201,163,84,.3);border-bottom:1px solid rgba(201,163,84,.3)}
+:is(#app,html) .tc-tarot-tally dt{--tc-ff:var(--display);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9a354}
+:is(#app,html) .tc-tarot-tally dd{--tc-ff:var(--display);margin:0;font-size:19px;color:#f5e3b4}
+:is(#app,html) .tc-tarot-region{padding:14px 14px 0}
+:is(#app,html) .tc-tarot-region h5{--tc-ff:var(--display);display:flex;align-items:center;gap:10px;margin:0 0 12px!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:.18em!important;text-transform:uppercase;color:#e9cd8c!important}
+:is(#app,html) .tc-tarot-region h5:before,:is(#app,html) .tc-tarot-region h5:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a354)}
+:is(#app,html) .tc-tarot-region h5:after{background:linear-gradient(90deg,#c9a354,transparent)}
+:is(#app,html) .tc-tarot-region ol{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+:is(#app,html) .tc-tarot-region li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+:is(#app,html) .tc-tarot-region li>span{display:grid;gap:1px;line-height:1.25;padding-top:4px;min-width:0}
+:is(#app,html) .tc-tarot-region li strong{font-weight:400;font-size:15px;color:#f2e8d2}
+:is(#app,html) .tc-tarot-region li small{font-style:italic;font-size:13px;color:#a99a80}
+:is(#app,html) .tc-tarot-region li em{--tc-ff:var(--display);font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d1b064;margin-top:3px}
+:is(#app,html) .tc-tarot-region li:not(.done) strong{color:#cbbfa8}
+:is(#app,html) .tc-tarot-log .tc-tarot-mini{width:50px;height:80px;transform:none}
+:is(#app,html) .tc-tarot-mini.reversed{transform:rotate(180deg)!important;opacity:.85}
+:is(#app,html) .tc-tarot-mini.burnt{filter:grayscale(.7) brightness(.75);border-color:#4e3e28;clip-path:polygon(0 0,70% 0,78% 6%,86% 2%,100% 8%,100% 76%,92% 84%,96% 92%,84% 100%,30% 100%,22% 94%,12% 98%,0 90%)}
+:is(#app,html) .tc-tarot-legend{margin:14px 14px 14px!important;text-align:center;font-size:13px!important;color:#9c8e76!important;font-style:italic;text-transform:none}
+
 /* Four Grace tabs in one row. */
 :is(#app,html) .tc-sanctuary-tabs{grid-template-columns:repeat(4,1fr)!important}
 :is(#app,html) .tc-sanctuary-tabs button{letter-spacing:.1em!important;padding-left:2px!important;padding-right:2px!important;min-width:0}
-/* Done is the main action on the parchment: dark ink button. */
-:is(#app,html) .tc-quest-done.btn{background:linear-gradient(180deg,#3d2c15,#24190b)!important;border-color:#6b4f22!important;color:#f3e2b5!important;text-shadow:none!important;box-shadow:0 4px 12px rgba(0,0,0,.35)!important}
-:is(#app,html) :is(.tc-quest-note,.tc-quest-writ).errand{--tier:#8a6a1f}
+@media (prefers-reduced-motion:reduce){
+  :is(#app,html) .tc-tarot-turned .tc-tarot-card{animation:none}
+  :is(#app,html) :is(.tc-tarot-side,.tc-tarot-boon){transition:none}
+}
 /* --- End side quests --- */
 </style>
 </body>

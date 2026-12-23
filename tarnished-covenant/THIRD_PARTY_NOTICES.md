@@ -46,3 +46,14 @@ Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel).
 Licensed under the SIL Open Font License, Version 1.1. The full license text is
 in `assets/fonts/OFL-Cinzel.txt`. The font files were taken unmodified from the
 `@fontsource/cinzel` 5.3.0 distribution.
+
+## Cinzel Decorative typeface
+
+Side-quest titles use Cinzel Decorative Bold, bundled in `assets/fonts/` (Latin
+subset, WOFF2).
+
+Copyright 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'.
+
+Licensed under the SIL Open Font License, Version 1.1. The full license text is
+in `assets/fonts/OFL-Cinzel-Decorative.txt`. The font file was taken unmodified
+from the `@fontsource/cinzel-decorative` 5.3.1 distribution.
