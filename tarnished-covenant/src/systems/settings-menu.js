@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.10';
+const TC_VERSION='2.10.1';
 const TC_WHATS_NEW=[
+  ['2.10.1: Jagged Peak opens','Choosing Dragon’s Pit + Jagged Peak from the crossroads no longer fails with “Could not open that path.” A new region’s first fight is now dealt knowing everything you’ve already beaten.'],
   ['2.10: Side quests','Grace has a new Quests tab. Each of you picks one side quest from three offers for the region you’re in: Errands pay 1 Favor, Labors 3, and an Ordeal lets you pick one of three Covenant rewards. Offers change after every boss, and you get one free reroll per region. Leaving a region ends open quests; the Region Complete screen lets you finish them first. Finished quests are logged in the Ledger’s Dossiers.'],
   ['2.9.2: Swipes are iPhone swipes','Grace and Encounter pages now scroll the way the rest of your phone does: iPhone itself moves them, with its own momentum and bounce, at your screen’s full speed. Still one page per swipe; a small nudge settles back. Swiping across the Progress road turns the page too.'],
   ['2.9.1: Lighter swipes','Pages now only slide when you swipe: no dimming or shrinking. While a page moves, the bottom bar stops blurring and the flames and embers inside the pages hold still, so the phone has less to redraw. Settings → Frame rate shows the frame rate in the top corner, with the last swipe’s average and worst.'],
@@ -166,7 +167,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: side quests.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: Jagged Peak opens.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
