@@ -50,22 +50,27 @@ document.addEventListener('click',event=>{
    which is what the finger and the spring move. */
 const TC_PAGE_SPRING={damping:1,response:.36};
 const tcPageState=track=>track.__tcPage||(track.__tcPage={tx:0,spring:null});
+// While a page is moving, the bottom bar's blur and the endless animations
+// inside the pages pause (CSS: html.tc-paging). Re-blurring the bar and
+// redrawing a live flame on every frame of a slide is what made swipes
+// stutter on iPhone.
+function tcPagingOn(on){document.documentElement.classList.toggle('tc-paging',Boolean(on));}
+// Pages only slide: a plain translate is something the phone can move
+// without redrawing the page.
 function tcPaintPages(track,tx){
-  const w=track.clientWidth||1,sl=track.scrollLeft,still=Math.abs(tx)<.5;
-  [...track.children].forEach((panel,i)=>{
-    if(still){panel.style.transform='';panel.style.opacity='';return;}
-    // The page leaving dims and sinks back a touch as it goes.
-    const off=Math.min(1,Math.abs(i*w-sl+tx)/w);
-    panel.style.transform=`translate3d(${tx.toFixed(2)}px,0,0) scale(${(1-.035*off).toFixed(4)})`;
-    panel.style.opacity=(1-.6*off).toFixed(3);
-  });
+  const still=Math.abs(tx)<.5;
+  for(const panel of track.children){
+    if(still){if(panel.style.transform)panel.style.transform='';if(panel.style.opacity)panel.style.opacity='';continue;}
+    panel.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
+  }
+  tcPagingOn(!still||Boolean(tcPageDrag?.on));
 }
 function tcSettlePages(track,v){
   const st=tcPageState(track);st.spring?.stop();
   if(Math.abs(st.tx)<.5&&Math.abs(v)<8){st.tx=0;st.spring=null;tcPaintPages(track,0);return;}
   st.spring=tcSpring({from:st.tx,to:0,v,...TC_PAGE_SPRING,
     onUpdate:x=>{if(!track.isConnected){st.spring?.stop();return;}st.tx=x;tcPaintPages(track,x);},
-    onDone:()=>{st.spring=null;}});
+    onDone:()=>{st.spring=null;if(!tcPageDrag?.on)tcPagingOn(false);}});
 }
 // Replaces restyle.js's fixed-length turn. Called after the app's own tab
 // handler; also how a released drag turns the page.
@@ -107,7 +112,7 @@ document.addEventListener('touchmove',event=>{
     if(Math.hypot(dx,dy)<10)return;
     if(Math.abs(dx)<=Math.abs(dy)*1.2){tcPageDrag=null;if(d.caught)tcSettlePages(d.track,0);return;}
     // Committed to a sideways drag: track from here so nothing jumps.
-    d.on=true;d.x0=t.clientX;d.startX=t.clientX;
+    d.on=true;d.x0=t.clientX;d.startX=t.clientX;tcPagingOn(true);
   }
   d.lastX=t.clientX;d.hist.push({x:t.clientX,t:performance.now()});if(d.hist.length>12)d.hist.shift();
   if(tcStill())return;
@@ -124,6 +129,7 @@ function tcReleasePage(event,cancelled){
   tcPageDrag=null;
   if(!d.track.isConnected)return;
   if(!d.on){if(d.caught)tcSettlePages(d.track,0);return;}
+  tcPagingOn(false);
   tcSuppressClickUntil=performance.now()+400;
   const st=tcPageState(d.track),w=d.track.clientWidth||1,buttons=[...(tcPagingTabs(d.track)?.querySelectorAll('button')||[])];
   const v=cancelled?0:tcReleaseVelocity(d.hist,'x'),index=Math.round(d.track.scrollLeft/w);
@@ -242,4 +248,37 @@ document.addEventListener('click',event=>{
   if((typeof pending!=='undefined'&&pending)||(typeof tcWorldClearBusy!=='undefined'&&tcWorldClearBusy&&btn.matches('.tc-world-clear-btn')))return;
   tcHaptic();
 },true);
+
+/* 4. Frame-rate readout (Settings: Frame rate). A small corner badge with the
+   current frame rate and the last swipe's average and worst frame, so swipes
+   can be checked on the phone itself. Off by default; costs nothing when off. */
+const tcFps=(()=>{
+  let raf=0,last=0,frames=[],swipe=null,lastSwipe='';
+  const loop=now=>{
+    if(!tcPrefs?.fps){stop();return;}
+    const dt=now-last;last=now;
+    if(dt>0&&dt<500){
+      frames.push(dt);
+      if(document.documentElement.classList.contains('tc-paging'))(swipe||(swipe=[])).push(dt);
+      else if(swipe){
+        if(swipe.length>3){const avg=1000/(swipe.reduce((a,b)=>a+b,0)/swipe.length);lastSwipe=`swipe ${Math.round(avg)} · worst ${Math.round(1000/Math.max(...swipe))}`;}
+        swipe=null;
+      }
+    }
+    if(frames.length>=20){
+      const avg=1000/(frames.reduce((a,b)=>a+b,0)/frames.length);frames=[];
+      const el=document.getElementById('tcFps');if(el)el.textContent=`${Math.round(avg)} fps${lastSwipe?` · ${lastSwipe}`:''}`;
+    }
+    raf=requestAnimationFrame(loop);
+  };
+  function start(){
+    if(raf)return;
+    if(!document.getElementById('tcFps')){const el=document.createElement('div');el.id='tcFps';el.setAttribute('aria-hidden','true');el.textContent='… fps';document.body.appendChild(el);}
+    last=performance.now();raf=requestAnimationFrame(loop);
+  }
+  function stop(){cancelAnimationFrame(raf);raf=0;document.getElementById('tcFps')?.remove();}
+  return {sync(){if(tcPrefs?.fps&&document.visibilityState==='visible')start();else stop();}};
+})();
+setInterval(()=>tcFps.sync(),800);
+document.addEventListener('visibilitychange',()=>tcFps.sync());
 /* --- End feel --- */

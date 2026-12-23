@@ -10828,8 +10828,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.9';
+const TC_VERSION='2.9.1';
 const TC_WHATS_NEW=[
+  ['2.9.1: Lighter swipes','Pages now only slide when you swipe: no dimming or shrinking. While a page moves, the bottom bar stops blurring and the flames and embers inside the pages hold still, so the phone has less to redraw. Settings → Frame rate shows the frame rate in the top corner, with the last swipe’s average and worst.'],
   ['2.9: It moves with your finger','Swipe between Grace and Encounter pages and the page follows your finger; a quick flick turns it, a slow nudge springs back. Pull a sliding sheet down to close it. On iPhone, a light tick when you record a world clear, break the reward seal or trigger Chaos. Small grey text is easier to read, closing things is quicker, and Reduce motion keeps short fades instead of cutting everything.'],
   ['2.8.2: Charo’s Hidden Grave waits for the Dragon-Man','Death Rite Bird, Lamenter and Tibia Mariner in Cerulean Coast live in Charo’s Hidden Grave, which you can only reach past the Ancient Dragon-Man in Dragon’s Pit. They are no longer dealt until he is beaten. The rest of Cerulean Coast deals as before.'],
   ['2.8.1: Amends always change','Amending a Rite or a Chaos decree now always draws a different one, and never one you already amended away this fight. Late in a run the pool could get small enough to hand back the same card.'],
@@ -10896,6 +10897,7 @@ renderSettings=function(){
       ${tcToggle('still','Reduce motion','Stops flames and embers; the reel lands at once.')}
       ${tcToggle('battery','Battery saver','Pauses background animation. The reel and seals still move.')}
       ${tcToggle('large','Larger text','Makes everything a little bigger.')}
+      ${tcToggle('fps','Frame rate','Shows how smoothly the app draws, in the top corner. For checking swipes.')}
       <button type="button" class="tc-set-row toggle" role="switch" aria-checked="${!tcPrefs.quiet}" data-pref="quiet" data-pref-inverse><span><strong>Covenant commentary</strong><small>Small asides from the clerk, Hewg and the soapstone.</small></span><i class="tc-switch ${tcPrefs.quiet?'':'on'}" aria-hidden="true"></i></button>
     </div>
     <h4 class="tc-forge-h">The Covenant</h4>
@@ -10920,7 +10922,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: it moves with your finger.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: lighter swipes.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -14103,7 +14105,7 @@ async function tcUndoNow(){
 
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261221-v2.9';
+const TC_BUILD_ID='20261223-v2.9.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -14664,22 +14666,27 @@ document.addEventListener('click',event=>{
    which is what the finger and the spring move. */
 const TC_PAGE_SPRING={damping:1,response:.36};
 const tcPageState=track=>track.__tcPage||(track.__tcPage={tx:0,spring:null});
+// While a page is moving, the bottom bar's blur and the endless animations
+// inside the pages pause (CSS: html.tc-paging). Re-blurring the bar and
+// redrawing a live flame on every frame of a slide is what made swipes
+// stutter on iPhone.
+function tcPagingOn(on){document.documentElement.classList.toggle('tc-paging',Boolean(on));}
+// Pages only slide: a plain translate is something the phone can move
+// without redrawing the page.
 function tcPaintPages(track,tx){
-  const w=track.clientWidth||1,sl=track.scrollLeft,still=Math.abs(tx)<.5;
-  [...track.children].forEach((panel,i)=>{
-    if(still){panel.style.transform='';panel.style.opacity='';return;}
-    // The page leaving dims and sinks back a touch as it goes.
-    const off=Math.min(1,Math.abs(i*w-sl+tx)/w);
-    panel.style.transform=`translate3d(${tx.toFixed(2)}px,0,0) scale(${(1-.035*off).toFixed(4)})`;
-    panel.style.opacity=(1-.6*off).toFixed(3);
-  });
+  const still=Math.abs(tx)<.5;
+  for(const panel of track.children){
+    if(still){if(panel.style.transform)panel.style.transform='';if(panel.style.opacity)panel.style.opacity='';continue;}
+    panel.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
+  }
+  tcPagingOn(!still||Boolean(tcPageDrag?.on));
 }
 function tcSettlePages(track,v){
   const st=tcPageState(track);st.spring?.stop();
   if(Math.abs(st.tx)<.5&&Math.abs(v)<8){st.tx=0;st.spring=null;tcPaintPages(track,0);return;}
   st.spring=tcSpring({from:st.tx,to:0,v,...TC_PAGE_SPRING,
     onUpdate:x=>{if(!track.isConnected){st.spring?.stop();return;}st.tx=x;tcPaintPages(track,x);},
-    onDone:()=>{st.spring=null;}});
+    onDone:()=>{st.spring=null;if(!tcPageDrag?.on)tcPagingOn(false);}});
 }
 // Replaces restyle.js's fixed-length turn. Called after the app's own tab
 // handler; also how a released drag turns the page.
@@ -14721,7 +14728,7 @@ document.addEventListener('touchmove',event=>{
     if(Math.hypot(dx,dy)<10)return;
     if(Math.abs(dx)<=Math.abs(dy)*1.2){tcPageDrag=null;if(d.caught)tcSettlePages(d.track,0);return;}
     // Committed to a sideways drag: track from here so nothing jumps.
-    d.on=true;d.x0=t.clientX;d.startX=t.clientX;
+    d.on=true;d.x0=t.clientX;d.startX=t.clientX;tcPagingOn(true);
   }
   d.lastX=t.clientX;d.hist.push({x:t.clientX,t:performance.now()});if(d.hist.length>12)d.hist.shift();
   if(tcStill())return;
@@ -14738,6 +14745,7 @@ function tcReleasePage(event,cancelled){
   tcPageDrag=null;
   if(!d.track.isConnected)return;
   if(!d.on){if(d.caught)tcSettlePages(d.track,0);return;}
+  tcPagingOn(false);
   tcSuppressClickUntil=performance.now()+400;
   const st=tcPageState(d.track),w=d.track.clientWidth||1,buttons=[...(tcPagingTabs(d.track)?.querySelectorAll('button')||[])];
   const v=cancelled?0:tcReleaseVelocity(d.hist,'x'),index=Math.round(d.track.scrollLeft/w);
@@ -14856,6 +14864,39 @@ document.addEventListener('click',event=>{
   if((typeof pending!=='undefined'&&pending)||(typeof tcWorldClearBusy!=='undefined'&&tcWorldClearBusy&&btn.matches('.tc-world-clear-btn')))return;
   tcHaptic();
 },true);
+
+/* 4. Frame-rate readout (Settings: Frame rate). A small corner badge with the
+   current frame rate and the last swipe's average and worst frame, so swipes
+   can be checked on the phone itself. Off by default; costs nothing when off. */
+const tcFps=(()=>{
+  let raf=0,last=0,frames=[],swipe=null,lastSwipe='';
+  const loop=now=>{
+    if(!tcPrefs?.fps){stop();return;}
+    const dt=now-last;last=now;
+    if(dt>0&&dt<500){
+      frames.push(dt);
+      if(document.documentElement.classList.contains('tc-paging'))(swipe||(swipe=[])).push(dt);
+      else if(swipe){
+        if(swipe.length>3){const avg=1000/(swipe.reduce((a,b)=>a+b,0)/swipe.length);lastSwipe=`swipe ${Math.round(avg)} · worst ${Math.round(1000/Math.max(...swipe))}`;}
+        swipe=null;
+      }
+    }
+    if(frames.length>=20){
+      const avg=1000/(frames.reduce((a,b)=>a+b,0)/frames.length);frames=[];
+      const el=document.getElementById('tcFps');if(el)el.textContent=`${Math.round(avg)} fps${lastSwipe?` · ${lastSwipe}`:''}`;
+    }
+    raf=requestAnimationFrame(loop);
+  };
+  function start(){
+    if(raf)return;
+    if(!document.getElementById('tcFps')){const el=document.createElement('div');el.id='tcFps';el.setAttribute('aria-hidden','true');el.textContent='… fps';document.body.appendChild(el);}
+    last=performance.now();raf=requestAnimationFrame(loop);
+  }
+  function stop(){cancelAnimationFrame(raf);raf=0;document.getElementById('tcFps')?.remove();}
+  return {sync(){if(tcPrefs?.fps&&document.visibilityState==='visible')start();else stop();}};
+})();
+setInterval(()=>tcFps.sync(),800);
+document.addEventListener('visibilitychange',()=>tcFps.sync());
 /* --- End feel --- */
 
 </script>
@@ -16852,6 +16893,11 @@ html.tc-pref-still :is(#app,html) :is(button,.btn,a):not(.tc-grace-idle-button){
 html.tc-pref-still :is(#app,html) :is(button,.btn):not(.tc-grace-idle-button):not(:disabled):active{transition-duration:.04s!important}
 html.tc-pref-still :is(#app,html) :is(.tc-overlay,.tc-freeboss-overlay,.tc-strategy-overlay,.tc-comp-sheet-overlay,.tc-pick-sheet-wrap):not(.tc-sheet-instant):not(.tc-sheet-leaving){animation:tcFadeOnly .18s ease-out both!important}
 html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly .18s ease-out both!important}
+/* While a page slides (feel.js): no live blur on the bottom bar and no
+   endless animations inside the pages; both come back when it settles. */
+html.tc-paging .tc-bottom-nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,rgba(14,11,8,.95),rgba(5,5,4,.99) 32%)!important}
+html.tc-paging :is(.tc-encounter-track,.tc-sanctuary-track) *{animation-play-state:paused!important}
+#tcFps{position:fixed;z-index:3000;top:calc(env(safe-area-inset-top,0px) + 4px);right:8px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.72);color:#e8dcc0;font:600 11px/1.25 system-ui,-apple-system,sans-serif;letter-spacing:0;pointer-events:none;font-variant-numeric:tabular-nums}
 /* --- End feel and readability --- */
 </style>
 </body>
