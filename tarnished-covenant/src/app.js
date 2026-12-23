@@ -764,7 +764,7 @@ function newEncounter(state) {
   };
 }
 
-function initialRunState({ region, severity, includeDlc = false, playerNames = ['Tarnished One','Tarnished Two'], createdBy = 'Chase' }) {
+function initialRunState({ region, severity, includeDlc = false, playerNames = ['Tarnished One','Tarnished Two'], createdBy = 'Chase', carry = null }) {
   const base = {
     version: 2,
     phase: 'active',
@@ -782,6 +782,14 @@ function initialRunState({ region, severity, includeDlc = false, playerNames = [
     lastAction: `${createdBy} started the Covenant.`,
     updatedAt: new Date().toISOString()
   };
+  // Region travel passes the run's history so the first encounter is rolled
+  // against what's really been beaten and cleared. Without it a region whose
+  // own weapons are gated behind its bosses (Dragon's Pit + Jagged Peak) can't
+  // arm two players and travel fails.
+  if (carry) {
+    base.history = Array.isArray(carry.history) ? [...carry.history] : [];
+    base.clearedRegions = Array.isArray(carry.clearedRegions) ? [...carry.clearedRegions] : [];
+  }
   base.current = newEncounter(base);
   return base;
 }
@@ -1237,7 +1245,8 @@ function startNextRegion(state, actor, region, severity = state.severity) {
     severity,
     includeDlc: Boolean(state.includeDlc),
     playerNames: state.playerNames || ['Tarnished One','Tarnished Two'],
-    createdBy: state.createdBy || actor
+    createdBy: state.createdBy || actor,
+    carry: { history: state.history || [], clearedRegions: state.clearedRegions || [] }
   });
   // Character builds belong to the run, not the region. Copy before Build Lab
   // normalization can replace a missing build with level-one defaults.
@@ -5391,7 +5400,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/side-quests.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261223-v2.10';
+const TC_BUILD_ID='20261223-v2.10.1';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
