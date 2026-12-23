@@ -12,19 +12,24 @@ app.run(`
 const has=(expr,re,msg)=>assert.match(app.run(expr),re,msg);
 const lacks=(expr,re,msg)=>assert.doesNotMatch(app.run(expr),re,msg);
 
-// Offers: a spread with the middle card face up, the others as side cards.
+// Offers: all three cards in one sideways deal, the middle one in focus.
 app.run(`tcQuestFocus=null;var board=tcQuestBoardMarkup(s);`);
 has('board',/Draw a Writ/);
-assert.equal((app.run('board').match(/class="tc-tarot-side /g)||[]).length,2,'two cards peek behind the face-up one');
-has('board',new RegExp(`data-quest-take="${app.run('offers[1].id')}"`),'the middle offer is face up by default');
-assert.equal((app.run('board').match(/data-quest-focus=/g)||[]).length,5,'two side cards and three buttons turn cards over');
+has('board',/data-quest-deal/);
+assert.equal((app.run('board').match(/data-quest-card=/g)||[]).length,3,'every offer is its own card in the deal');
+assert.equal((app.run('board').match(/data-quest-take=/g)||[]).length,3,'each card can be taken');
+lacks('board',/tc-tarot-side/,'no side cards behind any more');
+has('board',new RegExp(`data-quest-focus="${app.run('offers[1].id')}" aria-pressed="true"`),'the middle offer is in focus by default');
 app.run(`tcQuestFocus=offers[2].id;var board2=tcQuestBoardMarkup(s);`);
-has('board2',new RegExp(`data-quest-take="${app.run('offers[2].id')}"`),'focusing a card turns it face up');
+has('board2',new RegExp(`data-quest-focus="${app.run('offers[2].id')}" aria-pressed="true"`),'focus follows the card turned to');
 has('board2',/Accept the Ordeal/);
-has('board2',/tc-quest-steps/,'an Ordeal with steps lists them on the card');
+has('board2',/<details class="tc-tarot-steps"><summary>What it takes · \d+<\/summary><ul class="tc-quest-steps">/,'a dealt Ordeal folds its steps away');
 app.run(`tcQuestFocus='no-such-card';`);
-has('tcQuestBoardMarkup(s)',new RegExp(`data-quest-take="${app.run('offers[1].id')}"`),'a stale focus falls back to the middle card');
+has('tcQuestBoardMarkup(s)',new RegExp(`data-quest-focus="${app.run('offers[1].id')}" aria-pressed="true"`),'a stale focus falls back to the middle card');
 has('tcQuestBoardMarkup(s)',/Reshuffle the deck/);
+app.run(`var heldO=tcBuildTakeQuest(s,'chase',offers[2].id,'Chase');`);
+has('tcQuestBoardMarkup(heldO)',/<\/div>\s*<ul class="tc-quest-steps">|<p class="tc-quest-task">[^<]*<\/p><ul class="tc-quest-steps">/,'the held card shows its steps open');
+lacks('tcQuestBoardMarkup(heldO)',/tc-tarot-steps/);
 
 // Holding a card: Fulfilled and Cast aside, the partner as a tag.
 app.run(`var t=tcBuildTakeQuest(s,'chase',offers[1].id,'Chase');var m=tcBuildTakeQuest(t,'morgan',tcQuestOffers(t,'morgan')[0].id,'Morgan');`);
