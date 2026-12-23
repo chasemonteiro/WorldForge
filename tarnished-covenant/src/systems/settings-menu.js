@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.9.1';
+const TC_VERSION='2.9.2';
 const TC_WHATS_NEW=[
+  ['2.9.2: Swipes are iPhone swipes','Grace and Encounter pages now scroll the way the rest of your phone does: iPhone itself moves them, with its own momentum and bounce, at your screen’s full speed. Still one page per swipe; a small nudge settles back. Swiping across the Progress road turns the page too.'],
   ['2.9.1: Lighter swipes','Pages now only slide when you swipe: no dimming or shrinking. While a page moves, the bottom bar stops blurring and the flames and embers inside the pages hold still, so the phone has less to redraw. Settings → Frame rate shows the frame rate in the top corner, with the last swipe’s average and worst.'],
   ['2.9: It moves with your finger','Swipe between Grace and Encounter pages and the page follows your finger; a quick flick turns it, a slow nudge springs back. Pull a sliding sheet down to close it. On iPhone, a light tick when you record a world clear, break the reward seal or trigger Chaos. Small grey text is easier to read, closing things is quicker, and Reduce motion keeps short fades instead of cutting everything.'],
   ['2.8.2: Charo’s Hidden Grave waits for the Dragon-Man','Death Rite Bird, Lamenter and Tibia Mariner in Cerulean Coast live in Charo’s Hidden Grave, which you can only reach past the Ancient Dragon-Man in Dragon’s Pit. They are no longer dealt until he is beaten. The rest of Cerulean Coast deals as before.'],
@@ -164,7 +165,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: lighter swipes.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: swipes are iPhone swipes.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">

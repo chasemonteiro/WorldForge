@@ -1,4 +1,4 @@
-/* --- Feel: finger-tracked pages, draggable sheets, haptic ticks ---
+/* --- Feel: native page scrolling, draggable sheets, haptic ticks ---
    Presentation only: no state, storage or save behaviour changes. Every page
    change still goes through the tab buttons and every sheet still closes
    through its own close button, so the app's logic sees exactly what it saw
@@ -45,102 +45,26 @@ document.addEventListener('click',event=>{
   if(event.isTrusted&&performance.now()<tcSuppressClickUntil){event.preventDefault();event.stopPropagation();tcSuppressClickUntil=0;}
 },true);
 
-/* 1. Pages (Grace and Encounter). The track's scroll position stays the
-   app's page index; the panels ride on a transform offset (tx) on top of it,
-   which is what the finger and the spring move. */
-const TC_PAGE_SPRING={damping:1,response:.36};
-const tcPageState=track=>track.__tcPage||(track.__tcPage={tx:0,spring:null});
-// While a page is moving, the bottom bar's blur and the endless animations
-// inside the pages pause (CSS: html.tc-paging). Re-blurring the bar and
-// redrawing a live flame on every frame of a slide is what made swipes
-// stutter on iPhone.
-function tcPagingOn(on){document.documentElement.classList.toggle('tc-paging',Boolean(on));}
-// Pages only slide: a plain translate is something the phone can move
-// without redrawing the page.
-function tcPaintPages(track,tx){
-  const still=Math.abs(tx)<.5;
-  for(const panel of track.children){
-    if(still){if(panel.style.transform)panel.style.transform='';if(panel.style.opacity)panel.style.opacity='';continue;}
-    panel.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
-  }
-  tcPagingOn(!still||Boolean(tcPageDrag?.on));
-}
-function tcSettlePages(track,v){
-  const st=tcPageState(track);st.spring?.stop();
-  if(Math.abs(st.tx)<.5&&Math.abs(v)<8){st.tx=0;st.spring=null;tcPaintPages(track,0);return;}
-  st.spring=tcSpring({from:st.tx,to:0,v,...TC_PAGE_SPRING,
-    onUpdate:x=>{if(!track.isConnected){st.spring?.stop();return;}st.tx=x;tcPaintPages(track,x);},
-    onDone:()=>{st.spring=null;if(!tcPageDrag?.on)tcPagingOn(false);}});
-}
-// Replaces restyle.js's fixed-length turn. Called after the app's own tab
-// handler; also how a released drag turns the page.
+/* 1. Pages (Grace and Encounter) scroll natively: the tracks are horizontal
+   scroll-snap containers (theme.css), so iPhone does the finger tracking,
+   momentum and edge bounce itself, at the screen's full refresh rate. A tab
+   tap scrolls smoothly to its page. The app's own scroll listener still
+   sets the page index once the scroll settles. (2.9 and 2.9.1 animated the
+   pages from script, capped at 60 fps; it never felt like iPhone scrolling.) */
 tcAnimateTrackTo=function(track,index){
   if(!track)return;
-  const st=tcPageState(track),w=track.clientWidth||1,target=Math.max(0,index)*w,dist=target-track.scrollLeft;
-  const fling=track.__tcFlingV||0;track.__tcFlingV=0;
-  (track.__tcFlip||[]).forEach(anim=>{try{anim.cancel();}catch(_){}});track.__tcFlip=null;
-  track.scrollLeft=target;track.dispatchEvent(new Event('scroll'));
-  if(tcStill()){
-    st.spring?.stop();st.spring=null;st.tx=0;tcPaintPages(track,0);
-    if(Math.abs(dist)>=1)track.children[Math.round(target/w)]?.animate?.([{opacity:.3},{opacity:1}],{duration:160,easing:'ease-out'});
-    return;
-  }
-  // Keep every panel exactly where it is on screen, then let it settle.
-  const v=fling||(st.spring?st.spring.velocity:0);st.spring?.stop();st.spring=null;
-  st.tx+=dist;tcPaintPages(track,st.tx);tcSettlePages(track,v);
+  const left=Math.max(0,index)*(track.clientWidth||1);
+  if(Math.abs(track.scrollLeft-left)<1)return;
+  track.scrollTo({left,behavior:tcStill()?'auto':'smooth'});
 };
-let tcPageDrag=null;
-// Touch events rather than pointer events: inside a page that scrolls on its
-// own, Safari may claim a sideways pan and cancel pointer events, but touch
-// events keep coming.
-document.addEventListener('touchstart',event=>{
-  tcPageDrag=null;
-  if(event.touches.length!==1)return;
-  const track=event.target.closest?.('.tc-encounter-track,.tc-sanctuary-track');
-  if(!track||event.target.closest('input,select,textarea,[data-no-swipe]'))return;
-  const st=tcPageState(track),caught=Boolean(st.spring),t=event.touches[0];
-  // Touching a moving page catches it where it is.
-  st.spring?.stop();st.spring=null;
-  tcPageDrag={track,id:t.identifier,x0:t.clientX,y0:t.clientY,tx0:st.tx,on:false,caught,hist:[]};
+// Marks a page as moving, for the frame-rate readout's swipe figures.
+let tcPagingTimer=0;
+function tcPagingOn(on){document.documentElement.classList.toggle('tc-paging',Boolean(on));}
+document.addEventListener('scroll',event=>{
+  if(!event.target?.matches?.('.tc-encounter-track,.tc-sanctuary-track'))return;
+  if(!tcPagingTimer)tcPagingOn(true);
+  clearTimeout(tcPagingTimer);tcPagingTimer=setTimeout(()=>{tcPagingTimer=0;tcPagingOn(false);},140);
 },{capture:true,passive:true});
-document.addEventListener('touchmove',event=>{
-  const d=tcPageDrag;if(!d)return;
-  const t=[...event.touches].find(x=>x.identifier===d.id);if(!t)return;
-  if(!d.track.isConnected){tcPageDrag=null;return;}
-  const dx=t.clientX-d.x0,dy=t.clientY-d.y0;
-  if(!d.on){
-    if(Math.hypot(dx,dy)<10)return;
-    if(Math.abs(dx)<=Math.abs(dy)*1.2){tcPageDrag=null;if(d.caught)tcSettlePages(d.track,0);return;}
-    // Committed to a sideways drag: track from here so nothing jumps.
-    d.on=true;d.x0=t.clientX;d.startX=t.clientX;tcPagingOn(true);
-  }
-  d.lastX=t.clientX;d.hist.push({x:t.clientX,t:performance.now()});if(d.hist.length>12)d.hist.shift();
-  if(tcStill())return;
-  const st=tcPageState(d.track),w=d.track.clientWidth||1,count=tcPagingTabs(d.track)?.querySelectorAll('button').length||1;
-  const index=Math.round(d.track.scrollLeft/w);
-  let tx=d.tx0+(t.clientX-d.x0);
-  if(index<=0&&tx>0)tx=tcRubber(tx,w);
-  if(index>=count-1&&tx<0)tx=-tcRubber(-tx,w);
-  st.tx=tx;tcPaintPages(d.track,tx);
-},{capture:true,passive:true});
-function tcReleasePage(event,cancelled){
-  const d=tcPageDrag;if(!d)return;
-  if(![...event.changedTouches].some(x=>x.identifier===d.id))return;
-  tcPageDrag=null;
-  if(!d.track.isConnected)return;
-  if(!d.on){if(d.caught)tcSettlePages(d.track,0);return;}
-  tcPagingOn(false);
-  tcSuppressClickUntil=performance.now()+400;
-  const st=tcPageState(d.track),w=d.track.clientWidth||1,buttons=[...(tcPagingTabs(d.track)?.querySelectorAll('button')||[])];
-  const v=cancelled?0:tcReleaseVelocity(d.hist,'x'),index=Math.round(d.track.scrollLeft/w);
-  // Under reduced motion the page did not follow the finger; judge the swipe itself.
-  const moved=tcStill()?((d.lastX??d.x0)-d.x0):st.tx,projected=moved+tcProject(v);
-  const dir=projected<-w/2?1:projected>w/2?-1:0,next=index+dir;
-  if(dir&&next>=0&&next<buttons.length){d.track.__tcFlingV=v;buttons[next].click();return;}
-  tcSettlePages(d.track,v);
-}
-document.addEventListener('touchend',event=>tcReleasePage(event,false),true);
-document.addEventListener('touchcancel',event=>tcReleasePage(event,true),true);
 
 /* 2. Bottom sheets: drag down to close. Only sheets with their own close
    button; closing is that button's click, after the sheet has gone. */
@@ -178,7 +102,7 @@ document.addEventListener('touchstart',event=>{
   const t=event.touches[0];
   tcSheetDrag={sheet,wrap,close,x0:t.clientX,y0:t.clientY,on:false,ty0:0,h:sheet.offsetHeight||1,dim:.8,hist:[{y:t.clientY,t:performance.now()}]};
 },{capture:true,passive:true});
-document.addEventListener('touchmove',event=>{
+function tcSheetMove(event){
   const s=tcSheetDrag;if(!s)return;
   const t=event.touches[0],dx=t.clientX-s.x0,dy=t.clientY-s.y0;
   if(!s.on){
@@ -199,7 +123,17 @@ document.addEventListener('touchmove',event=>{
   let ty=s.ty0+(t.clientY-s.y0);
   if(ty<0)ty=-tcRubber(-ty,s.h);  // pulling up past the top meets resistance
   s.ty=ty;tcPaintSheet(s,ty);
-},{capture:true,passive:false});
+}
+// The blocking (non-passive) touchmove listener sits on the sheets only. One
+// on the whole document would make iPhone check with the script before every
+// scroll anywhere in the app, page swipes included.
+function tcBindSheetDrag(){
+  document.querySelectorAll('.tc-overlay:not([data-tc-drag]),.tc-pick-sheet-wrap:not([data-tc-drag])').forEach(wrap=>{
+    wrap.dataset.tcDrag='1';wrap.addEventListener('touchmove',tcSheetMove,{passive:false});
+  });
+}
+tcBindSheetDrag();
+tcWatchBody(()=>tcBindSheetDrag());
 function tcReleaseSheet(event,cancelled){
   const s=tcSheetDrag;tcSheetDrag=null;if(!s||!s.on)return;
   tcSuppressClickUntil=performance.now()+400;

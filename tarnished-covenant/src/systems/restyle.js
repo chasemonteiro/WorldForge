@@ -93,12 +93,9 @@ renderLedger=function(){
   tcRenderLedgerBeforeRestyle();
   try{tcEnhanceBoonGrid();}catch(error){console.warn('Boon grid presentation skipped',error);}
 };
-/* Swipe paging for the Grace and Encounter screens. The tracks never pan
-   under the finger (CSS: touch-action:pan-y, horizontal overflow hidden, no
-   native snapping). A sideways swipe turns exactly one page by pressing the
-   neighbouring tab, so index, tab state and saving follow the existing path.
-   The page turn itself is animated here frame by frame, because iOS Safari
-   does not reliably run smooth scrollTo on a container it cannot pan. */
+/* Paging for the Grace and Encounter screens. The tracks scroll natively
+   with scroll-snap (theme.css); feel.js replaces tcAnimateTrackTo with a
+   smooth native scroll for tab taps. */
 function tcPagingTabs(track){return track?.parentElement?.querySelector('.tc-encounter-tabs,.tc-sanctuary-tabs')||null;}
 function tcAnimateTrackTo(track,index){
   if(!track)return;
