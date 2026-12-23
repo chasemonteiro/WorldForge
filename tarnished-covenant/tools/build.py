@@ -40,7 +40,12 @@ def outputs():
     regional='const SHEET_WEAPON_POOLS='+compact(pools)+';\nconst SHEET_BOSS_POOLS='+compact(json.loads((APP/'data/boss-pools.json').read_text()))+';'
     acquisition=re.sub(r'\{\{gate:([^}]+)\}\}',gate,layout)
     kit=json.loads((APP/'data/kit.json').read_text());kit.pop('note',None)
-    includes={'generated/regional-pools.js':regional,'generated/acquisition-gates.js':acquisition,'generated/kit-pool.js':'const TC_KIT_POOL='+compact(kit)+';'}
+    quests=json.loads((APP/'data/quests.json').read_text());quests.pop('note',None)
+    ids=[q['id'] for q in quests['quests']]
+    assert len(ids)==len(set(ids)),'Duplicate side-quest id'
+    assert all(q['region'] in json.loads((APP/'data/boss-pools.json').read_text()) for q in quests['quests']),'Side quest in an unknown region'
+    assert all(q['tier'] in ('errand','labor','ordeal') for q in quests['quests']),'Unknown side-quest tier'
+    includes={'generated/regional-pools.js':regional,'generated/acquisition-gates.js':acquisition,'generated/kit-pool.js':'const TC_KIT_POOL='+compact(kit)+';','generated/quests.js':'const TC_QUESTS='+compact(quests)+';'}
     def expand(text,chain=()):
         def replace(m):
             key=m[1]

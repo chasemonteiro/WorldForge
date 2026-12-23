@@ -250,6 +250,7 @@ regions['The Erdtree'] = {
 
 {{generated/regional-pools.js}}
 {{generated/kit-pool.js}}
+{{generated/quests.js}}
 
 // Spreadsheet-backed regional pools.
 const ORIGINAL_WEAPON_CATALOG = new Map();
@@ -3050,13 +3051,13 @@ function tcEnhanceSanctuaryPanels(){
   const screen=app.querySelector('.tc-screen');if(!screen||screen.querySelector('#complete')||screen.classList.contains('tc-sanctuary-shell'))return;
   const top=screen.querySelector('.tc-topline'),rune=screen.querySelector('.tc-rune'),title=screen.querySelector('.tc-title'),subtitle=screen.querySelector('.tc-subtitle'),art=screen.querySelector('.tc-grace-art'),hub=screen.querySelector('.tc-hub-grid'),forge=screen.querySelector('.tc-forge-notice,.tc-forge-favor'),code=screen.querySelector('.tc-code-row'),quick=screen.querySelector('.tc-quick');
   if(!top||!title||!hub)return;screen.classList.add('tc-sanctuary-shell');
-  const tabs=document.createElement('div');tabs.className='tc-sanctuary-tabs';['Grace','Progress','Covenant'].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;if(i===tcSanctuaryPanelIndex)b.classList.add('active');tabs.appendChild(b);});top.after(tabs);
+  const tabs=document.createElement('div');tabs.className='tc-sanctuary-tabs';['Grace','Progress','Covenant','Quests'].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;if(i===tcSanctuaryPanelIndex)b.classList.add('active');tabs.appendChild(b);});top.after(tabs);
   const track=document.createElement('div');track.className='tc-sanctuary-track';
   const graceNodes=[rune,title,subtitle,art],progressNodes=[hub],covenantNodes=[forge,code,quick];
   const claimed=new Set([top,tabs,rune,title,subtitle,art,hub,forge,code,quick].filter(Boolean));[...screen.children].forEach(node=>{if(!claimed.has(node)&&node!==track)covenantNodes.push(node);});
-  track.append(tcMakePanel('tc-sanctuary-panel','At the Grace','grace',graceNodes),tcMakePanel('tc-sanctuary-panel','Run Progress','progress',progressNodes),tcMakePanel('tc-sanctuary-panel','Covenant Office','covenant',covenantNodes));tabs.after(track);
+  track.append(tcMakePanel('tc-sanctuary-panel','At the Grace','grace',graceNodes),tcMakePanel('tc-sanctuary-panel','Run Progress','progress',progressNodes),tcMakePanel('tc-sanctuary-panel','Covenant Office','covenant',covenantNodes),tcMakePanel('tc-sanctuary-panel','Side Quests','quests',[]));tabs.after(track);
   const hint=document.createElement('div');hint.className='tc-sanctuary-hint';hint.textContent='Swipe between Site of Grace panels';track.after(hint);
-  tcWirePanelTrack(track,tabs,3,()=>tcSanctuaryPanelIndex,i=>{tcSanctuaryPanelIndex=i;});
+  tcWirePanelTrack(track,tabs,4,()=>tcSanctuaryPanelIndex,i=>{tcSanctuaryPanelIndex=i;});
 }
 const tcRenderSanctuaryBeforeIA=renderSanctuary;renderSanctuary=function(){tcRenderSanctuaryBeforeIA();tcEnhanceSanctuaryPanels();};
 
@@ -5387,9 +5388,10 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/solo-mode.js}}
 {{src/systems/run-delete.js}}
 {{src/systems/undo.js}}
+{{src/systems/side-quests.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261223-v2.9.2';
+const TC_BUILD_ID='20261223-v2.10';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);

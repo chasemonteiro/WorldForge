@@ -1,0 +1,430 @@
+{
+ "note": "Side quests, drafted in claude/side-quests-drafts.md. Never rename an id: finished quests are stored by id in saves.",
+ "quests": [
+  {
+   "id": "CC-E1",
+   "region": "Cerulean Coast · DLC",
+   "tier": "errand",
+   "title": "Every Light on the Shore",
+   "task": "Touch the Cerulean Coast, Cerulean Coast Cross, Cerulean Coast West and Finger Ruins of Rhia graces."
+  },
+  {
+   "id": "CC-E2",
+   "region": "Cerulean Coast · DLC",
+   "tier": "errand",
+   "title": "Wet Boots",
+   "task": "Loot all four corpses in the gravestone lake east of the Cerulean Coast West grace: Lost Ashes of War, Spiritgrave Stone, Shadow Realm Rune [3] and String. On foot.",
+   "failIf": "you call Torrent before all four are taken."
+  },
+  {
+   "id": "CC-E3",
+   "region": "Cerulean Coast · DLC",
+   "tier": "errand",
+   "title": "Coffin Climber",
+   "task": "Reach the Great Grave Glovewort on the giant coffin you climb from the west end of the beach before the Rhia Ruins.",
+   "failIf": "you die on the coffin."
+  },
+  {
+   "id": "CC-E4",
+   "region": "Cerulean Coast · DLC",
+   "tier": "errand",
+   "title": "Pot Shopping",
+   "task": "Kill the troll on the path southwest to the fissure, by the pile of hefty pots before the giant coffin, and take its Hefty Cracked Pot."
+  },
+  {
+   "id": "CC-L1",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "Under the Dragon's Nose",
+   "task": "Take the Smithing Stone [7] from the corpse the Ghostflame Dragon guards, by the northern grafted gravestone in its lake. Get it and get out.",
+   "failIf": "you damage the dragon. It's in your boss pool."
+  },
+  {
+   "id": "CC-L2",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "Shipwreck Census",
+   "task": "Reach the crashed ship on the beach past the ravine from Cerulean Coast West, where Marigga keeps court. Touch the ship and make it back to the grace.",
+   "failIf": "Marigga joins the fight."
+  },
+  {
+   "id": "CC-L3",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "Lily Walk",
+   "task": "In Charo's Hidden Grave, walk the length of the Tibia Mariner's lily river, up to the second waterfall from the east, without frightening him. Frightened, he teleports up the waterfall and summons a Royal Revenant.",
+   "failIf": "he summons."
+  },
+  {
+   "id": "CC-L4",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "Borrowed Steel",
+   "task": "Kill the hippopotamus in the pond southwest of Charo's gravebird lake, using your partner's assigned weapon instead of yours. It drops a Scadutree Fragment."
+  },
+  {
+   "id": "CC-L5",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "The Gaol's Secret",
+   "task": "In Lamenter's Gaol, find the Lamenting Visage. It's in the room on the far side of the collapsing floor: fall through, then take the stairs to the first door on the right. Leave without opening the boss door."
+  },
+  {
+   "id": "CC-L6",
+   "region": "Cerulean Coast · DLC",
+   "tier": "labor",
+   "title": "Down the Hole",
+   "task": "Descend the massive fissure on the southern peninsula. Take the Shadow Realm Rune [1] a few drops down and the Deep-Purple Lily near the bottom, then reach The Fissure grace.",
+   "failIf": "you die on the way down."
+  },
+  {
+   "id": "CC-O1",
+   "region": "Cerulean Coast · DLC",
+   "tier": "ordeal",
+   "title": "Rancor, Homemade",
+   "task": "Craft a Hefty Rancor Pot from what this coast gives you, and kill a Gravebird with it. That takes:",
+   "steps": [
+    "Greater Potentate's Cookbook [14], on wooden boards in the far southwest corner of the gravebird lake",
+    "3 Whiteflesh Mushrooms (one corpse on the path southwest to the fissure, downhill from the giant coffin and hefty pots)",
+    "2 Ghostflame Blooms (one corpse in the hippo pond southwest of the gravebird lake)",
+    "a Hefty Cracked Pot (the troll from CC-E4)"
+   ],
+   "failIf": "you craft with materials brought from outside the region.",
+   "unconfirmed": "whether the region alone has 3 mushrooms and 2 blooms. If not, allow bringing your own."
+  },
+  {
+   "id": "CC-O2",
+   "region": "Cerulean Coast · DLC",
+   "tier": "ordeal",
+   "title": "The Forge Walks",
+   "task": "Bring down the iron-legged Furnace Golem in the far west of Charo's Hidden Grave. Topple it, then finish it with Hefty Fire Pots or Hefty Furnace Pots thrown from above. It drops the Glovewort Crystal Tear and a Furnace Visage.",
+   "failIf": "you use spirit ashes."
+  },
+  {
+   "id": "CC-O3",
+   "region": "Cerulean Coast · DLC",
+   "tier": "ordeal",
+   "title": "Both Keys",
+   "task": "In Lamenter's Gaol, take: Then leave without opening the boss door, with no deaths.",
+   "steps": [
+    "the Gaol Upper Level Key (chest, second cell on the right after turning left before the first locked door)",
+    "the Gaol Lower Level Key (chest, southeast corner of the cavern with the living jar warriors)",
+    "the Clarifying Horn Charm +2 (by the closed grate at the north end of the blood cave)"
+   ]
+  },
+  {
+   "id": "AW-E1",
+   "region": "Abyssal Woods · DLC",
+   "tier": "errand",
+   "title": "Ravine Run",
+   "task": "Loot both corpses in front of the trees in the ravine north of the Abyssal Woods grace: a Scadutree Fragment by the west edge, and Clarifying Cured Meat with a Smithing Stone [7] by the north edge."
+  },
+  {
+   "id": "AW-E2",
+   "region": "Abyssal Woods · DLC",
+   "tier": "errand",
+   "title": "Abandoned Church",
+   "task": "Take the Scadutree Fragment in front of the statue pedestal in the Abandoned Church and the Frenzyflame Perfume Bottle in its north wing."
+  },
+  {
+   "id": "AW-E3",
+   "region": "Abyssal Woods · DLC",
+   "tier": "errand",
+   "title": "The Mad Craftsman's Notes",
+   "task": "Collect Mad Craftsman's Cookbooks [1] and [2]. [1] is at the top of the hill behind the left waterfalls at Divided Falls. [2] is on the hill north of Midra's Manse, behind the large tree on the east edge."
+  },
+  {
+   "id": "AW-L1",
+   "region": "Abyssal Woods · DLC",
+   "tier": "labor",
+   "title": "Lights Out",
+   "task": "Kill all three Winter-Lanterns on the northwest patrol route, west of the Abyssal Woods grace (each drops a Swollen Grape).",
+   "failIf": "you die."
+  },
+  {
+   "id": "AW-L2",
+   "region": "Abyssal Woods · DLC",
+   "tier": "labor",
+   "title": "Through the Gloom",
+   "task": "Cross the low-visibility southwest Winter-Lantern patrol route and take the Clarifying Boluses on its south edge.",
+   "failIf": "the Winter-Lantern there notices you."
+  },
+  {
+   "id": "AW-L3",
+   "region": "Abyssal Woods · DLC",
+   "tier": "labor",
+   "title": "A Hand in Madness",
+   "task": "Kill the Madding Hand on the Woodland Trail, south of the grace.",
+   "failIf": "you go mad."
+  },
+  {
+   "id": "AW-L4",
+   "region": "Abyssal Woods · DLC",
+   "tier": "labor",
+   "title": "Behind the Paintings",
+   "task": "In Midra's Manse, find the Torn Diary Page behind the first illusory wall painting, then Mad Craftsman's Cookbook [3] in the rat-filled room you reach by jumping from the rafters before the bridge to the library.",
+   "failIf": "you open the door to Midra."
+  },
+  {
+   "id": "AW-O1",
+   "region": "Abyssal Woods · DLC",
+   "tier": "ordeal",
+   "title": "Every Lantern",
+   "task": "Kill every Winter-Lantern in the Woods: three on the northwest route, one on the southwest route, two on the southeast route.",
+   "failIf": "you die or go mad."
+  },
+  {
+   "id": "AW-O2",
+   "region": "Abyssal Woods · DLC",
+   "tier": "ordeal",
+   "title": "Nanaya's Chair",
+   "task": "Reach Nanaya in Midra's Manse and take her torch. Use the lever hidden behind the second illusory painting, then cross the upper level of the library to the balcony where she sits.",
+   "failIf": "you die on the way."
+  },
+  {
+   "id": "AW-O3",
+   "region": "Abyssal Woods · DLC",
+   "tier": "ordeal",
+   "title": "Chandelier",
+   "task": "Take both of the Manse's Revered Spirit Ashes: one on a chandelier, reached by jumping north from the Second Floor Chamber grace, and one from the fat inquisitor in the library.",
+   "failIf": "you die."
+  },
+  {
+   "id": "RA-E1",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "errand",
+   "title": "The Dog's Dinner",
+   "task": "In the muddy pond by the cliffside north of the Ancient Ruins Base grace, take the Sanguine Amaryllis from the corpse in the middle, and the Smithing Stone [7] and Sacred Bloody Flesh from the corpse a dog is eating."
+  },
+  {
+   "id": "RA-E2",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "errand",
+   "title": "Cross Message",
+   "task": "At Miquella's Cross by the East Ruins grace, take the Scadutree Fragment and the Ancient Ruins Cross Message."
+  },
+  {
+   "id": "RA-E3",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "errand",
+   "title": "The Shrine Above Temple Town",
+   "task": "Get into the blocked-off building in Temple Town Ruins through the broken wall to the south and reach the shrine chest on its upper level (Two-Handed Sword Talisman)."
+  },
+  {
+   "id": "RA-E4",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "errand",
+   "title": "The Gazebo",
+   "task": "Take the Revered Spirit Ash from the large withered corpse in the gazebo in the West Ruins second-story courtyard."
+  },
+  {
+   "id": "RA-L1",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "labor",
+   "title": "Night Light",
+   "task": "At night, take the Larval Tear from the glowing spiritgraves south of Rugalea's area. From the Ravine North grace, go west down Scorpion River along the north edge.",
+   "failIf": "Rugalea notices you. She's in your boss pool."
+  },
+  {
+   "id": "RA-L2",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "labor",
+   "title": "Taylew's Forge",
+   "task": "Reach the altar at the end of Taylew's Ruined Forge and take Taylew the Golem Smith, working the lava intake to get there.",
+   "failIf": "you die in the forge."
+  },
+  {
+   "id": "RA-L3",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "labor",
+   "title": "Under the Scorpion",
+   "task": "Take the Spider Scorpion Ashes from the corpse under the big hanging scorpion in the East Ruins caves. Drop carefully southwest from the Viaduct Minor Tower grace and head northwest into the cave.",
+   "failIf": "you take fall damage on the way down."
+  },
+  {
+   "id": "RA-L4",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "labor",
+   "title": "No Lock-On",
+   "task": "Kill the hippopotamus in the pond south of Viaduct Minor Tower (Scadutree Fragment) without locking on."
+  },
+  {
+   "id": "RA-L5",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "labor",
+   "title": "Huw's Altar",
+   "task": "In Scorpion River Catacombs, take Black Knight Captain Huw from the altar on the middle level of the room with the impaling blocks, then the Ancient Dragon Knight's Cookbook [2] chest near the end.",
+   "failIf": "you open the boss door. The Death Knight is in your boss pool."
+  },
+  {
+   "id": "RA-O1",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "ordeal",
+   "title": "Every Runebear at Once",
+   "task": "In the forest north of Scorpion River, runebears guard a pile of boulders with a Beast Blood, a Lump of Flesh and a Throwing Dagger on top. Get every runebear there angry, grab all three while they're chasing you, and make it back to the Ravine North grace.",
+   "failIf": "you die, or Rugalea joins in (her area is just southwest).",
+   "unconfirmed": "how many runebears guard the pile."
+  },
+  {
+   "id": "RA-O2",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "ordeal",
+   "title": "Crucible Devonia",
+   "task": "Defeat Crucible Knight Devonia, standing on the ruins by the East Ruins grace, with your assigned weapon only.",
+   "failIf": "you use spirit ashes."
+  },
+  {
+   "id": "RA-O3",
+   "region": "Ancient Ruins of Rauh · DLC",
+   "tier": "ordeal",
+   "title": "Bud and Blossom",
+   "task": "On the far north cliffside of the West Ruins, past the building northwest of the spiritspring courtyard, take Aspects of the Crucible: Bloom from the corpse the Miranda Blossom guards. Kill the Blossom first.",
+   "failIf": "you're put to sleep.",
+   "unconfirmed": "that the guard is a Miranda Blossom you can kill, not a sprout patch."
+  },
+  {
+   "id": "JP-E1",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "errand",
+   "title": "Harpoon Salvage",
+   "task": "Take all three Dragon Communion Harpoons from the wing of the colossal dragon west of the Grand Altar of Dragon Communion."
+  },
+  {
+   "id": "JP-E2",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "errand",
+   "title": "The Ruined Tower",
+   "task": "Take Igon's Cookbook [1] from inside the ruined tower south of the Grand Altar."
+  },
+  {
+   "id": "JP-E3",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "errand",
+   "title": "North Cliffside",
+   "task": "Take Greater Potentate's Cookbook [6] on the north cliffside before the spiritspring up to the Foot of the Jagged Peak grace."
+  },
+  {
+   "id": "JP-L1",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "labor",
+   "title": "The Wyrm Upstairs",
+   "task": "In Dragon's Pit, kill the magma wyrm up the stairs north of the pit. It drops a Dragon Heart and an Ancient Dragon Smithing Stone.",
+   "failIf": "you die."
+  },
+  {
+   "id": "JP-L2",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "labor",
+   "title": "Domain of Dragons",
+   "task": "Find where the \"Domain of Dragons\" painting was painted and claim its reward (Rock Heart). The artist looks past the northwest cliffside between the first and second spiritsprings after the Jagged Peak Mountainside grace. Climb down from the second spiritspring."
+  },
+  {
+   "id": "JP-L3",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "labor",
+   "title": "Rolling Stone",
+   "task": "Take the Scadutree Fragment from under where the boulder starts rolling, on the climb before Senessax's lake.",
+   "failIf": "the boulder hits you."
+  },
+  {
+   "id": "JP-L4",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "labor",
+   "title": "Sludge Duty",
+   "task": "Take the Somber Ancient Dragon Smithing Stone north of the second spiritspring after the Jagged Peak Mountainside grace, guarded by red lightning sludges.",
+   "failIf": "their lightning hits you."
+  },
+  {
+   "id": "JP-O1",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "ordeal",
+   "title": "Hill of Dead Drakes",
+   "task": "At the top of the hill of dead drakes after the second spiritspring, clear every red lightning sludge and take the Ancient Dragon Smithing Stone they guard.",
+   "failIf": "you die."
+  },
+  {
+   "id": "JP-O2",
+   "region": "Dragon’s Pit + Jagged Peak · DLC",
+   "tier": "ordeal",
+   "title": "Don't Wake the Drakes",
+   "task": "Two drakes fight below where Igon watches. Get past them and take the Red Fulgurbloom two spiritsprings above.",
+   "failIf": "either drake turns on you. The Jagged Peak Drake is in your boss pool.",
+   "unconfirmed": "that you can get up the spiritsprings without pulling them."
+  },
+  {
+   "id": "EI-E1",
+   "region": "Enir-Ilim · DLC",
+   "tier": "errand",
+   "title": "Altar of the Arc",
+   "task": "From the First Rise grace, take the stairs southwest. Instead of crossing the broken bridge, go through the doorway on the right and out a small door to the altar in front of a tree. Take the Rune Arc."
+  },
+  {
+   "id": "EI-E2",
+   "region": "Enir-Ilim · DLC",
+   "tier": "errand",
+   "title": "Feeding Time",
+   "task": "On the lower level of the first courtyard, take the Thin Beast Bones and the Redflesh Mushroom from the corpses the man-flies are eating, beside the big tree with exposed roots."
+  },
+  {
+   "id": "EI-E3",
+   "region": "Enir-Ilim · DLC",
+   "tier": "errand",
+   "title": "Spiral Stairs",
+   "task": "Take the Fire Arrow and the Golden Bolt from the corpses on the final flight of stairs up to Spiral Rise."
+  },
+  {
+   "id": "EI-L1",
+   "region": "Enir-Ilim · DLC",
+   "tier": "labor",
+   "title": "Up the Roots",
+   "task": "Climb the upper branches of the big tree with exposed roots. Take the Furlcalling Finger Remedy from its branch, then Spira on the altar of the isolated platform beyond.",
+   "failIf": "you fall."
+  },
+  {
+   "id": "EI-L2",
+   "region": "Enir-Ilim · DLC",
+   "tier": "labor",
+   "title": "The Praying Circle",
+   "task": "Take the Budding Horn from the corpse surrounded by praying inquisitors on the south wall of the big fountain area.",
+   "failIf": "any of them stops praying.",
+   "unconfirmed": "whether they wake when you get close."
+  },
+  {
+   "id": "EI-L3",
+   "region": "Enir-Ilim · DLC",
+   "tier": "labor",
+   "title": "Leap of Faith",
+   "task": "Riding the elevator down from the top of Spiral Rise, jump off to the south onto the monument and take the Gravebird Helm.",
+   "failIf": "you miss and die."
+  },
+  {
+   "id": "EI-L4",
+   "region": "Enir-Ilim · DLC",
+   "tier": "labor",
+   "title": "Gravebird Roofs",
+   "task": "Cross the rooftops with gravebirds after the Spiral Rise grace. Take the Smithing Stone [8] at the east corner, then the Golden Horn Tender overlooking them.",
+   "failIf": "you die."
+  },
+  {
+   "id": "EI-O1",
+   "region": "Enir-Ilim · DLC",
+   "tier": "ordeal",
+   "title": "The Bird Before the Chamber",
+   "task": "Kill the Divine Bird Warrior before the Cleansing Chamber Anteroom (Horned Warrior's Greatsword) with your partner's assigned weapon.",
+   "failIf": "you use spirit ashes."
+  },
+  {
+   "id": "EI-O2",
+   "region": "Enir-Ilim · DLC",
+   "tier": "ordeal",
+   "title": "Revered",
+   "task": "Collect all three Revered Spirit Ashes in Enir-Ilim in one visit:",
+   "steps": [
+    "the large withered corpse in front of the man-flies, in the room northwest of the broken bridge's lower courtyard",
+    "the one the fat inquisitor patrolling the big fountain area drops",
+    "the large withered corpse in the shrine after the gravebird rooftops (take the doorway on the left instead of the stairs)"
+   ],
+   "failIf": "you die."
+  }
+ ]
+}
