@@ -15,7 +15,7 @@ assert.ok(r[2]<390,'rubber band never travels a full page');
 assert.equal(Math.round(app.run("tcReleaseVelocity([{x:0,t:0},{x:10,t:500},{x:60,t:550},{x:110,t:600}],'x')")),1000);
 assert.equal(app.run("tcReleaseVelocity([{x:5,t:0}],'x')"),0);
 // Haptics only on the three taps that matter.
-assert.equal(app.run('TC_HAPTIC_TAPS'),'.tc-world-clear-btn,#triggerChaos,#tcOpenLot');
+assert.equal(app.run('TC_HAPTIC_TAPS'),'.tc-world-clear-btn,#triggerChaos,#tcOpenLot,[data-quest-focus],[data-quest-boon]');
 // Only bottom sheets with their own close button can be dragged away.
 assert.equal(app.run('TC_SHEET_CLOSE'),'[data-pick-close],[data-smith-action="close-contract"],#closeAppeal');
 console.log('feel: ok');

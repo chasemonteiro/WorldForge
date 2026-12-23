@@ -174,7 +174,7 @@ const tcHaptic=(()=>{
     }catch(_){}
   };
 })();
-const TC_HAPTIC_TAPS='.tc-world-clear-btn,#triggerChaos,#tcOpenLot';
+const TC_HAPTIC_TAPS='.tc-world-clear-btn,#triggerChaos,#tcOpenLot,[data-quest-focus],[data-quest-boon]';
 document.addEventListener('click',event=>{
   if(!event.isTrusted)return;
   const btn=event.target.closest?.(TC_HAPTIC_TAPS);
