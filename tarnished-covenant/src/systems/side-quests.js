@@ -189,21 +189,23 @@ function tcQuestTierBadge(tier){
   const t=TC_QUEST_TIERS[tier]||TC_QUEST_TIERS.errand;
   return `<span class="tc-quest-tier ${tier}"><i>${t.glyph}</i>${t.label} · ${h(t.pay)}</span>`;
 }
-function tcQuestBody(quest){
-  const steps=quest.steps?.length?`<ul class="tc-quest-steps">${quest.steps.map(s=>`<li>${h(s)}</li>`).join('')}</ul>`:'';
+function tcQuestBody(quest,fold=false){
+  const list=quest.steps?.length?`<ul class="tc-quest-steps">${quest.steps.map(s=>`<li>${h(s)}</li>`).join('')}</ul>`:'';
+  // On a dealt card a long list folds away so the cards stay a card's shape.
+  const steps=list&&fold?`<details class="tc-tarot-steps"><summary>What it takes · ${quest.steps.length}</summary>${list}</details>`:list;
   const fail=quest.failIf?`<p class="tc-quest-fail"><b>Fails if</b> ${h(quest.failIf)}</p>`:'';
   const unsure=quest.unconfirmed?`<p class="tc-quest-unsure"><b>Unconfirmed</b> ${h(quest.unconfirmed)}</p>`:'';
   return `<p class="tc-quest-task">${h(quest.task)}</p>${steps}${fail}${unsure}`;
 }
 // One face-up card: numerals, tier, the arcana's drawing, its name, the quest.
-function tcQuestCardFace(quest){
+function tcQuestCardFace(quest,fold=false){
   const t=TC_QUEST_TIERS[quest.tier]||TC_QUEST_TIERS.errand,a=TC_QUEST_ARCANA[quest.tier]||TC_QUEST_ARCANA.errand;
   return `<div class="tc-tarot-top"><span>${a.num}</span><em class="${h(quest.tier)}">${t.label} · ${h(quest.tier==='ordeal'?'Pick a reward':t.pay)}</em><span>${a.num}</span></div>
     ${tcQuestArt(quest.tier)}
     <div class="tc-tarot-name">${a.name}</div>
     <h4>${h(quest.title)}</h4>
     <div class="tc-tarot-rule" aria-hidden="true"></div>
-    <div class="tc-tarot-body">${tcQuestBody(quest)}</div>`;
+    <div class="tc-tarot-body">${tcQuestBody(quest,fold)}</div>`;
 }
 // The small card used for partner tags, side cards and the Ledger.
 function tcQuestMiniCard(tier,cls=''){
@@ -256,16 +258,16 @@ function tcQuestOffersMarkup(state,slot){
   if(!offers.length)return `<div class="tc-quest-none">${back}<p>You’ve drawn every card this region holds. The Covenant is almost impressed.</p></div>`;
   let at=offers.findIndex(q=>q.id===tcQuestFocus);
   if(at<0)at=Math.floor((offers.length-1)/2);
-  const focus=offers[at],left=offers.slice(0,at),right=offers.slice(at+1);
-  const side=(q,pos)=>`<button type="button" class="tc-tarot-side ${pos} ${h(q.tier)}" data-quest-focus="${h(q.id)}" aria-label="Turn over ${h(TC_QUEST_ARCANA[q.tier].name)}: ${h(q.title)}"><b>${TC_QUEST_ARCANA[q.tier].num}</b>${tcQuestArt(q.tier)}<i>${TC_QUEST_ARCANA[q.tier].name}</i></button>`;
+  const focus=offers[at];
   const rerolls=Math.max(0,1-tcQuestRerollsUsed(state,slot));
-  return `<div class="tc-tarot-spread n${offers.length}">
-      ${left.map(q=>side(q,'left')).join('')}${right.map(q=>side(q,'right')).join('')}
-      <article class="tc-tarot-card ${h(focus.tier)}" data-quest-card="${h(focus.id)}">${tcQuestCardFace(focus)}
-        <div class="tc-tarot-foot"><button type="button" class="tc-tarot-gold tc-quest-take" data-quest-take="${h(focus.id)}">${focus.tier==='ordeal'?'Accept the Ordeal':'Take this card'}</button></div>
-      </article>
+  // The deal: a native sideways scroller, one card per snap. At either end a
+  // swipe carries on to the Grace pages, as nested scrollers do on iPhone.
+  return `<div class="tc-tarot-deal n${offers.length}" role="group" aria-label="Cards dealt" data-quest-deal>
+      ${offers.map(q=>`<article class="tc-tarot-card ${h(q.tier)}" data-quest-card="${h(q.id)}">${tcQuestCardFace(q,true)}
+        <div class="tc-tarot-foot"><button type="button" class="tc-tarot-gold tc-quest-take" data-quest-take="${h(q.id)}">${q.tier==='ordeal'?'Accept the Ordeal':'Take this card'}</button></div>
+      </article>`).join('')}
     </div>
-    ${offers.length>1?`<div class="tc-tarot-picks n${offers.length}" role="group" aria-label="Cards dealt">${offers.map(q=>`<button type="button" class="${h(q.tier)}" data-quest-focus="${h(q.id)}" aria-pressed="${q===focus}"><small>${TC_QUEST_TIERS[q.tier].label} · ${TC_QUEST_TIERS[q.tier].glyph}</small><span>${h(q.title)}</span></button>`).join('')}</div>`:''}
+    ${offers.length>1?`<div class="tc-tarot-picks n${offers.length}" role="group" aria-label="Turn to a card">${offers.map(q=>`<button type="button" class="${h(q.tier)}" data-quest-focus="${h(q.id)}" aria-pressed="${q===focus}"><small>${TC_QUEST_TIERS[q.tier].label} · ${TC_QUEST_TIERS[q.tier].glyph}</small><span>${h(q.title)}</span></button>`).join('')}</div>`:''}
     ${rerolls?`<button type="button" class="tc-quest-reroll" data-quest-reroll>Reshuffle the deck <small>${rerolls} left in this region</small></button>`:`<p class="tc-quest-reroll used">The deck reshuffles after the next boss.</p>`}`;
 }
 function tcQuestBoardMarkup(state){
@@ -314,7 +316,7 @@ const tcRenderSanctuaryBeforeQuests=renderSanctuary;
 renderSanctuary=function(){
   tcRenderSanctuaryBeforeQuests();
   const panel=app.querySelector('.tc-sanctuary-panel[data-panel="quests"]');
-  if(panel&&run?.state){const box=document.createElement('div');box.innerHTML=tcQuestBoardMarkup(run.state);panel.append(...box.childNodes);}
+  if(panel&&run?.state){const box=document.createElement('div');box.innerHTML=tcQuestBoardMarkup(run.state);panel.append(...box.childNodes);tcQuestWatchDeal(panel);}
 };
 const tcRenderEncounterBeforeQuests=renderEncounter;
 renderEncounter=function(){
@@ -370,6 +372,39 @@ function tcQuestRepaint(mode=''){
   const wrap=document.createElement('div');wrap.innerHTML=tcQuestBoardMarkup(run.state);
   const next=wrap.firstElementChild;if(mode)next.classList.add('tc-tarot-'+mode);
   box.replaceWith(next);
+  tcQuestWatchDeal(next);
+}
+// The deal scroller: start on the focused card, keep the focus and the name
+// buttons in step with whichever card is centred.
+function tcQuestShowCard(root,id,smooth){
+  const deal=root?.querySelector('[data-quest-deal]'),card=deal&&[...deal.children].find(c=>c.dataset.questCard===id);
+  if(!card)return;
+  const left=card.offsetLeft-(deal.clientWidth-card.offsetWidth)/2;
+  const still=document.documentElement.classList.contains('tc-pref-still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(smooth&&!still)deal.scrollTo({left,behavior:'smooth'});else deal.scrollLeft=left;
+  tcQuestMarkFocus(root,id);
+}
+function tcQuestMarkFocus(root,id){
+  root?.querySelectorAll('.tc-tarot-picks [data-quest-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.questFocus===id)));
+  root?.querySelectorAll('[data-quest-card]').forEach(c=>c.classList.toggle('centred',c.dataset.questCard===id));
+}
+function tcQuestWatchDeal(root){
+  const deal=root?.querySelector('[data-quest-deal]');
+  if(!deal)return;
+  const cards=[...deal.children];
+  const at=cards.find(c=>c.dataset.questCard===tcQuestFocus)||cards[Math.floor((cards.length-1)/2)];
+  if(at)tcQuestShowCard(root,at.dataset.questCard,false);
+  let raf=0;
+  deal.addEventListener('scroll',()=>{
+    if(raf)return;
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      const mid=deal.scrollLeft+deal.clientWidth/2;
+      let best=null,dist=Infinity;
+      for(const c of cards){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<dist){dist=d;best=c;}}
+      if(best&&best.dataset.questCard!==tcQuestFocus){tcQuestFocus=best.dataset.questCard;tcQuestMarkFocus(root,tcQuestFocus);}
+    });
+  },{passive:true});
 }
 async function tcQuestCommit(build,toast){
   if(pending||!run?.state)return;
@@ -382,7 +417,7 @@ app.addEventListener('click',event=>{
   if(!t||!app.contains(t))return;
   const slot=tcMyQuestSlot(),actor=playerName();
   if(t.matches('[data-quest-open]')){uiScreen='sanctuary';tcSanctuaryPanelIndex=3;return renderRun();}
-  if(t.matches('[data-quest-focus]')){if(tcQuestFocus===t.dataset.questFocus)return;tcQuestFocus=t.dataset.questFocus;return tcQuestRepaint('turned');}
+  if(t.matches('[data-quest-focus]')){tcQuestFocus=t.dataset.questFocus;return tcQuestShowCard(t.closest('.tc-quests'),tcQuestFocus,true);}
   if(t.matches('[data-quest-boon]')){const held=tcQuestData(run.state).active[slot];if(!held)return renderRun();tcQuestBoon={id:held.id,i:Number(t.dataset.questBoon)};return tcQuestRepaint();}
   if(t.matches('[data-quest-take]')){const id=t.dataset.questTake;return tcQuestCommit(s=>tcBuildTakeQuest(s,slot,id,actor),`Quest taken: ${TC_QUEST_BY_ID.get(id)?.title||''}`);}
   if(t.matches('[data-quest-reroll]'))return tcQuestCommit(s=>tcBuildRerollQuests(s,slot,actor),'New side quests offered.');
