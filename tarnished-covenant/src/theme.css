@@ -1990,4 +1990,9 @@ html.tc-pref-still :is(#app,html) :is(button,.btn,a):not(.tc-grace-idle-button){
 html.tc-pref-still :is(#app,html) :is(button,.btn):not(.tc-grace-idle-button):not(:disabled):active{transition-duration:.04s!important}
 html.tc-pref-still :is(#app,html) :is(.tc-overlay,.tc-freeboss-overlay,.tc-strategy-overlay,.tc-comp-sheet-overlay,.tc-pick-sheet-wrap):not(.tc-sheet-instant):not(.tc-sheet-leaving){animation:tcFadeOnly .18s ease-out both!important}
 html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly .18s ease-out both!important}
+/* While a page slides (feel.js): no live blur on the bottom bar and no
+   endless animations inside the pages; both come back when it settles. */
+html.tc-paging .tc-bottom-nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,rgba(14,11,8,.95),rgba(5,5,4,.99) 32%)!important}
+html.tc-paging :is(.tc-encounter-track,.tc-sanctuary-track) *{animation-play-state:paused!important}
+#tcFps{position:fixed;z-index:3000;top:calc(env(safe-area-inset-top,0px) + 4px);right:8px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.72);color:#e8dcc0;font:600 11px/1.25 system-ui,-apple-system,sans-serif;letter-spacing:0;pointer-events:none;font-variant-numeric:tabular-nums}
 /* --- End feel and readability --- */
