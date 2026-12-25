@@ -34,4 +34,10 @@ app.run(`s.current.weirdness={name:'Odd',text:'x',tier:'Unknown'};`);
 has('tcStarsMarkup(s,false)',/data-tier="True"/,'an unknown rank draws as True');
 has('tcStarsMarkup(s,true)',/class="tc-stars drawing"/);
 lacks('tcStarsMarkup(s,false)',/drawing/);
+// v2.12.3: the fire draws the Flame-born eye, closed on the seal, and melts the seal.
+lacks('tcMadnessSealSvg(false)',/<path/,'the texture seal has only its rings');
+has('tcMadnessSealSvg()',/<path/,'the button seal still draws its eye where WebGL is off');
+has('TC_FIRE_FS',/uniform float sm;/);
+has('TC_FIRE_FS',/if\(eo<\.001\)\{/,'the closed eye shows only until the eye opens');
+assert.ok(Number(app.run('TC_SEAL_EYE_MS'))<Number(app.run('TC_SEAL_MELT_MS')),'the eye opens while the seal is still melting');
 console.log('chaos and rite looks: ok');
