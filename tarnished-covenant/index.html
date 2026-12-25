@@ -10811,8 +10811,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.11.2';
+const TC_VERSION='2.12';
 const TC_WHATS_NEW=[
+  ['2.12: Madness and the stars','Chaos is now madness: the seal waits behind a live yellow fire, and when you break it the fire roars up, the seal burns away and an eye opens on the decree. The Odd Rite is now a constellation: three stars for a Minor Rite, five for True, seven for Grand, each Rite with a sky of its own, drawn star by star when it is new or amended. With Reduce Motion on, both show still.'],
   ['2.11.2: No more memos','The Covenant Office Memorandum under the Grace page is gone. It sat below the fold where nobody saw it.'],
   ['2.11.1: Swipe the cards','Your three side-quest offers now sit side by side: swipe left and right to move between them, or tap a name underneath. The cards are wider and shorter, and an Ordeal’s list of what it takes folds away behind “What it takes” until you open it. The card you hold still shows everything.'],
   ['2.11: The quest deck','Side quests are now a tarot deck. Your three offers are dealt as a spread: tap a card, or the names under it, to turn it face up. The card you hold stands on its own, and Fulfilled and Cast aside both ask for a second tap. An Ordeal turns three boons; tap one to read it, then take it. The Ledger’s quest log is now the reading so far: every card drawn this run, upright if kept, reversed if cast aside, burnt if you left it behind.'],
@@ -10911,7 +10912,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: the Grace memo is gone.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: madness and the stars.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
@@ -12895,7 +12896,7 @@ function tcDecorateChaosTimers(){
   const state=run?.state;if(!state?.current)return;
   const spec=tcChaosTimerSpec(state);
   // Encounter: the Chaos card.
-  const card=app.querySelector('.tc-encounter-shell .tc-feature.chaos .tc-feature-row > div:last-child')||app.querySelector('.tc-feature.chaos .tc-feature-row > div:last-child');
+  const card=app.querySelector('.tc-encounter-shell .tc-madness .tc-madness-body')||app.querySelector('.tc-encounter-shell .tc-feature.chaos .tc-feature-row > div:last-child')||app.querySelector('.tc-feature.chaos .tc-feature-row > div:last-child');
   if(card)tcPlaceChaosTimer(card,spec);
   // The Chaos screen, once the seal breaks.
   const reading=app.querySelector('.tc-chaos-event .tc-chaos-reading');
@@ -12919,7 +12920,7 @@ function tcTickChaosTimers(){
 if(!window.__tcChaosTimerBound){
   window.__tcChaosTimerBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateChaosTimers();}catch(error){console.warn('Chaos timer skipped',error);}};
-  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-feature.chaos, .tc-chaos-event'))return;queued=true;requestAnimationFrame(go);});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-feature.chaos, .tc-madness, .tc-chaos-event'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   setInterval(()=>{if(Object.keys(tcTimers).length)tcTickChaosTimers();},250);
   document.addEventListener('click',event=>{
@@ -14533,9 +14534,224 @@ app.addEventListener('click',event=>{
 });
 /* --- End side quests --- */
 
+/* --- Chaos and Rite looks (v2.12): the Frenzied Seal and the Constellation ---
+   Chaos is madness: a seal ringed by a live yellow fire that surges when the
+   seal breaks. The Odd Rite is a constellation: one star per rank (Minor 3,
+   True 5, Grand 7), drawn star by star, its shape seeded from the Rite's name.
+   Display only: no state is read or written here beyond what the old markup
+   showed, and the buttons keep their ids (#triggerChaos, #ackChaos).
+   Chosen from the design canvas "Chaos and Rite: alternative looks" on
+   2026-12-25. */
+
+// The fire: one WebGL canvas for the whole app, moved into whichever host
+// needs it, so a re-render never makes a new GL context (iOS caps them).
+const TC_FIRE_FS="precision mediump float;uniform vec2 r;uniform float t;uniform float k;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}void main(){vec2 uv=gl_FragCoord.xy/r;float x=(uv.x-.5)*r.x/r.y;float s=t;float kk=clamp(k,0.,1.35);float k1=clamp(k,0.,1.);float top=mix(1.,1.2,kk);float wid=mix(.58,.54,k1);vec2 q=vec2(fbm(vec2(x*2.2,uv.y*2.-s*1.1)),fbm(vec2(x*2.2+4.,uv.y*2.-s*1.3)));vec2 p=vec2(x,uv.y)+(q-.5)*vec2(.22,.12)*(.3+uv.y);float env=1.-smoothstep(wid*.3,wid,abs(p.x)+max(p.y,0.)*.1);float tall=top*(.28+.95*fbm(vec2(p.x*7.,-s*1.1)))*(.55+.45*env)*(1.-.35*smoothstep(0.,wid,abs(p.x)));float y=clamp(p.y/max(tall,.05),0.,1.6);float body=(1.-y)*env;float lick=fbm(vec2(p.x*8.,p.y*3.2-s*2.6));float cut=fbm(vec2(p.x*14.,p.y*1.6-s*1.8));float fire=body*1.15+((lick-.5)*.95+(cut-.55)*.6*y)*env*(1.-smoothstep(1.,1.5,y));fire=pow(clamp(fire,0.,1.),1.35);vec3 c=vec3(.2,.13,.01);c=mix(c,vec3(.62,.44,.03),smoothstep(.05,.3,fire));c=mix(c,vec3(.94,.74,.06),smoothstep(.28,.55,fire));c=mix(c,vec3(1.,.9,.3),smoothstep(.52,.78,fire));c=mix(c,vec3(1.,.99,.84),smoothstep(.84,1.,fire));c+=vec3(.02,.05,-.02)*smoothstep(.2,.5,fire);float al=smoothstep(.0,.2,fire)*smoothstep(0.,.07,uv.y)*(1.-smoothstep(.9,1.,uv.y));gl_FragColor=vec4(c*al,al);}";
+const tcFire={cv:null,gl:null,u:null,k:0,goal:0,flare:0,raf:0,start:0,failed:false,visible:true,io:null};
+function tcFireStill(){return document.documentElement.classList.contains('tc-pref-still')||Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);}
+function tcFireInit(){
+  if(tcFire.gl)return true;if(tcFire.failed)return false;
+  try{
+    const cv=document.createElement('canvas');cv.className='tc-fire-canvas';cv.setAttribute('aria-hidden','true');
+    const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,powerPreference:'low-power'});
+    if(!gl)throw new Error('no webgl');
+    const mk=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,TC_FIRE_FS));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('fire shader');
+    gl.useProgram(pr);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();tcFire.failed=true;tcFire.gl=null;cancelAnimationFrame(tcFire.raf);tcFire.raf=0;cv.parentNode?.classList.add('tc-fire-off');});
+    tcFire.cv=cv;tcFire.gl=gl;tcFire.u={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),k:gl.getUniformLocation(pr,'k')};
+    if(typeof IntersectionObserver!=='undefined'){tcFire.io=new IntersectionObserver(es=>{for(const e of es)tcFire.visible=e.isIntersecting;if(tcFire.visible)tcFireKick();});tcFire.io.observe(cv);}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)tcFireKick();});
+    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change',()=>tcFireKick());
+    return true;
+  }catch(error){tcFire.failed=true;return false;}
+}
+function tcFireSize(){
+  const cv=tcFire.cv,host=cv?.parentNode;if(!host)return;
+  const r=host.getBoundingClientRect(),w=r.width||330,hh=r.height||280;
+  // The fire is soft, so it renders at a fraction of the screen's pixels.
+  const s=Math.min(window.devicePixelRatio||1,2)*.6,W=Math.max(80,Math.round(w*s)),H=Math.max(80,Math.round(hh*s));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+}
+function tcFireDraw(time){
+  const gl=tcFire.gl,cv=tcFire.cv;if(!gl||!cv)return;
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(tcFire.u.r,cv.width,cv.height);gl.uniform1f(tcFire.u.t,time);gl.uniform1f(tcFire.u.k,tcFire.k);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function tcFireKick(){
+  if(!tcFire.gl||!tcFire.cv?.isConnected)return;
+  tcFireSize();
+  if(tcFireStill()){cancelAnimationFrame(tcFire.raf);tcFire.raf=0;tcFire.k=tcFire.goal;tcFire.flare=0;tcFireDraw(4.2);return;}
+  if(tcFire.raf)return;
+  if(!tcFire.start)tcFire.start=performance.now();
+  const loop=now=>{
+    if(!tcFire.cv?.isConnected||document.hidden||!tcFire.visible||!tcFire.gl){tcFire.raf=0;return;}
+    tcFire.k+=(tcFire.goal+tcFire.flare-tcFire.k)*.06;tcFire.flare*=.965;
+    tcFireDraw((now-tcFire.start)/1000);
+    tcFire.raf=requestAnimationFrame(loop);
+  };
+  tcFire.raf=requestAnimationFrame(loop);
+}
+// goal: 0 a low fire behind the seal, 1 the full blaze. surge: start from low.
+function tcFireMount(host,{goal=0,flare=0,surge=false}={}){
+  if(!host)return;
+  if(!tcFireInit()){host.classList.add('tc-fire-off');return;}
+  if(tcFire.cv.parentNode!==host)host.appendChild(tcFire.cv);
+  if(surge)tcFire.k=0;else if(tcFire.goal!==goal&&!tcFire.raf)tcFire.k=goal;
+  tcFire.goal=goal;if(flare)tcFire.flare=flare;
+  tcFireKick();
+}
+
+// Pieces.
+function tcMadnessSealSvg(){
+  return `<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#e0b43a" stroke-width="1.4"/><circle cx="75" cy="75" r="54" fill="none" stroke="#e0b43a" stroke-width=".6" stroke-dasharray="2 4"/><path d="M38 76 C54 60 96 60 112 76 C96 90 54 90 38 76 Z" fill="none" stroke="#ffd23a" stroke-width="1.6"/><path d="M44 78 C58 86 92 86 106 78" fill="none" stroke="#ffd23a" stroke-width="1.6"/><path d="M54 84 l-4 8 M66 87 l-2 9 M84 87 l2 9 M96 84 l4 8" stroke="#ffd23a" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+}
+function tcMadnessEyeSvg(){
+  return `<svg class="tc-madness-eye" viewBox="0 0 110 56" aria-hidden="true"><path d="M4 28 C28 2 82 2 106 28 C82 54 28 54 4 28 Z" fill="#1a1004" stroke="#fff2b8" stroke-width="2"/><circle cx="55" cy="28" r="15" fill="#ffd23a"/><circle cx="55" cy="28" r="6.5" fill="#1a0e02"/><circle cx="50" cy="23" r="2.4" fill="#fff8d8"/></svg>`;
+}
+const TC_FIRE_FALLBACK='<svg class="tc-fire-fallback" viewBox="0 0 330 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M70 300 C60 230 110 220 96 160 C126 190 132 140 126 100 C166 150 160 190 176 205 C182 160 200 130 192 80 C236 130 246 180 240 220 C262 205 270 175 266 150 C296 210 286 260 270 300 Z" fill="#e0a010" opacity=".75"/></svg>';
+function tcFireHostMarkup(){return `<div class="tc-fire-host" aria-hidden="true"><span class="tc-fire-bed"></span>${TC_FIRE_FALLBACK}</div>`;}
+function tcHashText(text){let x=2166136261;for(const ch of String(text||'')){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)>>>0;}return x>>>0;}
+function tcTitleWords(text){
+  const small=new Set(['a','an','and','the','of','or','no','to','in','on','for']);
+  return String(text||'').toLowerCase().split(/(\s+|-)/).map((w,i)=>/^\s+$|^-$/.test(w)?w:(i&&small.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1))).join('');
+}
+// The decree without its name in front, so the name is not said twice.
+function tcDecreeBody(consequence,name){
+  const text=String(consequence||'');const head=String(name||'').toUpperCase();
+  if(head&&text.toUpperCase().startsWith(head+':')){const rest=text.slice(head.length+1).trim();return rest.charAt(0).toUpperCase()+rest.slice(1);}
+  return text;
+}
+function tcChaosQuip(c,name){
+  if(name==='DARK SOULS DEPARTMENT')return 'The Covenant has requested older, worse game design.';
+  return chaosQuips[tcHashText(c?.id||c?.chaosConsequence)%chaosQuips.length];
+}
+
+// The Chaos panel.
+function tcMadnessPanelMarkup(state){
+  const c=state.current,trigger=personalizePlayers(c.chaosTrigger||'',state);
+  if(!c.chaosTriggered){
+    return `<div class="tc-madness" data-state="sealed"><div class="tc-madness-body">
+      <div class="tc-madness-kicker">The flame waits behind the seal</div>
+      <p class="tc-madness-trigger">${h(tcSentence(trigger))}</p>
+      <div class="tc-madness-stage">${tcFireHostMarkup()}
+        <button type="button" id="triggerChaos" class="tc-madness-seal" aria-label="Break the seal. Only when this happens in the fight.">${tcMadnessSealSvg()}</button>
+      </div>
+      <div class="tc-madness-cta">Press the seal to let it in</div>
+      <p class="tc-madness-note">Only when it happens in the fight.</p>
+    </div></div>`;
+  }
+  const name=chaosEventName(c.chaosConsequence||'');
+  return `<div class="tc-madness" data-state="broken"><div class="tc-madness-body">
+    <div class="tc-madness-kicker">Madness has the field</div>
+    <div class="tc-madness-stage low">${tcFireHostMarkup()}${tcMadnessEyeSvg()}</div>
+    <h4 class="tc-madness-name">${h(tcTitleWords(name))}</h4>
+    <p class="tc-madness-decree">${h(personalizePlayers(tcDecreeBody(c.chaosConsequence,name),state))}</p>
+    <p class="tc-madness-note">Trigger: ${h(tcSentence(trigger))}</p>
+  </div></div>`;
+}
+
+// The Odd Rite as a constellation.
+const TC_RITE_STARS={Minor:3,True:5,Grand:7};
+function tcRng(seed){let a=seed>>>0||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function tcConstellation(name,count){
+  const rnd=tcRng(tcHashText(name)),pts=[];
+  for(let tries=0;pts.length<count&&tries<600;tries++){
+    const p=[34+rnd()*252,26+rnd()*148];
+    if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>(count>5?46:58)))pts.push(p);
+  }
+  while(pts.length<count)pts.push([34+rnd()*252,26+rnd()*148]);
+  // A walk from the leftmost star to its nearest unvisited neighbour, then one branch.
+  const left=pts.reduce((m,p,i)=>p[0]<pts[m][0]?i:m,0),order=[left],used=new Set([left]);
+  while(order.length<pts.length){const last=pts[order[order.length-1]];let best=-1,d=1e9;pts.forEach((p,i)=>{if(used.has(i))return;const dd=Math.hypot(p[0]-last[0],p[1]-last[1]);if(dd<d){d=dd;best=i;}});order.push(best);used.add(best);}
+  const f=n=>n.toFixed(1);
+  let d='M'+order.map(i=>`${f(pts[i][0])} ${f(pts[i][1])}`).join(' L');
+  if(count>=5){const a=order[1],b=order[count-1];d+=` M${f(pts[a][0])} ${f(pts[a][1])} L${f(pts[b][0])} ${f(pts[b][1])}`;}
+  const dust=Array.from({length:14},()=>[rnd()*320,rnd()*200,.5+rnd()*.9]);
+  return {pts:order.map(i=>pts[i]),d,dust};
+}
+let tcStarsDrawn='',tcStarsAt=0;
+// A re-render (a sync echo, say) inside the first moments carries the drawing
+// on from where it was instead of starting it again or cutting it short.
+const TC_LOOK_PLAY_MS=2600;
+function tcLookPhase(key,last,at){
+  const now=performance.now();
+  if(key!==last)return {play:true,skip:0,at:now};
+  const t=now-at;return t<TC_LOOK_PLAY_MS?{play:true,skip:t/1000,at}:{play:false,skip:0,at};
+}
+function tcStarsMarkup(state,animate,skip=0){
+  const w=state.current.weirdness||{},tier=TC_RITE_STARS[w.tier]?w.tier:'True',n=TC_RITE_STARS[tier];
+  const favor=Number(w.favor??1),sky=tcConstellation(w.name||'Rite',n);
+  const words={3:'Three',5:'Five',7:'Seven'};
+  return `<div class="tc-stars ${animate?'drawing':''}" data-tier="${h(tier)}" style="--skip:-${Number(skip).toFixed(2)}s">
+    <svg class="tc-stars-sky" viewBox="0 0 320 200" role="img" aria-label="${n} stars drawn into a constellation: a ${h(tier)} Rite">
+      <g class="tc-stars-dust">${sky.dust.map(([x,y,r],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" style="--i:${i}"/>`).join('')}</g>
+      <path class="tc-stars-line" pathLength="1" d="${sky.d}"/>
+      <g class="tc-stars-points">${sky.pts.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===0||i===n-1?4.2:3.4+(i%3)*.6}" style="--i:${i}"/>`).join('')}</g>
+    </svg>
+    <div class="tc-stars-tier">${words[n]} stars · ${h(tier)} Rite · ${favor>0?`+${favor} Favor`:'no Favor'}</div>
+    <h4 class="tc-stars-name">${h(w.name||'No Rite')}</h4>
+    <p class="tc-stars-text">${h(personalizePlayers(w.text||'',state))}</p>
+  </div>`;
+}
+
+// Put both in place after every Encounter render.
+function tcDecorateChaosRite(){
+  const state=run?.state,c=state?.current;if(!c)return;
+  const chaosPanel=app.querySelector('.tc-encounter-panel[data-panel="chaos"]');
+  const oldChaos=chaosPanel?.querySelector('.tc-feature.chaos');
+  if(oldChaos){
+    const box=document.createElement('div');box.innerHTML=tcMadnessPanelMarkup(state);
+    const next=box.firstElementChild;oldChaos.replaceWith(next);
+    next.querySelector('#triggerChaos')?.addEventListener('click',()=>commit(triggerChaos(run.state,playerName())));
+    const host=next.querySelector('.tc-fire-host');
+    requestAnimationFrame(()=>tcFireMount(host,{goal:c.chaosTriggered?.62:0}));
+  }
+  const ritePanel=app.querySelector('.tc-encounter-panel[data-panel="rite"]');
+  const oldRite=ritePanel?.querySelector('.tc-feature.rite');
+  if(oldRite){
+    const key=`${c.id||''}|${c.weirdness?.name||''}`,ph=tcLookPhase(key,tcStarsDrawn,tcStarsAt);tcStarsDrawn=key;tcStarsAt=ph.at;
+    const box=document.createElement('div');box.innerHTML=tcStarsMarkup(state,ph.play,ph.skip);
+    oldRite.replaceWith(box.firstElementChild);
+  }
+}
+const tcRenderEncounterBeforeLooks=renderEncounter;
+renderEncounter=function(){tcRenderEncounterBeforeLooks();try{tcDecorateChaosRite();}catch(error){console.warn('Chaos and Rite look skipped',error);}};
+
+// The moment the seal breaks: its own screen, played once per decree.
+let tcMadnessShown='',tcMadnessAt=0;
+renderChaosEvent=function(){
+  const c=run.state.current,state=run.state;
+  const name=chaosEventName(c.chaosConsequence||''),reward=Number(c.chaosFavor??1);
+  const key=`${c.id||''}|${c.chaosConsequence||''}`,ph=tcLookPhase(key,tcMadnessShown,tcMadnessAt),first=ph.play&&ph.skip===0;tcMadnessShown=key;tcMadnessAt=ph.at;
+  const sparks=Array.from({length:7},(_,i)=>`<i class="tc-madness-spark" style="--x:${8+(i*37)%86}%;--d:${((i%5)-2)*9}px;--delay:${-(i*.53).toFixed(2)}s"></i>`).join('');
+  app.innerHTML=`<section class="tc-chaos-event tc-madness-event${ph.play?' reveal':''}" style="--skip:-${ph.skip.toFixed(2)}s">
+    <div class="tc-madness-sparks" aria-hidden="true">${sparks}</div>
+    <div class="tc-madness-wash" aria-hidden="true"></div>
+    <div class="tc-madness-head"><strong>Encounter</strong><span>${reward>0?`+${reward} Favor if survived`:'No Favor'}</span></div>
+    <div class="tc-madness-reveal">
+      <div class="tc-madness-stage big">${tcFireHostMarkup()}<span class="tc-madness-ash" aria-hidden="true">${tcMadnessSealSvg()}</span>${tcMadnessEyeSvg()}</div>
+      <div class="tc-madness-kicker">Madness takes the field</div>
+      <h2 class="tc-madness-name">${h(tcTitleWords(name))}</h2>
+      <div class="tc-chaos-reading"><p class="tc-madness-decree">${h(personalizePlayers(tcDecreeBody(c.chaosConsequence,name),state))}</p></div>
+      <p class="tc-madness-quip">“${h(tcChaosQuip(c,name))}”</p>
+      <button id="ackChaos" type="button" class="tc-madness-endure">Endure decree</button>
+    </div>
+  </section>${navMarkup('encounter')}`;
+  bindNav();
+  document.querySelector('#ackChaos').addEventListener('click',()=>{acknowledgedChaos.add(c.id);uiScreen='encounter';renderRun();});
+  const host=app.querySelector('.tc-madness-event .tc-fire-host');
+  requestAnimationFrame(()=>tcFireMount(host,first?{goal:1,flare:.35,surge:true}:{goal:1}));
+};
+
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261225-v2.11.2';
+const TC_BUILD_ID='20261225-v2.12';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
@@ -17432,6 +17648,99 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
   :is(#app,html) :is(.tc-tarot-deal>.tc-tarot-card,.tc-tarot-boon){transition:none}
 }
 /* --- End side quests --- */
+/* --- Chaos and Rite looks (v2.12, chaos-rite-look.js) --- */
+/* Chaos: the Frenzied Seal. */
+:is(#app,html) .tc-madness{position:relative;margin:4px 0 12px;padding:18px 0 16px;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 60% at 50% 52%,#2a2008 0%,#120d04 58%,#070503 100%);box-shadow:inset 0 0 0 1px rgba(224,180,58,.18);color:#f3ead2;text-align:center}
+:is(#app,html) .tc-madness-body{display:flex;flex-direction:column;align-items:center;padding:0 16px}
+:is(#app,html) .tc-madness-kicker{--tc-ff:var(--display);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e0b43a}
+:is(#app,html) .tc-madness-trigger{margin:10px 0 0!important;font-size:20px!important;line-height:1.3!important;font-style:italic;color:#f6dc9a!important;text-transform:none;text-wrap:balance}
+:is(#app,html) .tc-madness-stage{position:relative;width:100%;max-width:340px;height:270px;margin-top:6px}
+:is(#app,html) .tc-madness-stage.low{height:190px;margin-top:4px}
+:is(#app,html) .tc-madness-stage.big{height:300px}
+:is(#app,html) .tc-fire-host{position:absolute;inset:0;pointer-events:none}
+:is(#app,html) .tc-fire-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+:is(#app,html) .tc-fire-fallback{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:none}
+:is(#app,html) .tc-fire-off .tc-fire-fallback{display:block}
+:is(#app,html) .tc-fire-bed{position:absolute;left:3%;right:3%;bottom:-24px;height:56px;background:radial-gradient(closest-side,rgba(255,196,40,.5),rgba(255,160,20,.12) 60%,transparent)}
+:is(#app,html) .tc-madness-seal{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;padding:0;border:0!important;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 40% 34%,#4a3a14 0%,#2a1f08 60%,#140e04 100%)!important;display:grid;place-items:center;animation:tcMadBreath 2.8s ease-in-out infinite;transition:transform .16s var(--tc-ease-out)}
+:is(#app,html) .tc-madness-seal svg{width:150px;height:150px}
+:is(#app,html) .tc-madness-seal:active{transform:scale(.96)}
+:is(#app,html) .tc-madness-seal:focus-visible{outline:2px solid #fff0b0;outline-offset:4px}
+@keyframes tcMadBreath{0%,100%{box-shadow:0 0 30px rgba(255,200,40,.35)}50%{box-shadow:0 0 60px rgba(255,200,40,.6)}}
+:is(#app,html) .tc-madness-cta{--tc-ff:var(--display);margin-top:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f1dca6}
+:is(#app,html) .tc-madness-note{margin:6px 0 0!important;font-size:14.5px!important;font-style:italic;color:#a99a7d!important;text-transform:none;line-height:1.35!important}
+:is(#app,html) .tc-madness-eye{position:absolute;left:50%;top:56%;width:110px;height:56px;margin:-28px 0 0 -55px;filter:drop-shadow(0 0 14px rgba(255,210,58,.6))}
+:is(#app,html) :is(.tc-madness-name,.tc-stars-name,.tc-tarot-title){font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0}
+:is(#app,html) .tc-madness-name{--tc-ff:'Cinzel Decorative',var(--display);margin:10px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#fff0b0!important;text-transform:none!important;letter-spacing:.01em!important;text-shadow:0 0 22px rgba(255,200,40,.55),0 2px 8px #000;text-wrap:balance}
+:is(#app,html) .tc-madness-decree{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#f8eed6!important;text-transform:none;text-shadow:0 1px 6px #000}
+:is(#app,html) .tc-madness .tc-chaos-timer-slot{width:100%;margin-top:12px}
+
+/* The reveal screen. */
+:is(#app,html) .tc-madness-event{position:relative;background:radial-gradient(90% 60% at 50% 34%,#2a2008 0%,#120d04 55%,#050403 100%)!important;color:#f3ead2;overflow-x:hidden}
+:is(#app,html) .tc-madness-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px 0}
+:is(#app,html) .tc-madness-head strong{--tc-ff:var(--display);font-weight:400;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#d9bc7c}
+:is(#app,html) .tc-madness-head span{--tc-ff:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f1dca6}
+:is(#app,html) .tc-madness-reveal{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 22px 18px}
+:is(#app,html) .tc-madness-reveal .tc-madness-stage{margin-top:0}
+:is(#app,html) .tc-madness-reveal .tc-madness-kicker{margin-top:14px;color:#fff0b0;text-shadow:0 1px 6px #000,0 0 2px #000}
+:is(#app,html) .tc-madness-reveal .tc-madness-name{font-size:28px!important}
+:is(#app,html) .tc-madness-reveal .tc-chaos-reading{width:100%}
+:is(#app,html) .tc-madness-quip{margin:12px 0 0!important;font-size:15.5px!important;font-style:italic;color:#c8b07a!important;text-transform:none}
+:is(#app,html) .tc-madness-ash{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;opacity:0;
+  background:radial-gradient(circle at 40% 34%,#4a3a14,#140e04);box-shadow:0 0 40px rgba(255,200,40,.5)}
+:is(#app,html) .tc-madness-ash svg{width:150px;height:150px}
+:is(#app,html) .tc-madness-event #ackChaos.tc-madness-endure{--tc-ff:var(--display);display:block!important;width:100%;max-width:360px;min-height:52px;margin:20px auto 0!important;border-radius:4px!important;
+  border:1px solid #ffd23a!important;background:linear-gradient(180deg,#5a4206,#2e2204)!important;color:#fff0b0!important;font-weight:600!important;font-size:14px!important;letter-spacing:.2em!important;text-transform:uppercase!important;box-shadow:0 0 24px rgba(255,200,40,.18)!important;position:sticky!important;bottom:8px!important;z-index:4}
+:is(#app,html) .tc-madness-event #ackChaos>:is(.tc-fx-glow,.tc-fx-sweep){display:none!important}
+:is(#app,html) .tc-madness-wash{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 30%,rgba(255,210,58,.12),transparent 70%)}
+:is(#app,html) .tc-madness-sparks{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+:is(#app,html) .tc-madness-spark{position:absolute;bottom:0;left:var(--x);width:3px;height:3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px #ffc21a;opacity:0;animation:tcMadSpark 3.6s linear infinite;animation-delay:var(--delay)}
+@keyframes tcMadSpark{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}100%{transform:translateY(-70vh) translateX(var(--d)) scale(.3);opacity:0}}
+/* Played once, when the decree is new. */
+:is(#app,html) .tc-madness-event.reveal .tc-madness-ash{animation:tcMadIgnite .8s cubic-bezier(.5,0,.75,0) var(--skip,0s) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-wash{animation:tcMadWash 2.4s calc(.4s + var(--skip,0s)) ease-out both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-eye{animation:tcMadEye 1.4s calc(.3s + var(--skip,0s)) cubic-bezier(.23,1,.32,1) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-kicker{animation:tcMadRise .6s calc(.9s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-name{animation:tcMadIn 1s calc(1s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-chaos-reading{animation:tcMadRise .6s calc(1.5s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-quip{animation:tcMadRise .6s calc(1.75s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal #ackChaos.tc-madness-endure{animation:tcMadRise .6s calc(1.9s + var(--skip,0s)) var(--tc-ease-out) both!important}
+@keyframes tcMadIgnite{0%{transform:scale(1);filter:none;opacity:1}35%{transform:scale(1.06);filter:brightness(1.9);opacity:1}100%{transform:scale(.3) translateY(30px);opacity:0;filter:brightness(3) blur(6px)}}
+@keyframes tcMadWash{0%{opacity:0;background-color:transparent}30%{opacity:1;background-color:rgba(255,210,58,.3)}100%{opacity:1;background-color:transparent}}
+@keyframes tcMadEye{0%,45%{opacity:0;transform:scaleY(.1)}70%{opacity:1;transform:scaleY(1.15)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes tcMadIn{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;filter:none}}
+@keyframes tcMadRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Rite: the Constellation. */
+:is(#app,html) .tc-stars{--star:#c7b4f0;--line:rgba(199,180,240,.8);position:relative;margin:4px 0 12px;padding:10px 16px 18px;border-radius:16px;overflow:hidden;text-align:center;
+  background:radial-gradient(100% 70% at 50% 30%,#16183a 0%,#0b0c1c 58%,#05060c 100%);box-shadow:inset 0 0 0 1px rgba(150,140,220,.2);color:#e6e9f0}
+:is(#app,html) .tc-stars[data-tier="Grand"]{--star:#ffe3b8;--line:rgba(255,212,154,.85)}
+:is(#app,html) .tc-stars[data-tier="Minor"]{--star:#cfe0ff;--line:rgba(190,210,255,.7)}
+:is(#app,html) .tc-stars-sky{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+:is(#app,html) .tc-stars-dust circle{fill:#c8ccff;opacity:.5;animation:tcStarTwinkle 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+:is(#app,html) .tc-stars-line{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,html) .tc-stars-points circle{fill:#fbf8ff;filter:drop-shadow(0 0 4px var(--star))}
+:is(#app,html) .tc-stars-tier{--tc-ff:var(--display);margin-top:4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--star)}
+:is(#app,html) .tc-stars-name{--tc-ff:'Cinzel Decorative',var(--display);margin:8px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#f3efff!important;text-transform:none!important;letter-spacing:.01em!important;text-wrap:balance}
+:is(#app,html) .tc-stars-text{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#dfe2ee!important;text-transform:none}
+/* Drawn star by star when the Rite is new (a new fight or an amend). */
+:is(#app,html) .tc-stars.drawing .tc-stars-line{stroke-dasharray:1;animation:tcStarDraw 1.6s calc(.5s + var(--skip,0s)) cubic-bezier(.65,0,.35,1) both}
+:is(#app,html) .tc-stars.drawing .tc-stars-points circle{transform-box:fill-box;transform-origin:center;animation:tcStarPop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .09s + var(--skip,0s))}
+:is(#app,html) .tc-stars.drawing :is(.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:tcMadRise .6s calc(1.2s + var(--skip,0s)) var(--tc-ease-out) both}
+@keyframes tcStarDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tcStarPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes tcStarTwinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+/* Paused off screen (restyle.js marks hidden panels). */
+:is(#app,html) .tc-anim-paused :is(.tc-madness-seal,.tc-stars-dust circle){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  :is(#app,html) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle){animation:none!important}
+  :is(#app,html) .tc-madness-event.reveal :is(.tc-madness-ash,.tc-madness-wash,.tc-madness-eye,.tc-madness-kicker,.tc-madness-name,.tc-chaos-reading,.tc-madness-quip,#ackChaos){animation:none!important}
+  :is(#app,html) .tc-stars.drawing :is(.tc-stars-line,.tc-stars-points circle,.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:none!important}
+}
+:is(html.tc-pref-still) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle,.tc-madness-event.reveal *,.tc-stars.drawing *){animation:none!important}
+/* --- End Chaos and Rite looks --- */
 </style>
 </body>
 </html>
