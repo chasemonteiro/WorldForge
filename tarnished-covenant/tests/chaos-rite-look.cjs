@@ -25,7 +25,8 @@ assert.equal(app.run(`tcChaosQuip({id:'abc'},'X')`),app.run(`tcChaosQuip({id:'ab
 for(const [tier,n] of [['Minor',3],['True',5],['Grand',7]]){
   app.run(`s.current.weirdness={name:'Pottery Degree',text:'Land three different pot types.',tier:'${tier}',favor:1};`);
   const m=app.run('tcStarsMarkup(s,false)');
-  assert.equal((m.match(/<g class="tc-stars-points">(.*?)<\/g>/s)[1].match(/<circle/g)||[]).length,n,`${tier} Rite has ${n} stars`);
+  assert.equal((m.match(/class="tc-shard"/g)||[]).length,n,`${tier} Rite has ${n} shards`);
+  assert.equal((m.match(/class="tc-shard-glow"/g)||[]).length,n);
   assert.match(m,new RegExp(`data-tier="${tier}"`));
 }
 assert.equal(app.run(`JSON.stringify(tcConstellation('Pottery Degree',7))`),app.run(`JSON.stringify(tcConstellation('Pottery Degree',7))`),'seeded by name');
@@ -40,4 +41,9 @@ has('tcMadnessSealSvg()',/<path/,'the button seal still draws its eye where WebG
 has('TC_FIRE_FS',/uniform float sm;/);
 has('TC_FIRE_FS',/if\(eo<\.001\)\{/,'the closed eye shows only until the eye opens');
 assert.ok(Number(app.run('TC_SEAL_EYE_MS'))<Number(app.run('TC_SEAL_MELT_MS')),'the eye opens while the seal is still melting');
+// v2.13: Glintstone Shards turn the same way every time for one Rite.
+app.run(`s.current.weirdness={name:'Pottery Degree',text:'x',tier:'Grand',favor:2};`);
+assert.equal(app.run('tcStarsMarkup(s,false)'),app.run('tcStarsMarkup(s,false)'),'the same Rite draws the same shards');
+has('tcStarsMarkup(s,false)',/id="tcShardGlow"/);
+has('tcStarsMarkup(s,false)',/class="tc-stars-shimmer"/);
 console.log('chaos and rite looks: ok');

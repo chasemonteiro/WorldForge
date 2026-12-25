@@ -195,15 +195,28 @@ function tcLookPhase(key,last,at){
   if(key!==last)return {play:true,skip:0,at:now};
   const t=now-at;return t<TC_LOOK_PLAY_MS?{play:true,skip:t/1000,at}:{play:false,skip:0,at};
 }
+// v2.13 Glintstone Shards: each star a faceted shard, turned by the Rite's name.
+function tcShardMarkup(x,y,i,big,rot){
+  const z=big?5.2:4.2,f=v=>v.toFixed(1);
+  return `<g class="tc-shard" transform="translate(${f(x)} ${f(y)}) rotate(${rot})"><g class="tc-shard-in" style="--i:${i}">`+
+    `<circle class="tc-shard-glow" r="${f(z*3.4)}"/>`+
+    `<path class="tc-shard-f1" d="M0 ${f(-z*1.9)} L${f(z*.8)} 0 L0 ${f(z*1.9)} Z"/>`+
+    `<path class="tc-shard-f2" d="M0 ${f(-z*1.9)} L${f(-z*.8)} 0 L0 ${f(z*1.9)} Z"/>`+
+    `<path class="tc-shard-f3" d="M0 ${f(-z*1.9)} L${f(z*.8)} 0 L0 ${f(-z*.3)} Z"/></g></g>`;
+}
 function tcStarsMarkup(state,animate,skip=0){
   const w=state.current.weirdness||{},tier=TC_RITE_STARS[w.tier]?w.tier:'True',n=TC_RITE_STARS[tier];
-  const favor=Number(w.favor??1),sky=tcConstellation(w.name||'Rite',n);
+  const favor=Number(w.favor??1),sky=tcConstellation(w.name||'Rite',n),turn=tcRng(tcHashText((w.name||'Rite')+' shards'));
   const words={3:'Three',5:'Five',7:'Seven'};
+  const fleck=([x,y,r],i)=>{const z=r*1.6;return `<path d="M${x.toFixed(1)} ${(y-z*2.2).toFixed(1)} L${(x+z*.9).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y+z*2.2).toFixed(1)} L${(x-z*.9).toFixed(1)} ${y.toFixed(1)} Z" style="--i:${i}"/>`;};
   return `<div class="tc-stars ${animate?'drawing':''}" data-tier="${h(tier)}" style="--skip:-${Number(skip).toFixed(2)}s">
-    <svg class="tc-stars-sky" viewBox="0 0 320 200" role="img" aria-label="${n} stars drawn into a constellation: a ${h(tier)} Rite">
-      <g class="tc-stars-dust">${sky.dust.map(([x,y,r],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" style="--i:${i}"/>`).join('')}</g>
+    <svg class="tc-stars-sky" viewBox="0 0 320 200" role="img" aria-label="${n} glintstone stars drawn into a constellation: a ${h(tier)} Rite">
+      <defs><radialGradient id="tcShardGlow"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".9"/><stop offset=".35" stop-color="#4fb0ff" stop-opacity=".35"/><stop offset="1" stop-color="#2a7fff" stop-opacity="0"/></radialGradient></defs>
+      <g class="tc-stars-dust">${sky.dust.map(fleck).join('')}</g>
+      <path class="tc-stars-halo" pathLength="1" d="${sky.d}"/>
       <path class="tc-stars-line" pathLength="1" d="${sky.d}"/>
-      <g class="tc-stars-points">${sky.pts.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===0||i===n-1?4.2:3.4+(i%3)*.6}" style="--i:${i}"/>`).join('')}</g>
+      <path class="tc-stars-shimmer" pathLength="1" d="${sky.d}"/>
+      <g class="tc-stars-points">${sky.pts.map(([x,y],i)=>tcShardMarkup(x,y,i,i%3===1,Math.round(turn()*50-25))).join('')}</g>
     </svg>
     <div class="tc-stars-tier">${words[n]} stars · ${h(tier)} Rite · ${favor>0?`+${favor} Favor`:'no Favor'}</div>
     <h4 class="tc-stars-name">${h(w.name||'No Rite')}</h4>
