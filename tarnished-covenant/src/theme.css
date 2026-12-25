@@ -2215,6 +2215,7 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 :is(#app,html) .tc-madness-ash{z-index:2;position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;opacity:0;
   background:radial-gradient(circle at 40% 34%,#4a3a14,#140e04);box-shadow:0 0 40px rgba(255,200,40,.5)}
 :is(#app,html) .tc-madness-ash svg{width:150px;height:150px}
+:is(#app,html) .tc-madness-stage.tc-seal-drawn .tc-madness-ash{visibility:hidden}
 :is(#app,html) .tc-madness-event #ackChaos.tc-madness-endure{--tc-ff:var(--display);display:block!important;width:100%;max-width:360px;min-height:52px;margin:20px auto 0!important;border-radius:4px!important;
   border:1px solid #ffd23a!important;background:linear-gradient(180deg,#5a4206,#2e2204)!important;color:#fff0b0!important;font-weight:600!important;font-size:14px!important;letter-spacing:.2em!important;text-transform:uppercase!important;box-shadow:0 0 24px rgba(255,200,40,.18)!important;position:sticky!important;bottom:8px!important;z-index:4}
 :is(#app,html) .tc-madness-event #ackChaos>:is(.tc-fx-glow,.tc-fx-sweep){display:none!important}

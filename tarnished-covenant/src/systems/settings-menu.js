@@ -70,8 +70,9 @@ const TC_DIFFICULTY={
   hard:['Maidenless','Chaos decrees grow harsher as the run goes on. Maidenless gives them a small head start, so the nastier ones turn up a little sooner.'],
   cursed:['Miyazaki Has Noticed You','Chaos decrees grow harsher as the run goes on. Miyazaki Has Noticed You gives them the biggest head start, so mid- and late-run decrees turn up much sooner.']
 };
-const TC_VERSION='2.12.2';
+const TC_VERSION='2.12.3';
 const TC_WHATS_NEW=[
+  ['2.12.3: The Flame-born eye','The Chaos eye is now born of the fire: ragged burning lids, a molten iris and a pupil that breathes. It sleeps on the seal with its lashes aflame, and when you break the seal it melts away like hot wax, dripping into the fire, while the eye opens out of it.'],
   ['2.12.2: The seal in the fire','The Chaos seal now sits inside the fire too: flames burn behind it and lick across it in front, the way they do around the eye. You still press it to break it.'],
   ['2.12.1: The eye in the fire','The eye that opens when Chaos breaks now sits inside the fire: flames burn behind it and lick across it in front. It was also hard to see on iPhone, and now it isn’t.'],
   ['2.12: Madness and the stars','Chaos is now madness: the seal waits behind a live yellow fire, and when you break it the fire roars up, the seal burns away and an eye opens on the decree. The Odd Rite is now a constellation: three stars for a Minor Rite, five for True, seven for Grand, each Rite with a sky of its own, drawn star by star when it is new or amended. With Reduce Motion on, both show still.'],
@@ -173,7 +174,7 @@ renderSettings=function(){
     <h4 class="tc-forge-h">App</h4>
     <div class="tc-set-group">
       <button type="button" class="tc-set-row" id="refreshApp"><span><strong>Version ${h(TC_VERSION)}</strong><small>Build ${h(typeof TC_BUILD_ID!=='undefined'?TC_BUILD_ID:'')}. Refresh to load the latest; you stay connected.</small></span><em>Refresh</em></button>
-      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: the seal in the fire.</small></span><em>Read</em></button>
+      <button type="button" class="tc-set-row" data-set="news"><span><strong>What’s new</strong><small>Version ${h(TC_VERSION)}: the Flame-born eye.</small></span><em>Read</em></button>
     </div>
     <h4 class="tc-forge-h danger">Danger zone</h4>
     <div class="tc-set-group danger">
