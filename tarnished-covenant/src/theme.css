@@ -2186,6 +2186,9 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 :is(#app,html) .tc-madness-seal{z-index:2;transform:translateZ(0);position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;padding:0;border:0!important;border-radius:50%;cursor:pointer;
   background:radial-gradient(circle at 40% 34%,#4a3a14 0%,#2a1f08 60%,#140e04 100%)!important;display:grid;place-items:center;animation:tcMadBreath 2.8s ease-in-out infinite;transition:transform .16s var(--tc-ease-out)}
 :is(#app,html) .tc-madness-seal svg{width:150px;height:150px}
+/* Drawn in the fire instead: the button stays as the place to press. */
+:is(#app,html) .tc-madness-stage.tc-seal-drawn .tc-madness-seal{background:transparent!important}
+:is(#app,html) .tc-madness-stage.tc-seal-drawn .tc-madness-seal svg{visibility:hidden}
 :is(#app,html) .tc-madness-seal:active{transform:translateZ(0) scale(.96)}
 :is(#app,html) .tc-madness-seal:focus-visible{outline:2px solid #fff0b0;outline-offset:4px}
 @keyframes tcMadBreath{0%,100%{box-shadow:0 0 30px rgba(255,200,40,.35)}50%{box-shadow:0 0 60px rgba(255,200,40,.6)}}
