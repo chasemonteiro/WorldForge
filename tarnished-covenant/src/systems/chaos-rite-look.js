@@ -9,8 +9,11 @@
 
 // The fire: one WebGL canvas for the whole app, moved into whichever host
 // needs it, so a re-render never makes a new GL context (iOS caps them).
-const TC_FIRE_FS="precision mediump float;uniform vec2 r;uniform float t;uniform float k;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}void main(){vec2 uv=gl_FragCoord.xy/r;float x=(uv.x-.5)*r.x/r.y;float s=t;float kk=clamp(k,0.,1.35);float k1=clamp(k,0.,1.);float top=mix(1.,1.2,kk);float wid=mix(.58,.54,k1);vec2 q=vec2(fbm(vec2(x*2.2,uv.y*2.-s*1.1)),fbm(vec2(x*2.2+4.,uv.y*2.-s*1.3)));vec2 p=vec2(x,uv.y)+(q-.5)*vec2(.22,.12)*(.3+uv.y);float env=1.-smoothstep(wid*.3,wid,abs(p.x)+max(p.y,0.)*.1);float tall=top*(.28+.95*fbm(vec2(p.x*7.,-s*1.1)))*(.55+.45*env)*(1.-.35*smoothstep(0.,wid,abs(p.x)));float y=clamp(p.y/max(tall,.05),0.,1.6);float body=(1.-y)*env;float lick=fbm(vec2(p.x*8.,p.y*3.2-s*2.6));float cut=fbm(vec2(p.x*14.,p.y*1.6-s*1.8));float fire=body*1.15+((lick-.5)*.95+(cut-.55)*.6*y)*env*(1.-smoothstep(1.,1.5,y));fire=pow(clamp(fire,0.,1.),1.35);vec3 c=vec3(.2,.13,.01);c=mix(c,vec3(.62,.44,.03),smoothstep(.05,.3,fire));c=mix(c,vec3(.94,.74,.06),smoothstep(.28,.55,fire));c=mix(c,vec3(1.,.9,.3),smoothstep(.52,.78,fire));c=mix(c,vec3(1.,.99,.84),smoothstep(.84,1.,fire));c+=vec3(.02,.05,-.02)*smoothstep(.2,.5,fire);float al=smoothstep(.0,.2,fire)*smoothstep(0.,.07,uv.y)*(1.-smoothstep(.9,1.,uv.y));gl_FragColor=vec4(c*al,al);}";
-const tcFire={cv:null,gl:null,u:null,k:0,goal:0,flare:0,raf:0,start:0,failed:false,visible:true,io:null};
+// The eye is drawn inside the same shader, between a back and a front layer
+// of fire, so flames can lick across it (and iOS cannot stack the canvas
+// over a DOM eye, which it did with the first version).
+const TC_FIRE_FS="precision mediump float;uniform vec2 r;uniform float t;uniform float k;uniform vec3 e;uniform float eo;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}float fbm3(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}vec3 ramp(float f){vec3 c=vec3(.2,.13,.01);c=mix(c,vec3(.62,.44,.03),smoothstep(.05,.3,f));c=mix(c,vec3(.94,.74,.06),smoothstep(.28,.55,f));c=mix(c,vec3(1.,.9,.3),smoothstep(.52,.78,f));c=mix(c,vec3(1.,.99,.84),smoothstep(.84,1.,f));return c+vec3(.02,.05,-.02)*smoothstep(.2,.5,f);}float flame(vec2 uv,float x,float s,float top,float wid,float seed){vec2 q=vec2(fbm(vec2(x*2.2+seed,uv.y*2.-s*1.1)),fbm(vec2(x*2.2+4.+seed,uv.y*2.-s*1.3)));vec2 p=vec2(x,uv.y)+(q-.5)*vec2(.22,.12)*(.3+uv.y);float env=1.-smoothstep(wid*.3,wid,abs(p.x)+max(p.y,0.)*.1);float tall=top*(.28+.95*fbm(vec2(p.x*7.+seed,-s*1.1)))*(.55+.45*env)*(1.-.35*smoothstep(0.,wid,abs(p.x)));float y=clamp(p.y/max(tall,.05),0.,1.6);float body=(1.-y)*env;float lick=fbm(vec2(p.x*8.+seed,p.y*3.2-s*2.6));float cut=fbm3(vec2(p.x*14.+seed,p.y*1.6-s*1.8));float f=body*1.15+((lick-.5)*.95+(cut-.55)*.6*y)*env*(1.-smoothstep(1.,1.5,y));return pow(clamp(f,0.,1.),1.35);}void main(){vec2 uv=gl_FragCoord.xy/r;float x=(uv.x-.5)*r.x/r.y;float s=t;float kk=clamp(k,0.,1.35);float k1=clamp(k,0.,1.);float top=mix(1.,1.2,kk);float wid=mix(.58,.54,k1);float fb=flame(uv,x,s,top,wid,0.);float ab=smoothstep(0.,.2,fb)*smoothstep(0.,.07,uv.y)*(1.-smoothstep(.9,1.,uv.y));vec4 col=vec4(ramp(fb)*ab,ab);if(eo>.001){ vec2 d=(gl_FragCoord.xy-e.xy)/e.z;d.y/=max(eo,.05); float a=.47,R=(1.+a*a)/(2.*a),kc=R-a; float sd=max(length(d-vec2(0.,-kc))-R,length(d-vec2(0.,kc))-R); float px=1.5/e.z; float inside=1.-smoothstep(-px,px,sd); float rim=1.-smoothstep(.02,.02+px*1.5,abs(sd+.01)); float ir=length(d); vec3 ec=vec3(.1,.06,.016); ec=mix(ec,vec3(1.,.82,.23),1.-smoothstep(.27,.27+px,ir)); ec=mix(ec,vec3(.1,.055,.008),1.-smoothstep(.12,.12+px,ir)); ec=mix(ec,vec3(1.,.97,.85),1.-smoothstep(.045,.045+px,length(d-vec2(-.09,.09)))); float glow=exp(-max(sd,0.)*7.)*.35*(1.-inside); col.rgb=col.rgb*(1.-glow)+vec3(1.,.82,.2)*glow;col.a=max(col.a,glow); vec4 eye=vec4(mix(ec,vec3(1.,.95,.72),rim)*max(inside,rim),max(inside,rim)); col=eye+col*(1.-eye.a); float ff=flame(uv,x,s*1.15,top*.98,wid*.8,13.7); float gate=smoothstep(.36,.62,fbm3(vec2(x*3.2,-s*.6+3.))); float af=smoothstep(.05,.3,ff)*gate*.92*smoothstep(0.,.07,uv.y); col=vec4(ramp(ff)*af,af)+col*(1.-af);}gl_FragColor=col;}";
+const tcFire={cv:null,gl:null,u:null,k:0,goal:0,flare:0,raf:0,start:0,failed:false,visible:true,io:null,scale:1,eye:{y:.44,w:55},eo:0,eoGoal:0,eoAt:0};
 function tcFireStill(){return document.documentElement.classList.contains('tc-pref-still')||Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);}
 function tcFireInit(){
   if(tcFire.gl)return true;if(tcFire.failed)return false;
@@ -26,8 +29,8 @@ function tcFireInit(){
     gl.useProgram(pr);
     const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();tcFire.failed=true;tcFire.gl=null;cancelAnimationFrame(tcFire.raf);tcFire.raf=0;cv.parentNode?.classList.add('tc-fire-off');});
-    tcFire.cv=cv;tcFire.gl=gl;tcFire.u={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),k:gl.getUniformLocation(pr,'k')};
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();tcFire.failed=true;tcFire.gl=null;cancelAnimationFrame(tcFire.raf);tcFire.raf=0;(cv.closest('.tc-madness-stage')||cv.parentNode)?.classList.add('tc-fire-off');});
+    tcFire.cv=cv;tcFire.gl=gl;tcFire.u={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),k:gl.getUniformLocation(pr,'k'),e:gl.getUniformLocation(pr,'e'),eo:gl.getUniformLocation(pr,'eo')};
     if(typeof IntersectionObserver!=='undefined'){tcFire.io=new IntersectionObserver(es=>{for(const e of es)tcFire.visible=e.isIntersecting;if(tcFire.visible)tcFireKick();});tcFire.io.observe(cv);}
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)tcFireKick();});
     window.matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change',()=>tcFireKick());
@@ -38,33 +41,42 @@ function tcFireSize(){
   const cv=tcFire.cv,host=cv?.parentNode;if(!host)return;
   const r=host.getBoundingClientRect(),w=r.width||330,hh=r.height||280;
   // The fire is soft, so it renders at a fraction of the screen's pixels.
-  const s=Math.min(window.devicePixelRatio||1,2)*.6,W=Math.max(80,Math.round(w*s)),H=Math.max(80,Math.round(hh*s));
+  const s=Math.min(window.devicePixelRatio||1,2)*.6;tcFire.scale=s;const W=Math.max(80,Math.round(w*s)),H=Math.max(80,Math.round(hh*s));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
 }
 function tcFireDraw(time){
   const gl=tcFire.gl,cv=tcFire.cv;if(!gl||!cv)return;
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(tcFire.u.r,cv.width,cv.height);gl.uniform1f(tcFire.u.t,time);gl.uniform1f(tcFire.u.k,tcFire.k);
+  gl.uniform3f(tcFire.u.e,cv.width/2,cv.height*tcFire.eye.y,tcFire.eye.w*tcFire.scale);gl.uniform1f(tcFire.u.eo,tcFire.eo);
   gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function tcFireKick(){
   if(!tcFire.gl||!tcFire.cv?.isConnected)return;
   tcFireSize();
-  if(tcFireStill()){cancelAnimationFrame(tcFire.raf);tcFire.raf=0;tcFire.k=tcFire.goal;tcFire.flare=0;tcFireDraw(4.2);return;}
+  if(tcFireStill()){cancelAnimationFrame(tcFire.raf);tcFire.raf=0;tcFire.k=tcFire.goal;tcFire.flare=0;tcFire.eo=tcFire.eoGoal;tcFireDraw(4.2);return;}
   if(tcFire.raf)return;
   if(!tcFire.start)tcFire.start=performance.now();
   const loop=now=>{
     if(!tcFire.cv?.isConnected||document.hidden||!tcFire.visible||!tcFire.gl){tcFire.raf=0;return;}
     tcFire.k+=(tcFire.goal+tcFire.flare-tcFire.k)*.06;tcFire.flare*=.965;
+    if(now>=tcFire.eoAt)tcFire.eo+=(tcFire.eoGoal-tcFire.eo)*.14;
     tcFireDraw((now-tcFire.start)/1000);
     tcFire.raf=requestAnimationFrame(loop);
   };
   tcFire.raf=requestAnimationFrame(loop);
 }
 // goal: 0 a low fire behind the seal, 1 the full blaze. surge: start from low.
-function tcFireMount(host,{goal=0,flare=0,surge=false}={}){
+// eye: where the eye sits (y, from the bottom, as a share of the height; w,
+// its half-width in CSS px), open 0 or 1, and how long to wait before opening.
+function tcFireMount(host,{goal=0,flare=0,surge=false,eye=null}={}){
   if(!host)return;
-  if(!tcFireInit()){host.classList.add('tc-fire-off');return;}
+  const stage=host.closest('.tc-madness-stage')||host;
+  if(!tcFireInit()){stage.classList.add('tc-fire-off');return;}
+  const open=eye?Number(eye.open??1):0;
+  if(eye)tcFire.eye={y:eye.y??.44,w:eye.w??55};
+  if(eye&&eye.delay){tcFire.eo=0;tcFire.eoAt=performance.now()+eye.delay;}else{tcFire.eo=open;tcFire.eoAt=0;}
+  tcFire.eoGoal=open;
   if(tcFire.cv.parentNode!==host)host.appendChild(tcFire.cv);
   if(surge)tcFire.k=0;else if(tcFire.goal!==goal&&!tcFire.raf)tcFire.k=goal;
   tcFire.goal=goal;if(flare)tcFire.flare=flare;
@@ -174,7 +186,7 @@ function tcDecorateChaosRite(){
     const next=box.firstElementChild;oldChaos.replaceWith(next);
     next.querySelector('#triggerChaos')?.addEventListener('click',()=>commit(triggerChaos(run.state,playerName())));
     const host=next.querySelector('.tc-fire-host');
-    requestAnimationFrame(()=>tcFireMount(host,{goal:c.chaosTriggered?.62:0}));
+    requestAnimationFrame(()=>tcFireMount(host,{goal:c.chaosTriggered?.62:0,eye:c.chaosTriggered?{y:.44,w:55,open:1}:null}));
   }
   const ritePanel=app.querySelector('.tc-encounter-panel[data-panel="rite"]');
   const oldRite=ritePanel?.querySelector('.tc-feature.rite');
@@ -210,5 +222,5 @@ renderChaosEvent=function(){
   bindNav();
   document.querySelector('#ackChaos').addEventListener('click',()=>{acknowledgedChaos.add(c.id);uiScreen='encounter';renderRun();});
   const host=app.querySelector('.tc-madness-event .tc-fire-host');
-  requestAnimationFrame(()=>tcFireMount(host,first?{goal:1,flare:.35,surge:true}:{goal:1}));
+  requestAnimationFrame(()=>tcFireMount(host,first?{goal:1,flare:.35,surge:true,eye:{y:.44,w:55,open:1,delay:520}}:{goal:1,eye:{y:.44,w:55,open:1}}));
 };
