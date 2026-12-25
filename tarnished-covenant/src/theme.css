@@ -2238,31 +2238,40 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 @keyframes tcMadIn{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;filter:none}}
 @keyframes tcMadRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* Rite: the Constellation. */
-:is(#app,html) .tc-stars{--star:#c7b4f0;--line:rgba(199,180,240,.8);position:relative;margin:4px 0 12px;padding:10px 16px 18px;border-radius:16px;overflow:hidden;text-align:center;
-  background:radial-gradient(100% 70% at 50% 30%,#16183a 0%,#0b0c1c 58%,#05060c 100%);box-shadow:inset 0 0 0 1px rgba(150,140,220,.2);color:#e6e9f0}
-:is(#app,html) .tc-stars[data-tier="Grand"]{--star:#ffe3b8;--line:rgba(255,212,154,.85)}
-:is(#app,html) .tc-stars[data-tier="Minor"]{--star:#cfe0ff;--line:rgba(190,210,255,.7)}
-:is(#app,html) .tc-stars-sky{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
-:is(#app,html) .tc-stars-dust circle{fill:#c8ccff;opacity:.5;animation:tcStarTwinkle 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
-:is(#app,html) .tc-stars-line{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-:is(#app,html) .tc-stars-points circle{fill:#fbf8ff;filter:drop-shadow(0 0 4px var(--star))}
+/* Rite: the Constellation, in Glintstone Shards (v2.13). */
+:is(#app,html) .tc-stars{--star:#8fd0ff;position:relative;margin:4px 0 12px;padding:10px 16px 18px;border-radius:16px;overflow:hidden;text-align:center;
+  background:radial-gradient(80% 55% at 60% 30%,#12305a 0%,#0a1b38 45%,#060d1e 100%);box-shadow:inset 0 0 0 1px rgba(110,190,255,.3),inset 0 0 34px rgba(70,160,255,.12);color:#e6eef8}
+:is(#app,html) .tc-stars[data-tier="Minor"]{--star:#b8dcff}
+:is(#app,html) .tc-stars[data-tier="Grand"]{--star:#ffe3b8}
+:is(#app,html) .tc-stars-sky{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
+:is(#app,html) .tc-stars-dust path{fill:#bfe6ff;opacity:0;animation:tcShardDrift 9s linear infinite;animation-delay:calc(var(--i) * -.64s)}
+:is(#app,html) .tc-stars-halo{fill:none;stroke:#5fb8ff;stroke-width:5;opacity:.16;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,html) .tc-stars-line{fill:none;stroke:#cfeeff;stroke-width:1.1;opacity:.9;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,html) .tc-stars-shimmer{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.05 .95;opacity:0;animation:tcShardShimmer 3.6s calc(2s + var(--skip,0s)) linear infinite}
+:is(#app,html) .tc-shard-glow{fill:url(#tcShardGlow);animation:tcShardPulse 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s)}
+:is(#app,html) .tc-shard-f1{fill:#7cc8ff}
+:is(#app,html) .tc-shard-f2{fill:#e9f7ff}
+:is(#app,html) .tc-shard-f3{fill:#b9e3ff}
 :is(#app,html) .tc-stars-tier{--tc-ff:var(--display);margin-top:4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--star)}
-:is(#app,html) .tc-stars-name{--tc-ff:'Cinzel Decorative',var(--display);margin:8px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#f3efff!important;text-transform:none!important;letter-spacing:.01em!important;text-wrap:balance}
-:is(#app,html) .tc-stars-text{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#dfe2ee!important;text-transform:none}
-/* Drawn star by star when the Rite is new (a new fight or an amend). */
-:is(#app,html) .tc-stars.drawing .tc-stars-line{stroke-dasharray:1;animation:tcStarDraw 1.6s calc(.5s + var(--skip,0s)) cubic-bezier(.65,0,.35,1) both}
-:is(#app,html) .tc-stars.drawing .tc-stars-points circle{transform-box:fill-box;transform-origin:center;animation:tcStarPop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .09s + var(--skip,0s))}
+:is(#app,html) .tc-stars-name{--tc-ff:'Cinzel Decorative',var(--display);margin:8px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#eef8ff!important;text-shadow:0 0 18px rgba(110,190,255,.45);text-transform:none!important;letter-spacing:.01em!important;text-wrap:balance}
+:is(#app,html) .tc-stars-text{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#e2e9f4!important;text-transform:none}
+/* Drawn shard by shard when the Rite is new (a new fight or an amend). */
+:is(#app,html) .tc-stars.drawing :is(.tc-stars-line,.tc-stars-halo){stroke-dasharray:1;animation:tcStarDraw 1.4s calc(.45s + var(--skip,0s)) cubic-bezier(.65,0,.35,1) both}
+:is(#app,html) .tc-stars.drawing .tc-shard-in{transform-box:fill-box;transform-origin:center;animation:tcShardIn .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .09s + var(--skip,0s))}
 :is(#app,html) .tc-stars.drawing :is(.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:tcMadRise .6s calc(1.2s + var(--skip,0s)) var(--tc-ease-out) both}
 @keyframes tcStarDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes tcStarPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-@keyframes tcStarTwinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes tcShardIn{from{opacity:0;transform:scale(0) rotate(-70deg)}to{opacity:1;transform:none}}
+@keyframes tcShardPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes tcShardShimmer{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}70%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes tcShardDrift{0%{opacity:0;transform:translateY(8px)}20%{opacity:.7}80%{opacity:.5}100%{opacity:0;transform:translateY(-14px)}}
 /* Paused off screen (restyle.js marks hidden panels). */
-:is(#app,html) .tc-anim-paused :is(.tc-madness-seal,.tc-stars-dust circle){animation-play-state:paused}
+:is(#app,html) .tc-anim-paused :is(.tc-madness-seal,.tc-stars-dust path,.tc-stars-shimmer,.tc-shard-glow){animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  :is(#app,html) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle){animation:none!important}
+  :is(#app,html) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust path,.tc-stars-shimmer,.tc-shard-glow){animation:none!important}
   :is(#app,html) .tc-madness-event.reveal :is(.tc-madness-ash,.tc-madness-wash,.tc-madness-eye,.tc-madness-kicker,.tc-madness-name,.tc-chaos-reading,.tc-madness-quip,#ackChaos){animation:none!important}
-  :is(#app,html) .tc-stars.drawing :is(.tc-stars-line,.tc-stars-points circle,.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:none!important}
+  :is(#app,html) .tc-stars.drawing :is(.tc-stars-line,.tc-stars-halo,.tc-shard-in,.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:none!important}
+  :is(#app,html) .tc-stars-dust path{opacity:.45}
 }
-:is(html.tc-pref-still) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle,.tc-madness-event.reveal *,.tc-stars.drawing *){animation:none!important}
+:is(html.tc-pref-still) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust path,.tc-stars-shimmer,.tc-shard-glow,.tc-madness-event.reveal *,.tc-stars.drawing *){animation:none!important}
+:is(html.tc-pref-still) .tc-stars-dust path{opacity:.45}
 /* --- End Chaos and Rite looks --- */
