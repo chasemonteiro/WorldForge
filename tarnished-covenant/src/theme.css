@@ -2168,3 +2168,96 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
   :is(#app,html) :is(.tc-tarot-deal>.tc-tarot-card,.tc-tarot-boon){transition:none}
 }
 /* --- End side quests --- */
+/* --- Chaos and Rite looks (v2.12, chaos-rite-look.js) --- */
+/* Chaos: the Frenzied Seal. */
+:is(#app,html) .tc-madness{position:relative;margin:4px 0 12px;padding:18px 0 16px;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 60% at 50% 52%,#2a2008 0%,#120d04 58%,#070503 100%);box-shadow:inset 0 0 0 1px rgba(224,180,58,.18);color:#f3ead2;text-align:center}
+:is(#app,html) .tc-madness-body{display:flex;flex-direction:column;align-items:center;padding:0 16px}
+:is(#app,html) .tc-madness-kicker{--tc-ff:var(--display);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e0b43a}
+:is(#app,html) .tc-madness-trigger{margin:10px 0 0!important;font-size:20px!important;line-height:1.3!important;font-style:italic;color:#f6dc9a!important;text-transform:none;text-wrap:balance}
+:is(#app,html) .tc-madness-stage{position:relative;width:100%;max-width:340px;height:270px;margin-top:6px}
+:is(#app,html) .tc-madness-stage.low{height:190px;margin-top:4px}
+:is(#app,html) .tc-madness-stage.big{height:300px}
+:is(#app,html) .tc-fire-host{position:absolute;inset:0;pointer-events:none}
+:is(#app,html) .tc-fire-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+:is(#app,html) .tc-fire-fallback{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:none}
+:is(#app,html) .tc-fire-off .tc-fire-fallback{display:block}
+:is(#app,html) .tc-fire-bed{position:absolute;left:3%;right:3%;bottom:-24px;height:56px;background:radial-gradient(closest-side,rgba(255,196,40,.5),rgba(255,160,20,.12) 60%,transparent)}
+:is(#app,html) .tc-madness-seal{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;padding:0;border:0!important;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 40% 34%,#4a3a14 0%,#2a1f08 60%,#140e04 100%)!important;display:grid;place-items:center;animation:tcMadBreath 2.8s ease-in-out infinite;transition:transform .16s var(--tc-ease-out)}
+:is(#app,html) .tc-madness-seal svg{width:150px;height:150px}
+:is(#app,html) .tc-madness-seal:active{transform:scale(.96)}
+:is(#app,html) .tc-madness-seal:focus-visible{outline:2px solid #fff0b0;outline-offset:4px}
+@keyframes tcMadBreath{0%,100%{box-shadow:0 0 30px rgba(255,200,40,.35)}50%{box-shadow:0 0 60px rgba(255,200,40,.6)}}
+:is(#app,html) .tc-madness-cta{--tc-ff:var(--display);margin-top:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f1dca6}
+:is(#app,html) .tc-madness-note{margin:6px 0 0!important;font-size:14.5px!important;font-style:italic;color:#a99a7d!important;text-transform:none;line-height:1.35!important}
+:is(#app,html) .tc-madness-eye{position:absolute;left:50%;top:56%;width:110px;height:56px;margin:-28px 0 0 -55px;filter:drop-shadow(0 0 14px rgba(255,210,58,.6))}
+:is(#app,html) :is(.tc-madness-name,.tc-stars-name,.tc-tarot-title){font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0}
+:is(#app,html) .tc-madness-name{--tc-ff:'Cinzel Decorative',var(--display);margin:10px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#fff0b0!important;text-transform:none!important;letter-spacing:.01em!important;text-shadow:0 0 22px rgba(255,200,40,.55),0 2px 8px #000;text-wrap:balance}
+:is(#app,html) .tc-madness-decree{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#f8eed6!important;text-transform:none;text-shadow:0 1px 6px #000}
+:is(#app,html) .tc-madness .tc-chaos-timer-slot{width:100%;margin-top:12px}
+
+/* The reveal screen. */
+:is(#app,html) .tc-madness-event{position:relative;background:radial-gradient(90% 60% at 50% 34%,#2a2008 0%,#120d04 55%,#050403 100%)!important;color:#f3ead2;overflow-x:hidden}
+:is(#app,html) .tc-madness-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px 0}
+:is(#app,html) .tc-madness-head strong{--tc-ff:var(--display);font-weight:400;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#d9bc7c}
+:is(#app,html) .tc-madness-head span{--tc-ff:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f1dca6}
+:is(#app,html) .tc-madness-reveal{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 22px 18px}
+:is(#app,html) .tc-madness-reveal .tc-madness-stage{margin-top:0}
+:is(#app,html) .tc-madness-reveal .tc-madness-kicker{margin-top:14px;color:#fff0b0;text-shadow:0 1px 6px #000,0 0 2px #000}
+:is(#app,html) .tc-madness-reveal .tc-madness-name{font-size:28px!important}
+:is(#app,html) .tc-madness-reveal .tc-chaos-reading{width:100%}
+:is(#app,html) .tc-madness-quip{margin:12px 0 0!important;font-size:15.5px!important;font-style:italic;color:#c8b07a!important;text-transform:none}
+:is(#app,html) .tc-madness-ash{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;opacity:0;
+  background:radial-gradient(circle at 40% 34%,#4a3a14,#140e04);box-shadow:0 0 40px rgba(255,200,40,.5)}
+:is(#app,html) .tc-madness-ash svg{width:150px;height:150px}
+:is(#app,html) .tc-madness-event #ackChaos.tc-madness-endure{--tc-ff:var(--display);display:block!important;width:100%;max-width:360px;min-height:52px;margin:20px auto 0!important;border-radius:4px!important;
+  border:1px solid #ffd23a!important;background:linear-gradient(180deg,#5a4206,#2e2204)!important;color:#fff0b0!important;font-weight:600!important;font-size:14px!important;letter-spacing:.2em!important;text-transform:uppercase!important;box-shadow:0 0 24px rgba(255,200,40,.18)!important;position:sticky!important;bottom:8px!important;z-index:4}
+:is(#app,html) .tc-madness-event #ackChaos>:is(.tc-fx-glow,.tc-fx-sweep){display:none!important}
+:is(#app,html) .tc-madness-wash{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 30%,rgba(255,210,58,.12),transparent 70%)}
+:is(#app,html) .tc-madness-sparks{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+:is(#app,html) .tc-madness-spark{position:absolute;bottom:0;left:var(--x);width:3px;height:3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px #ffc21a;opacity:0;animation:tcMadSpark 3.6s linear infinite;animation-delay:var(--delay)}
+@keyframes tcMadSpark{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}100%{transform:translateY(-70vh) translateX(var(--d)) scale(.3);opacity:0}}
+/* Played once, when the decree is new. */
+:is(#app,html) .tc-madness-event.reveal .tc-madness-ash{animation:tcMadIgnite .8s cubic-bezier(.5,0,.75,0) var(--skip,0s) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-wash{animation:tcMadWash 2.4s calc(.4s + var(--skip,0s)) ease-out both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-eye{animation:tcMadEye 1.4s calc(.3s + var(--skip,0s)) cubic-bezier(.23,1,.32,1) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-kicker{animation:tcMadRise .6s calc(.9s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-name{animation:tcMadIn 1s calc(1s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-chaos-reading{animation:tcMadRise .6s calc(1.5s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal .tc-madness-quip{animation:tcMadRise .6s calc(1.75s + var(--skip,0s)) var(--tc-ease-out) both}
+:is(#app,html) .tc-madness-event.reveal #ackChaos.tc-madness-endure{animation:tcMadRise .6s calc(1.9s + var(--skip,0s)) var(--tc-ease-out) both!important}
+@keyframes tcMadIgnite{0%{transform:scale(1);filter:none;opacity:1}35%{transform:scale(1.06);filter:brightness(1.9);opacity:1}100%{transform:scale(.3) translateY(30px);opacity:0;filter:brightness(3) blur(6px)}}
+@keyframes tcMadWash{0%{opacity:0;background-color:transparent}30%{opacity:1;background-color:rgba(255,210,58,.3)}100%{opacity:1;background-color:transparent}}
+@keyframes tcMadEye{0%,45%{opacity:0;transform:scaleY(.1)}70%{opacity:1;transform:scaleY(1.15)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes tcMadIn{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;filter:none}}
+@keyframes tcMadRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Rite: the Constellation. */
+:is(#app,html) .tc-stars{--star:#c7b4f0;--line:rgba(199,180,240,.8);position:relative;margin:4px 0 12px;padding:10px 16px 18px;border-radius:16px;overflow:hidden;text-align:center;
+  background:radial-gradient(100% 70% at 50% 30%,#16183a 0%,#0b0c1c 58%,#05060c 100%);box-shadow:inset 0 0 0 1px rgba(150,140,220,.2);color:#e6e9f0}
+:is(#app,html) .tc-stars[data-tier="Grand"]{--star:#ffe3b8;--line:rgba(255,212,154,.85)}
+:is(#app,html) .tc-stars[data-tier="Minor"]{--star:#cfe0ff;--line:rgba(190,210,255,.7)}
+:is(#app,html) .tc-stars-sky{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+:is(#app,html) .tc-stars-dust circle{fill:#c8ccff;opacity:.5;animation:tcStarTwinkle 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+:is(#app,html) .tc-stars-line{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,html) .tc-stars-points circle{fill:#fbf8ff;filter:drop-shadow(0 0 4px var(--star))}
+:is(#app,html) .tc-stars-tier{--tc-ff:var(--display);margin-top:4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--star)}
+:is(#app,html) .tc-stars-name{--tc-ff:'Cinzel Decorative',var(--display);margin:8px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#f3efff!important;text-transform:none!important;letter-spacing:.01em!important;text-wrap:balance}
+:is(#app,html) .tc-stars-text{margin:10px 0 0!important;font-size:19px!important;line-height:1.36!important;color:#dfe2ee!important;text-transform:none}
+/* Drawn star by star when the Rite is new (a new fight or an amend). */
+:is(#app,html) .tc-stars.drawing .tc-stars-line{stroke-dasharray:1;animation:tcStarDraw 1.6s calc(.5s + var(--skip,0s)) cubic-bezier(.65,0,.35,1) both}
+:is(#app,html) .tc-stars.drawing .tc-stars-points circle{transform-box:fill-box;transform-origin:center;animation:tcStarPop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .09s + var(--skip,0s))}
+:is(#app,html) .tc-stars.drawing :is(.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:tcMadRise .6s calc(1.2s + var(--skip,0s)) var(--tc-ease-out) both}
+@keyframes tcStarDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tcStarPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes tcStarTwinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+/* Paused off screen (restyle.js marks hidden panels). */
+:is(#app,html) .tc-anim-paused :is(.tc-madness-seal,.tc-stars-dust circle){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  :is(#app,html) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle){animation:none!important}
+  :is(#app,html) .tc-madness-event.reveal :is(.tc-madness-ash,.tc-madness-wash,.tc-madness-eye,.tc-madness-kicker,.tc-madness-name,.tc-chaos-reading,.tc-madness-quip,#ackChaos){animation:none!important}
+  :is(#app,html) .tc-stars.drawing :is(.tc-stars-line,.tc-stars-points circle,.tc-stars-tier,.tc-stars-name,.tc-stars-text){animation:none!important}
+}
+:is(html.tc-pref-still) :is(.tc-madness-seal,.tc-madness-spark,.tc-stars-dust circle,.tc-madness-event.reveal *,.tc-stars.drawing *){animation:none!important}
+/* --- End Chaos and Rite looks --- */

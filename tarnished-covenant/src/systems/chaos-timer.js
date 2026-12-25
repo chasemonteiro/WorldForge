@@ -89,7 +89,7 @@ function tcDecorateChaosTimers(){
   const state=run?.state;if(!state?.current)return;
   const spec=tcChaosTimerSpec(state);
   // Encounter: the Chaos card.
-  const card=app.querySelector('.tc-encounter-shell .tc-feature.chaos .tc-feature-row > div:last-child')||app.querySelector('.tc-feature.chaos .tc-feature-row > div:last-child');
+  const card=app.querySelector('.tc-encounter-shell .tc-madness .tc-madness-body')||app.querySelector('.tc-encounter-shell .tc-feature.chaos .tc-feature-row > div:last-child')||app.querySelector('.tc-feature.chaos .tc-feature-row > div:last-child');
   if(card)tcPlaceChaosTimer(card,spec);
   // The Chaos screen, once the seal breaks.
   const reading=app.querySelector('.tc-chaos-event .tc-chaos-reading');
@@ -113,7 +113,7 @@ function tcTickChaosTimers(){
 if(!window.__tcChaosTimerBound){
   window.__tcChaosTimerBound=true;let queued=false;
   const go=()=>{queued=false;try{tcDecorateChaosTimers();}catch(error){console.warn('Chaos timer skipped',error);}};
-  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-feature.chaos, .tc-chaos-event'))return;queued=true;requestAnimationFrame(go);});
+  const start=()=>tcWatchBody(()=>{if(queued||!app.querySelector('.tc-feature.chaos, .tc-madness, .tc-chaos-event'))return;queued=true;requestAnimationFrame(go);});
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   setInterval(()=>{if(Object.keys(tcTimers).length)tcTickChaosTimers();},250);
   document.addEventListener('click',event=>{
