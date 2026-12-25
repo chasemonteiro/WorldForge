@@ -2181,16 +2181,17 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 :is(#app,html) .tc-fire-host{position:absolute;inset:0;pointer-events:none}
 :is(#app,html) .tc-fire-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 :is(#app,html) .tc-fire-fallback{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:none}
-:is(#app,html) .tc-fire-off .tc-fire-fallback{display:block}
+:is(#app,html) :is(.tc-fire-off) .tc-fire-fallback{display:block}
 :is(#app,html) .tc-fire-bed{position:absolute;left:3%;right:3%;bottom:-24px;height:56px;background:radial-gradient(closest-side,rgba(255,196,40,.5),rgba(255,160,20,.12) 60%,transparent)}
-:is(#app,html) .tc-madness-seal{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;padding:0;border:0!important;border-radius:50%;cursor:pointer;
+:is(#app,html) .tc-madness-seal{z-index:2;transform:translateZ(0);position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;padding:0;border:0!important;border-radius:50%;cursor:pointer;
   background:radial-gradient(circle at 40% 34%,#4a3a14 0%,#2a1f08 60%,#140e04 100%)!important;display:grid;place-items:center;animation:tcMadBreath 2.8s ease-in-out infinite;transition:transform .16s var(--tc-ease-out)}
 :is(#app,html) .tc-madness-seal svg{width:150px;height:150px}
-:is(#app,html) .tc-madness-seal:active{transform:scale(.96)}
+:is(#app,html) .tc-madness-seal:active{transform:translateZ(0) scale(.96)}
 :is(#app,html) .tc-madness-seal:focus-visible{outline:2px solid #fff0b0;outline-offset:4px}
 @keyframes tcMadBreath{0%,100%{box-shadow:0 0 30px rgba(255,200,40,.35)}50%{box-shadow:0 0 60px rgba(255,200,40,.6)}}
 :is(#app,html) .tc-madness-cta{--tc-ff:var(--display);margin-top:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f1dca6}
 :is(#app,html) .tc-madness-note{margin:6px 0 0!important;font-size:14.5px!important;font-style:italic;color:#a99a7d!important;text-transform:none;line-height:1.35!important}
+:is(#app,html) .tc-madness-stage:not(.tc-fire-off) .tc-madness-eye{display:none}
 :is(#app,html) .tc-madness-eye{position:absolute;left:50%;top:56%;width:110px;height:56px;margin:-28px 0 0 -55px;filter:drop-shadow(0 0 14px rgba(255,210,58,.6))}
 :is(#app,html) :is(.tc-madness-name,.tc-stars-name,.tc-tarot-title){font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0}
 :is(#app,html) .tc-madness-name{--tc-ff:'Cinzel Decorative',var(--display);margin:10px 0 0!important;font-weight:700!important;font-size:25px!important;line-height:1.14!important;color:#fff0b0!important;text-transform:none!important;letter-spacing:.01em!important;text-shadow:0 0 22px rgba(255,200,40,.55),0 2px 8px #000;text-wrap:balance}
@@ -2208,7 +2209,7 @@ html.tc-pref-still :is(#app,html) #toast:not(.tc-toast-out){animation:tcFadeOnly
 :is(#app,html) .tc-madness-reveal .tc-madness-name{font-size:28px!important}
 :is(#app,html) .tc-madness-reveal .tc-chaos-reading{width:100%}
 :is(#app,html) .tc-madness-quip{margin:12px 0 0!important;font-size:15.5px!important;font-style:italic;color:#c8b07a!important;text-transform:none}
-:is(#app,html) .tc-madness-ash{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;opacity:0;
+:is(#app,html) .tc-madness-ash{z-index:2;position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;opacity:0;
   background:radial-gradient(circle at 40% 34%,#4a3a14,#140e04);box-shadow:0 0 40px rgba(255,200,40,.5)}
 :is(#app,html) .tc-madness-ash svg{width:150px;height:150px}
 :is(#app,html) .tc-madness-event #ackChaos.tc-madness-endure{--tc-ff:var(--display);display:block!important;width:100%;max-width:360px;min-height:52px;margin:20px auto 0!important;border-radius:4px!important;
