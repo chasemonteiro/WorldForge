@@ -3356,20 +3356,6 @@ function tcWatchBody(fn,options={}){
 /* --- Contextual Elden Ring wiki links --- */
 const TC_WIKI_BASE='https://eldenring.wiki.gg/wiki/';
 const TC_AR_CALCULATOR='https://www.tarnished.dev/weapon-calculator';
-const TC_GRACE_MEMOS=[
-  'Death remains an unexcused absence unless accompanied by a Site of Grace.',
-  'Finger guidance is advisory. Liability remains with the Tarnished.',
-  'Management has reviewed your rune loss and elected not to comment.',
-  'All demigod disputes must be resolved off company time.',
-  'Flasks are classified as personal protective equipment. Refill accordingly.',
-  'The Erdtree cannot currently accommodate your request for flexible scheduling.',
-  'Repeated exposure to Scarlet Rot may affect eligibility for remote work.',
-  'Please direct all complaints regarding gravity to the appropriate regional authority.',
-  'Rune recovery remains the sole responsibility of the employee.',
-  'Torrent is not approved for indoor use, regardless of operational urgency.',
-  'Grace has been extended as a courtesy and should not be interpreted as job security.',
-  'Any resemblance between this assignment and a reasonable workload is coincidental.'
-];
 function tcWikiTitle(name,kind='boss'){
   let out=String(name||'').trim().replace(/[’‘]/g,"'").replace(/[–—]/g,'-');
   if(kind==='boss')out=out.replace(/\s*\([^)]*\)\s*$/,'').trim();
@@ -3400,24 +3386,11 @@ function tcBuildArTools(){
   box.querySelector('a')?.addEventListener('click',e=>e.stopPropagation());
   return box;
 }
-function tcGraceMemoForState(state){
-  const seed=String(state?.current?.id||state?.current?.target?.name||state?.region||'grace');
-  let hash=0;for(let i=0;i<seed.length;i++)hash=((hash<<5)-hash+seed.charCodeAt(i))|0;
-  return TC_GRACE_MEMOS[Math.abs(hash)%TC_GRACE_MEMOS.length];
-}
+// The Covenant Office memo under the Grace panel was removed in v2.11.2 (it sat
+// below the fold where nobody saw it).
 function tcDecorateGraceOffice(gracePanel){
   if(!gracePanel)return;
-  const text=tcGraceMemoForState(run?.state);
-  let memo=gracePanel.querySelector('.tc-grace-office-memo');
-  if(!memo){
-    memo=document.createElement('div');memo.className='tc-grace-office-memo';
-    const art=gracePanel.querySelector('.tc-grace-art');
-    if(art)art.insertAdjacentElement('beforebegin',memo);else gracePanel.appendChild(memo);
-  }
-  if(memo.dataset.memo!==text){
-    memo.dataset.memo=text;
-    memo.innerHTML=`<div class="tc-grace-office-label">Covenant Office Memorandum</div><div class="tc-grace-office-copy">${h(text)}</div>`;
-  }
+  gracePanel.querySelector('.tc-grace-office-memo')?.remove();
   gracePanel.scrollTop=0;
 }
 function tcDecorateGraceWiki(){
@@ -5400,7 +5373,7 @@ if(!window.__tcAppealBossRecordBound){window.__tcAppealBossRecordBound=true;docu
 {{src/systems/side-quests.js}}
 
 /* --- Home Screen freshness guard --- */
-const TC_BUILD_ID='20261223-v2.11.1';
+const TC_BUILD_ID='20261225-v2.11.2';
 let tcFreshnessCheckRunning=false;
 function tcForceFreshNavigation(){
   const url=new URL(location.href);
