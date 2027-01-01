@@ -1,0 +1,39 @@
+name: Keep Covenant database awake
+
+# Supabase pauses a free project after about a week without database
+# activity. Twice a week this asks the database one small read-only question
+# so the project never goes idle. It reads nothing private: with the public
+# app key, row security returns an empty list, but the query still runs in
+# Postgres, which is the activity Supabase counts. It never writes.
+# If the project is ever paused or unreachable, this run fails and GitHub
+# emails the repo owner.
+
+on:
+  schedule:
+    - cron: '17 15 * * 1,4'   # Mondays and Thursdays, 15:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://qwnwksyiofolldliaqhf.supabase.co
+      # The same public (publishable) key the app ships in config.js.
+      SUPABASE_KEY: sb_publishable_8UGLJMFfhZMo4ndceYbO4g_l3zAdAI5
+    steps:
+      - name: Ask the database a read-only question
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o body.json -w '%{http_code}' \
+              -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+              "$SUPABASE_URL/rest/v1/runs?select=id&limit=1") || code=000
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then echo 'Database answered. It stays awake.'; exit 0; fi
+            sleep 20
+          done
+          echo '::error::The Covenant database did not answer. It may be paused: open the Supabase dashboard and choose Resume project.'
+          cat body.json || true
+          exit 1
